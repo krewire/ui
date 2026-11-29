@@ -32,6 +32,8 @@ type ThemeTokens struct {
 	BorderFocus  string
 	Surface      string
 	SurfaceMuted string
+	SurfaceGlass string
+	BorderGlass  string
 
 	// Shadows
 	ShadowSM string
@@ -79,6 +81,8 @@ var LightTheme = ThemeTokens{
 	BorderFocus:  "#39D353",
 	Surface:      "#ffffff",
 	SurfaceMuted: "#F2EDE4",
+	SurfaceGlass: "rgba(255, 255, 255, 0.78)",
+	BorderGlass:  "rgba(226, 222, 212, 0.75)",
 
 	ShadowSM: "0 1px 2px 0 rgba(11, 31, 59, 0.05)",
 	Shadow:   "0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05)",
@@ -124,6 +128,8 @@ var DarkTheme = ThemeTokens{
 	BorderFocus:  "#39D353",
 	Surface:      "#0f284a",
 	SurfaceMuted: "#071527",
+	SurfaceGlass: "rgba(17, 38, 70, 0.75)",
+	BorderGlass:  "rgba(255, 255, 255, 0.08)",
 
 	ShadowSM: "0 1px 2px 0 rgba(0, 0, 0, 0.4)",
 	Shadow:   "0 4px 6px -1px rgba(0, 0, 0, 0.5)",

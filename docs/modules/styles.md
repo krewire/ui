@@ -2,7 +2,7 @@
 
 ## Purpose & Design Role
 
-`styles` is the canonical CSS design-system distribution module for Krewire UI. It embeds `krewire.css`—containing the clean, modern design tokens, CSS custom properties (`--ui-*`), typography and spacing scales, elevation/pop-shadow tokens, dark-mode variables, base resets, atomic control styles, and responsive layout primitives—into a single Go string constant.
+`styles` is the canonical CSS design-system distribution module for Krewire UI. It embeds `krewire.css`—containing the clean Code Garden / Modern design tokens, CSS custom properties (`--ui-*`), typography and spacing scales, soft layered elevation shadows, dark-mode variables, base resets, atomic control styles, and responsive layout primitives—into a single Go string constant.
 
 Shipping the stylesheet as an embedded Go package means applications and static-site generators can serve or inline the exact canonical CSS at runtime with zero external asset pipelines or Node.js build steps.
 
@@ -18,7 +18,7 @@ Shipping the stylesheet as an embedded Go package means applications and static-
 - `CSS` (`string` in `styles/styles.go`): Embedded contents of `styles/krewire.css`.
 - Token groups defined inside `krewire.css`:
   - **Typography**: `--ui-font-sans`, `--ui-font-display`, `--ui-font-mono`, `--ui-text-2xs` through `--ui-text-5xl`, line-height (`--ui-leading-*`), letter-spacing (`--ui-tracking-*`), and font-weight (`--ui-font-*`) tokens.
-  - **Spacing & Geometry**: 4px/8px grid tokens (`--ui-space-0` through `--ui-space-24`), border radii, and neo-brutalist pop borders/shadows.
+  - **Spacing & Geometry**: 4px/8px grid tokens (`--ui-space-0` through `--ui-space-24`), border radii, and Code Garden modern borders and elevation shadows.
   - **Colors & Dark Mode**: Semantic surface, text, border, and accent variables supporting light and `[data-theme="dark"]` modes.
   - **Atomic Controls & Layout Primitives**: Styling for `.ui-*` widgets, forms, panels, and `.kiw-*` components.
 

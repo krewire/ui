@@ -399,7 +399,7 @@ a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
   box-sizing: border-box;
   margin-bottom: 1rem;
 }
-table.brutalist-table, table.kiw-table, table.table {
+table.modern-table, table.kiw-table, table.table, table.brutalist-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
@@ -407,7 +407,7 @@ table.brutalist-table, table.kiw-table, table.table {
   color: var(--fg, #1c1917);
   background: var(--surface, #ffffff);
 }
-table.brutalist-table th, table.kiw-table th, table.table th {
+table.modern-table th, table.kiw-table th, table.table th, table.brutalist-table th {
   background: var(--bg-2, #f5f5f4);
   color: var(--fg-muted, #78716c);
   border-bottom: 1px solid var(--border, #e7e5e4);
@@ -417,19 +417,21 @@ table.brutalist-table th, table.kiw-table th, table.table th {
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
-table.brutalist-table td, table.kiw-table td, table.table td {
+table.modern-table td, table.kiw-table td, table.table td, table.brutalist-table td {
   border-bottom: 1px solid var(--border, #e7e5e4);
   padding: 0.75rem 1rem;
   vertical-align: middle;
 }
-table.brutalist-table tr:last-child td,
+table.modern-table tr:last-child td,
 table.kiw-table tr:last-child td,
-table.table tr:last-child td {
+table.table tr:last-child td,
+table.brutalist-table tr:last-child td {
   border-bottom: none;
 }
-table.brutalist-table tr:hover td,
+table.modern-table tr:hover td,
 table.kiw-table tr:hover td,
-table.table tr:hover td {
+table.table tr:hover td,
+table.brutalist-table tr:hover td {
   background-color: rgba(16, 185, 129, 0.04);
 }`,
 	},

@@ -1,6 +1,6 @@
 # Krewire UI — Developer & Contributor Documentation
 
-Welcome to the internal engineering documentation for **`github.com/krewire/ui`**, the pop-brutalist `.kiw` design system, component catalog, and layout engine for the Krewire digital SDLC ecosystem.
+Welcome to the internal engineering documentation for **`github.com/krewire/ui`**, the Code Garden / Modern `.kiw` design system, component catalog, and layout engine for the Krewire digital SDLC ecosystem.
 
 ## Documentation Index
 

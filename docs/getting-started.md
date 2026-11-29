@@ -19,7 +19,7 @@ In `.kiw` templates, import components directly:
 
 <Card>
   <h2>Welcome to Krewire</h2>
-  <p>Pop-brutalist UI components in pure Go.</p>
+  <p>Code Garden modern UI components in pure Go.</p>
   <Button variant="primary">Get Started</Button>
 </Card>
 ```
