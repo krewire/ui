@@ -97,6 +97,8 @@ func LoadPackageManifest(path string) (*PackageManifest, error) {
 			file := c.File
 			if file == "" {
 				file = "./components/" + c.Name + ".kiw"
+			} else if !strings.Contains(file, "/") {
+				file = "./components/" + file
 			}
 			m.Components[c.Name] = file
 		}
@@ -138,7 +140,7 @@ func SavePackageManifest(path string, m *PackageManifest) error {
 		cf.Components = append(cf.Components, struct {
 			Name string `json:"name"`
 			File string `json:"file"`
-		}{Name: name, File: filepath.Base(pth)})
+		}{Name: name, File: filepath.ToSlash(pth)})
 	}
 	data, err := json.MarshalIndent(cf, "", "  ")
 	if err != nil {
