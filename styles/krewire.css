@@ -1496,3 +1496,33 @@ header.top-bar, .top-bar {
     scroll-behavior: auto !important;
   }
 }
+
+/* Auth Card and Typography Aliases */
+.login-card, .auth-card {
+  background-color: var(--surface, #ffffff);
+  border: var(--pop-border, 2.5px solid var(--border, #0B1F3B));
+  border-radius: 14px;
+  box-shadow: var(--pop-shadow, 4px 4px 0px 0px #0B1F3B);
+  padding: 2.5rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-sizing: border-box;
+}
+.login-header, .auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.login-title, .auth-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--fg, #0B1F3B);
+  margin: 0 0 0.5rem 0;
+}
+.login-subtitle, .auth-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--fg-muted, #57677d);
+  margin: 0;
+}
+
