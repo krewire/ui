@@ -35,33 +35,37 @@
 <style>
 .terminal {
   position: relative;
-  background: #1c1917;
+  background: #0B1F3B;
   color: #fafaf9;
   border-radius: var(--radius, 10px);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--border-glass, rgba(226, 222, 212, 0.3));
+  box-shadow: 0 10px 25px -4px rgba(11, 31, 59, 0.15), var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.08));
   box-sizing: border-box;
   max-width: 100%;
   overflow: hidden;
 }
 html[data-theme="dark"] .terminal,
+[data-theme="dark"] .terminal,
 .dark .terminal {
   background: #071426;
-  border-color: #fafaf9;
-  box-shadow: 2px 2px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.6), 0 0 14px rgba(57, 211, 83, 0.1);
 }
 .terminal-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #112646;
-  border-bottom: 2px solid var(--border, #1c1917);
+  background: rgba(17, 38, 70, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 html[data-theme="dark"] .terminal-bar,
+[data-theme="dark"] .terminal-bar,
 .dark .terminal-bar {
-  background: #1c1917;
-  border-bottom-color: #fafaf9;
+  background: rgba(11, 31, 59, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 .terminal-dots {
   display: inline-flex;

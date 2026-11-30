@@ -22,19 +22,20 @@
   align-items: center;
   gap: 0.35rem;
   border-radius: var(--radius-sm, 6px);
-  border: 1.5px solid var(--border, #1c1917);
-  box-shadow: 1.5px 1.5px 0px var(--border, #1c1917);
+  border: 1px solid var(--border-subtle, var(--border));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.04));
   font-family: inherit;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   box-sizing: border-box;
   user-select: none;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
 }
 .tag:hover {
   transform: translateY(-1px);
-  box-shadow: 2.5px 2.5px 0px var(--border, #1c1917);
+  border-color: var(--border-strong, var(--border));
+  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08));
 }
 
 .tag-sm { padding: 0.2rem 0.5rem; font-size: 0.72rem; }
@@ -84,8 +85,8 @@
 }
 
 html.dark .tag, [data-theme="dark"] .tag, .dark .tag {
-  border-color: var(--border, #fafaf9);
-  box-shadow: 1.5px 1.5px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 0 8px rgba(57, 211, 83, 0.15);
 }
 html.dark .tag-default, [data-theme="dark"] .tag-default, .dark .tag-default {
   background: var(--bg-2, #112646);

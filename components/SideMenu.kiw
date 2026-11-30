@@ -203,7 +203,7 @@
   flex-direction: column;
   gap: 2px;
   margin: 2px 0 6px;
-  border-left: 1.5px solid var(--border);
+  border-left: 1px solid var(--border-subtle, var(--border));
   margin-left: 0.85rem;
   padding-left: 0.5rem;
 }

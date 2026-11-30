@@ -132,18 +132,20 @@ details.dropdown-container summary {
   left: 0;
   right: 0;
   width: 100%;
-  background: var(--bg, #fafaf9);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 10px 30px -5px rgba(11, 31, 59, 0.15), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08)));
+  background: var(--surface-glass, rgba(255, 255, 255, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-glass, var(--border));
+  box-shadow: 0 10px 30px -5px rgba(11, 31, 59, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
   z-index: 100;
 }
 
 :root[data-theme="dark"] .dropdown-menu-fullwidth,
 html[data-theme="dark"] .dropdown-menu-fullwidth,
 .dark .dropdown-menu-fullwidth {
-  background: var(--bg-dark, #1c1917);
-  border-bottom: var(1px solid var(--border), 2.5px solid #fafaf9);
-  box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.65), var(--shadow-lg, 0 10px 15px -3px rgba(57, 211, 83, 0.25));
+  background: var(--surface-glass, rgba(17, 38, 70, 0.92));
+  border-bottom: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.65), 0 0 16px rgba(57, 211, 83, 0.15);
 }
 
 /* Dropdown Icons */
@@ -187,7 +189,7 @@ details.dropdown-container[open] .dropdown-chevron {
 
 /* Card inside fullwidth mega-dropdown */
 .dropdown-product-card {
-  border: 1.5px solid var(--border-subtle, rgba(11, 31, 59, 0.18));
+  border: 1px solid var(--border-subtle, rgba(11, 31, 59, 0.18));
   background: var(--bg-2, #f2ede4);
   transition: all 0.15s ease;
 }
@@ -195,7 +197,7 @@ details.dropdown-container[open] .dropdown-chevron {
 html[data-theme="dark"] .dropdown-product-card,
 .dark .dropdown-product-card {
   background: var(--bg-dark-2, #112646);
-  border: 1.5px solid var(--border-subtle, rgba(250, 248, 244, 0.2));
+  border: 1px solid var(--border-glass, rgba(250, 248, 244, 0.15));
 }
 .dropdown-product-card:hover {
   border-color: var(--primary, #10b981);

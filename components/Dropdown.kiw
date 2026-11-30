@@ -83,11 +83,13 @@
 .align-right { right: 0; }
 
 .dropdown-box {
-  background: var(--bg, #fafaf9);
+  background: var(--surface-glass, rgba(255, 255, 255, 0.9));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--fg, #1c1917);
   border-radius: var(--radius, 10px);
-  border: 1px solid var(--border-subtle, var(--border));
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08)));
+  border: 1px solid var(--border-glass, var(--border));
+  box-shadow: 0 10px 25px -5px rgba(11, 31, 59, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
   padding: 0.35rem;
   display: flex;
   flex-direction: column;
@@ -144,9 +146,9 @@
 }
 
 html.dark .dropdown-box, [data-theme="dark"] .dropdown-box, .dark .dropdown-box {
-  background: var(--bg, #1c1917);
-  border-color: var(--border, #fafaf9);
-  box-shadow: 4px 4px 0px #10b981;
+  background: var(--surface-glass, rgba(17, 38, 70, 0.9));
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-glass, rgba(255, 255, 255, 0.08));
   color: var(--fg, #fafaf9);
 }
 html.dark .dropdown-item, [data-theme="dark"] .dropdown-item, .dark .dropdown-item {

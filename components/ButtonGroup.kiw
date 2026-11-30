@@ -44,7 +44,7 @@
   border-radius: 0 !important;
   border: none !important;
   box-shadow: none !important;
-  border-right: 1.5px solid var(--border, #1c1917) !important;
+  border-right: 1px solid var(--border-subtle, var(--border)) !important;
   padding: 0.5rem 1rem;
   font-size: 0.82rem;
   font-weight: 800;
@@ -73,26 +73,26 @@
 .button-group > .btn-active,
 .button-group > [aria-pressed="true"],
 .button-group > [aria-current="page"] {
-  background: var(--primary, #10b981) !important;
-  color: var(--primary-content, #1c1917) !important;
+  background: var(--primary, #39D353) !important;
+  color: var(--primary-content, #0B1F3B) !important;
 }
 
 html.dark .button-group, [data-theme="dark"] .button-group, .dark .button-group {
-  border-color: var(--border, #fafaf9);
-  box-shadow: 2px 2px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html.dark .button-group > .btn, [data-theme="dark"] .button-group > .btn, .dark .button-group > .btn,
 html.dark .button-group > button, [data-theme="dark"] .button-group > button, .dark .button-group > button {
-  background: var(--bg, #1c1917);
+  background: var(--surface, #112646);
   color: var(--fg, #fafaf9);
-  border-right-color: var(--border, #fafaf9) !important;
+  border-right-color: var(--border-glass, rgba(255, 255, 255, 0.12)) !important;
 }
 html.dark .button-group > .btn:hover:not(:disabled), [data-theme="dark"] .button-group > .btn:hover:not(:disabled), .dark .button-group > .btn:hover:not(:disabled),
 html.dark .button-group > button:hover:not(:disabled), [data-theme="dark"] .button-group > button:hover:not(:disabled), .dark .button-group > button:hover:not(:disabled) {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #1c3a63);
 }
 html.dark .button-group > .btn-active, [data-theme="dark"] .button-group > .btn-active, .dark .button-group > .btn-active {
-  background: #10b981 !important;
-  color: #1c1917 !important;
+  background: var(--primary, #39D353) !important;
+  color: var(--primary-content, #0B1F3B) !important;
 }
 </style>

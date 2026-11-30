@@ -45,12 +45,12 @@
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
   outline: none;
   box-sizing: border-box;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 .search-field:focus {
   transform: translateY(-1px);
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08)));
-  border-color: var(--primary, #10b981);
+  box-shadow: 0 0 0 2px rgba(57, 211, 83, 0.25), var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  border-color: var(--primary, #39D353);
 }
 
 .search-kbd {
@@ -69,14 +69,14 @@
 }
 
 html.dark .search-field, [data-theme="dark"] .search-field, .dark .search-field {
-  background: var(--bg, #1c1917);
+  background: var(--surface, #112646);
   color: var(--fg, #fafaf9);
-  border-color: var(--border, #fafaf9);
-  box-shadow: 2px 2px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html.dark .search-field:focus, [data-theme="dark"] .search-field:focus, .dark .search-field:focus {
-  border-color: #10b981;
-  box-shadow: 4px 4px 0px #10b981;
+  border-color: var(--primary, #39D353);
+  box-shadow: 0 0 0 2px rgba(57, 211, 83, 0.35);
 }
 html.dark .search-kbd, [data-theme="dark"] .search-kbd, .dark .search-kbd {
   background: var(--bg-2, #112646);

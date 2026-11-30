@@ -36,7 +36,7 @@
   transition: box-shadow 0.12s ease;
 }
 .accordion-item[open] {
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08)));
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.08));
 }
 
 .accordion-header {
@@ -75,7 +75,7 @@
 .accordion-body {
   padding: 1rem 1.15rem;
   background: var(--bg, #fafaf9);
-  border-top: 1.5px solid var(--border-subtle, rgba(11, 31, 59, 0.15));
+  border-top: 1px solid var(--border-subtle, rgba(11, 31, 59, 0.15));
 }
 .accordion-item[open] .accordion-body {
   animation: kui-accordion-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -92,12 +92,13 @@
 }
 
 html.dark .accordion-item, [data-theme="dark"] .accordion-item, .dark .accordion-item {
-  background: var(--bg, #1c1917);
-  border-color: var(--border, #fafaf9);
-  box-shadow: 2px 2px 0px #10b981;
+  background: var(--surface-glass, rgba(17, 38, 70, 0.75));
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.08));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.25));
 }
 html.dark .accordion-item[open], [data-theme="dark"] .accordion-item[open], .dark .accordion-item[open] {
-  box-shadow: 4px 4px 0px #10b981;
+  border-color: var(--primary, #39D353);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.4), 0 0 8px rgba(57, 211, 83, 0.15);
 }
 html.dark .accordion-header, [data-theme="dark"] .accordion-header, .dark .accordion-header {
   background: var(--bg-2, #112646);

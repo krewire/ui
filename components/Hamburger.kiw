@@ -50,11 +50,12 @@
 .hamburger:hover {
   background: var(--bg-2, #f2ede4);
   transform: translateY(-1px);
-  box-shadow: 3px 3px 0px var(--border, #1c1917);
+  border-color: var(--border-strong, var(--border));
+  box-shadow: var(--shadow, 0 2px 4px 0 rgba(0, 0, 0, 0.08));
 }
 .hamburger:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  transform: translateY(0);
+  box-shadow: none;
 }
 .hamburger-box {
   position: relative;
@@ -93,15 +94,18 @@
 }
 
 html[data-theme="dark"] .hamburger,
+[data-theme="dark"] .hamburger,
 .dark .hamburger {
-  background: var(--bg-dark, #071426);
-  color: var(--fg-dark, #fafaf9);
-  border-color: var(--border-dark, #fafaf9);
-  box-shadow: 2px 2px 0px var(--border-dark, #fafaf9);
+  background: var(--surface, #112646);
+  color: var(--fg, #fafaf9);
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html[data-theme="dark"] .hamburger:hover,
+[data-theme="dark"] .hamburger:hover,
 .dark .hamburger:hover {
-  background: var(--bg-dark-2, #0d223f);
-  box-shadow: 3px 3px 0px var(--border-dark, #fafaf9);
+  background: var(--bg-2, #1c3a63);
+  border-color: var(--primary, #39D353);
+  box-shadow: var(--shadow, 0 2px 8px rgba(0, 0, 0, 0.4));
 }
 </style>

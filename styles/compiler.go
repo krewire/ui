@@ -210,6 +210,9 @@ func (c *Compiler) renderTokens() string {
 
   --surface: #ffffff;
   --surface-muted: #F2EDE4;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border-glass: rgba(226, 222, 212, 0.75);
+  --glass-blur: blur(12px);
   --accent-cyan: #00D1C1;
 }
 
@@ -248,6 +251,9 @@ html.dark,
 
   --surface: #0f284a;
   --surface-muted: #071527;
+  --surface-glass: rgba(17, 38, 70, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(12px);
 
   --pop-border: 1px solid #1c3a63;
   --pop-border-thin: 1px solid #132c4d;

@@ -59,7 +59,7 @@ const componentCSS = `
   font-size: 0.75rem;
   font-weight: 800;
   border-radius: 999px;
-  border: 1.5px solid var(--ui-border);
+  border: 1px solid var(--ui-border);
   background: var(--ui-surface);
   color: var(--ui-fg);
   font-family: var(--ui-font-mono);

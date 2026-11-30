@@ -27,29 +27,33 @@
 
 <style>
 .code-window {
-  background: #1c1917;
+  background: #0B1F3B;
   color: #fafaf9;
   border-radius: var(--radius, 12px);
   overflow: hidden;
-  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08)));
-  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px -4px rgba(11, 31, 59, 0.18), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
+  border: 1px solid var(--border-glass, rgba(226, 222, 212, 0.3));
   max-width: 100%;
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
 }
-html[data-theme="dark"] .code-window {
+html[data-theme="dark"] .code-window,
+[data-theme="dark"] .code-window,
+.dark .code-window {
   background: #071426;
-  border-color: #fafaf9;
-  box-shadow: 6px 6px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.6), 0 0 16px rgba(57, 211, 83, 0.1);
 }
 .code-window-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #112646;
-  border-bottom: 2px solid var(--border, #1c1917);
+  background: rgba(17, 38, 70, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 @media (min-width: 640px) {
   .code-window-bar {
@@ -61,9 +65,11 @@ html[data-theme="dark"] .code-window {
     padding: 12px 18px;
   }
 }
-html[data-theme="dark"] .code-window-bar {
-  background: #1c1917;
-  border-bottom-color: #fafaf9;
+html[data-theme="dark"] .code-window-bar,
+[data-theme="dark"] .code-window-bar,
+.dark .code-window-bar {
+  background: rgba(11, 31, 59, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 .code-window-dots {
   display: flex;

@@ -15,7 +15,7 @@ const (
 	styleDividerFill = ` style="flex:1; border:none; border-top:1px solid var(--ui-border-subtle, rgba(226, 222, 212, 0.6));"`
 	styleDividerText = ` style="font-size:0.75rem; font-weight:700; color:var(--ui-muted); text-transform:uppercase;"`
 	styleAlertIcon   = ` style="font-weight:900;"`
-	styleModal       = ` style="border:1px solid var(--ui-border-glass, rgba(226, 222, 212, 0.75)); border-radius:var(--ui-radius-lg, 16px); background:var(--ui-surface-glass, rgba(255, 255, 255, 0.85)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 20px 40px -4px rgba(11, 31, 59, 0.15); padding:0; max-width:540px; width:90%;"`
+	styleModal       = ` style="border:1px solid var(--ui-border-glass, rgba(226, 222, 212, 0.75)); border-radius:var(--ui-radius-lg, 16px); background:var(--ui-bg-glass, rgba(255, 255, 255, 0.85)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 20px 40px -4px rgba(11, 31, 59, 0.15); padding:0; max-width:540px; width:90%;"`
 	styleModalHead   = ` style="padding:1rem 1.25rem; border-bottom:1px solid var(--ui-border-subtle, rgba(226, 222, 212, 0.6)); display:flex; justify-content:space-between; align-items:center;"`
 	styleModalTitle  = ` style="margin:0; font-size:1.15rem; font-weight:800;"`
 	styleModalClose  = ` style="border:none; background:none; font-size:1.5rem; line-height:1; cursor:pointer;"`

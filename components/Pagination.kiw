@@ -83,12 +83,13 @@
 .page-btn:hover:not(.page-disabled), .page-number:hover:not(.page-current) {
   background: var(--bg-2, #f2ede4);
   transform: translateY(-1px);
-  box-shadow: 3px 3px 0px var(--border, #1c1917);
+  border-color: var(--border-strong, var(--border));
+  box-shadow: var(--shadow-sm, 0 2px 4px 0 rgba(0, 0, 0, 0.08));
 }
 
 .page-current {
-  background: var(--primary, #10b981) !important;
-  color: var(--primary-content, #1c1917) !important;
+  background: var(--primary, #39D353) !important;
+  color: var(--primary-content, #0B1F3B) !important;
   cursor: default;
   transform: none;
 }
@@ -121,14 +122,14 @@
 
 html.dark .page-btn, [data-theme="dark"] .page-btn, .dark .page-btn,
 html.dark .page-number, [data-theme="dark"] .page-number, .dark .page-number {
-  background: var(--bg, #1c1917);
+  background: var(--surface, #112646);
   color: var(--fg, #fafaf9);
-  border-color: var(--border, #fafaf9);
-  box-shadow: 2px 2px 0px #10b981;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html.dark .page-current, [data-theme="dark"] .page-current, .dark .page-current {
-  background: #10b981 !important;
-  color: #1c1917 !important;
-  box-shadow: 2px 2px 0px #fafaf9;
+  background: var(--primary, #39D353) !important;
+  color: var(--primary-content, #0B1F3B) !important;
+  box-shadow: 0 0 10px rgba(57, 211, 83, 0.35);
 }
 </style>

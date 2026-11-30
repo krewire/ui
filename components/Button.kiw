@@ -40,7 +40,7 @@
 }
 .btn:hover:not(:disabled):not([aria-disabled="true"]) {
   transform: translateY(-1px);
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08)));
+  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08));
 }
 .btn:active:not(:disabled):not([aria-disabled="true"]) {
   transform: translate(0px, 0px);
@@ -125,18 +125,19 @@ html[data-theme="dark"] .btn-primary,
 .dark .btn-primary,
 html[data-theme="dark"] a.btn-primary,
 .dark a.btn-primary {
-  background: #10b981;
-  color: #1c1917 !important;
-  border-color: #fafaf9;
-  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(57, 211, 83, 0.15));
+  background: #39D353;
+  color: #0B1F3B !important;
+  border-color: #39D353;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(57, 211, 83, 0.25));
 }
 html[data-theme="dark"] .btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark .btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 html[data-theme="dark"] a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: #4ae664;
-  color: #1c1917 !important;
-  box-shadow: var(--shadow-md, 0 4px 12px rgba(57, 211, 83, 0.2));
+  background: #5eed75;
+  color: #0B1F3B !important;
+  border-color: #5eed75;
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(57, 211, 83, 0.35));
 }
 
 html[data-theme="dark"] .btn-secondary,
@@ -145,8 +146,8 @@ html[data-theme="dark"] a.btn-secondary,
 .dark a.btn-secondary {
   background: #112646;
   color: #fafaf9 !important;
-  border-color: #fafaf9;
-  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.15));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html[data-theme="dark"] .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
@@ -154,7 +155,8 @@ html[data-theme="dark"] a.btn-secondary:hover:not(:disabled):not([aria-disabled=
 .dark a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
   background: #1a3865;
   color: #ffffff !important;
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08));
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.25));
+  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.3));
 }
 
 html[data-theme="dark"] .btn-outline,
@@ -163,7 +165,7 @@ html[data-theme="dark"] a.btn-outline,
 .dark a.btn-outline {
   background: transparent;
   color: #fafaf9 !important;
-  border-color: #fafaf9;
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.2));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
 }
 html[data-theme="dark"] .btn-outline:hover:not(:disabled):not([aria-disabled="true"]),

@@ -71,7 +71,7 @@ func (p *Panel) Render() template.HTML {
 	}
 
 	if p.Footer != nil {
-		b.WriteString(`<div style="padding:0.75rem 1.25rem; border-top:1.5px solid var(--ui-border); background:var(--ui-surface)">` + string(p.Footer.Render()) + `</div>`)
+		b.WriteString(`<div style="padding:0.75rem 1.25rem; border-top:1px solid var(--ui-border-subtle, var(--ui-border)); background:var(--ui-surface)">` + string(p.Footer.Render()) + `</div>`)
 	}
 
 	b.WriteString(`</div>`)

@@ -99,17 +99,20 @@
 }
 
 html[data-theme="dark"] .toggle-switch-label,
+[data-theme="dark"] .toggle-switch-label,
 .dark .toggle-switch-label {
-  color: var(--fg-dark, #fafaf9);
+  color: var(--fg, #fafaf9);
 }
 html[data-theme="dark"] .toggle-switch-track,
+[data-theme="dark"] .toggle-switch-track,
 .dark .toggle-switch-track {
-  background: var(--bg-dark-2, #0d223f);
-  border-color: var(--border-dark, #fafaf9);
-  box-shadow: 2px 2px 0px var(--border-dark, #fafaf9);
+  background: var(--bg-2, #112646);
+  border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html[data-theme="dark"] .toggle-switch-thumb,
+[data-theme="dark"] .toggle-switch-thumb,
 .dark .toggle-switch-thumb {
-  background: var(--fg-dark, #fafaf9);
+  background: var(--fg, #fafaf9);
 }
 </style>
