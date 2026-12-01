@@ -58,6 +58,13 @@ func TestCompiler_ScopedPrefix(t *testing.T) {
 	if !strings.Contains(drawerOut, "behaviors.drawer") || !strings.Contains(drawerOut, "drawer-open") {
 		t.Error("expected drawer behavior with drawer-open class toggle for kui-drawer-toggle")
 	}
+
+	animOut := js.NewCompiler().GenerateJS([]string{"kui-reveal", "kui-enter", "kui-leave"})
+	for _, want := range []string{"behaviors.transition", "api.enter", "api.leave", "behaviors.reveal", "IntersectionObserver"} {
+		if !strings.Contains(animOut, want) {
+			t.Errorf("expected %q in transition/reveal output", want)
+		}
+	}
 }
 
 func TestRuntime_IncludesAllDirectivesAndBehaviors(t *testing.T) {

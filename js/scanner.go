@@ -10,7 +10,7 @@ import (
 
 var (
 	dataAttrRe      = regexp.MustCompile(`data-([a-z0-9-]+)`)
-	directiveAttrRe = regexp.MustCompile(`\b([a-z0-9]+-(?:data|show|text|html|model|if|for|init|effect|ref|cloak|on|bind|toggle|dismiss|copy|tabs|tab|modal|drawer|dropdown|collapse|theme-toggle))\b`)
+	directiveAttrRe = regexp.MustCompile(`\b([a-z0-9]+-(?:data|show|text|html|model|if|for|init|effect|ref|cloak|on|bind|toggle|dismiss|copy|tabs|tab|modal|drawer|dropdown|collapse|theme-toggle|reveal|transition|enter|leave))\b`)
 	shorthandOnRe   = regexp.MustCompile(`\s@[a-z0-9.-]+`)
 	shorthandBindRe = regexp.MustCompile(`\s:[a-z0-9-]+=`)
 	classToken      = regexp.MustCompile(`(?:class|className)\s*=\s*["']([^"']+)["']`)

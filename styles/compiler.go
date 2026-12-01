@@ -362,5 +362,61 @@ func (c *Compiler) renderAnimations() string {
 
 [data-state="open"] {
   display: block;
+}
+
+/* --- Scoped Enter / Leave & Scroll-Reveal Transitions --- */
+.` + c.prefix + `enter,
+.` + c.prefix + `leave {
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.` + c.prefix + `enter-from,
+.` + c.prefix + `leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+}
+.` + c.prefix + `enter-to,
+.` + c.prefix + `leave-from {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-` + c.prefix + `reveal],
+[` + c.prefix + `reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+[data-` + c.prefix + `reveal="fade-in"],
+[` + c.prefix + `reveal="fade-in"] {
+  transform: none;
+}
+[data-` + c.prefix + `reveal="zoom-in"],
+[` + c.prefix + `reveal="zoom-in"] {
+  transform: scale(0.96);
+}
+[data-` + c.prefix + `reveal="slide-left"],
+[` + c.prefix + `reveal="slide-left"] {
+  transform: translateX(-20px);
+}
+[data-` + c.prefix + `reveal="slide-right"],
+[` + c.prefix + `reveal="slide-right"] {
+  transform: translateX(20px);
+}
+.` + c.prefix + `reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.` + c.prefix + `reveal-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-` + c.prefix + `reveal],
+  [` + c.prefix + `reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }`
 }
