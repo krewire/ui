@@ -17,15 +17,15 @@ var SemanticComponents = []SemanticComponent{
 		CSS: `.badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.375rem;
   border-radius: 9999px;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.7rem;
   font-family: var(--ui-font-sans);
   font-size: var(--ui-text-xs);
   line-height: var(--ui-leading-snug);
-  font-weight: var(--ui-font-semibold);
-  letter-spacing: var(--ui-tracking-wide);
-  border: 1px solid var(--border);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
   box-shadow: none;
   white-space: nowrap;
 }
@@ -94,18 +94,18 @@ var SemanticComponents = []SemanticComponent{
   width: 100%;
   min-width: 0;
   flex-direction: column;
-  border-radius: var(--ui-radius-lg, 12px);
+  border-radius: var(--ui-radius-lg, 14px);
   background-color: var(--surface);
-  padding: 1.25rem;
-  border: 1px solid var(--border);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle, var(--border));
   box-shadow: var(--ui-shadow-sm);
   transition: transform var(--ui-duration-fast) var(--ui-ease-standard), box-shadow var(--ui-duration-fast) var(--ui-ease-standard), border-color var(--ui-duration-fast) var(--ui-ease-standard);
   box-sizing: border-box;
 }
 .card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   box-shadow: var(--ui-shadow-md);
-  border-color: var(--border-focus);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
 }
 .card-clickable {
   text-decoration: none;
@@ -168,19 +168,19 @@ var SemanticComponents = []SemanticComponent{
   gap: 0.5rem;
   font-family: inherit;
   font-weight: 600;
-  border-radius: var(--radius, 8px);
-  border: 1px solid var(--border);
-  box-shadow: var(--ui-shadow-sm);
+  border-radius: var(--radius, 10px);
+  border: 1px solid var(--border-subtle, var(--border));
+  box-shadow: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s var(--ui-ease-standard), box-shadow 0.15s var(--ui-ease-standard), background-color 0.15s ease, border-color 0.15s ease;
   line-height: 1.25;
   white-space: nowrap;
   box-sizing: border-box;
 }
 .btn:hover:not(:disabled):not([aria-disabled="true"]) {
   transform: translateY(-1px);
-  box-shadow: var(--ui-shadow);
+  box-shadow: var(--ui-shadow-sm);
 }
 .btn:active:not(:disabled):not([aria-disabled="true"]) {
   transform: translateY(0px);
@@ -561,14 +561,18 @@ header.navbar {
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: var(--ui-shadow-sm) !important;
+  border-bottom: 1px solid var(--border-subtle, var(--border)) !important;
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: none !important;
   box-sizing: border-box;
 }
 :root[data-theme="dark"] .navbar,
 html[data-theme="dark"] .navbar,
 .dark .navbar {
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border-subtle, var(--border)) !important;
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent) !important;
 }
 .navbar .container-site {
   padding-top: 0.875rem !important;

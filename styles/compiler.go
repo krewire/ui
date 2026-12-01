@@ -161,32 +161,30 @@ func (c *Compiler) renderTokens() string {
 
   --ui-radius-xs: 4px;
   --ui-radius-sm: 6px;
-  --ui-radius: 8px;
-  --ui-radius-md: 10px;
-  --ui-radius-lg: 12px;
-  --ui-radius-xl: 16px;
+  --ui-radius: 10px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 14px;
+  --ui-radius-xl: 18px;
   --radius: var(--ui-radius);
   --radius-sm: var(--ui-radius-sm);
   --radius-lg: var(--ui-radius-lg);
 
-  --shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.05);
-  --shadow: 0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(11, 31, 59, 0.08), 0 4px 6px -4px rgba(11, 31, 59, 0.03);
-  --shadow-xl: 0 20px 25px -5px rgba(11, 31, 59, 0.08), 0 8px 10px -6px rgba(11, 31, 59, 0.03);
+  --ui-duration-fast: 150ms;
+  --ui-duration-normal: 220ms;
+  --ui-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.03);
+  --shadow: 0 2px 6px -1px rgba(11, 31, 59, 0.04), 0 1px 2px -1px rgba(11, 31, 59, 0.03);
+  --shadow-md: 0 6px 16px -4px rgba(11, 31, 59, 0.06), 0 2px 6px -2px rgba(11, 31, 59, 0.03);
+  --shadow-lg: 0 12px 28px -6px rgba(11, 31, 59, 0.07), 0 4px 10px -4px rgba(11, 31, 59, 0.03);
+  --shadow-xl: 0 20px 40px -8px rgba(11, 31, 59, 0.08), 0 8px 16px -6px rgba(11, 31, 59, 0.03);
 
   --ui-shadow-sm: var(--shadow-sm);
   --ui-shadow: var(--shadow);
   --ui-shadow-md: var(--shadow-md);
   --ui-shadow-lg: var(--shadow-lg);
   --ui-shadow-xl: var(--shadow-xl);
-
-  --pop-border: 1px solid var(--border, #e2ded4);
-  --pop-border-thin: 1px solid var(--border-subtle, #ede9e0);
-  --pop-shadow: var(--shadow-sm);
-  --pop-shadow-lg: var(--shadow-md);
-  --pop-shadow-sm: var(--shadow-sm);
-  --pop-shadow-hover: var(--shadow-md);
 
   --bg: #FAF8F4;
   --bg-2: #F2EDE4;
@@ -261,16 +259,9 @@ html.dark,
 
   --surface: #0f284a;
   --surface-muted: #071527;
-  --surface-glass: rgba(17, 38, 70, 0.75);
+  --surface-glass: rgba(17, 38, 70, 0.72);
   --border-glass: rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(12px);
-
-  --pop-border: 1px solid #1c3a63;
-  --pop-border-thin: 1px solid #132c4d;
-  --pop-shadow: var(--ui-shadow-sm);
-  --pop-shadow-lg: var(--ui-shadow-md);
-  --pop-shadow-sm: var(--ui-shadow-sm);
-  --pop-shadow-hover: var(--ui-shadow-md);
+  --glass-blur: blur(14px);
 }`
 }
 

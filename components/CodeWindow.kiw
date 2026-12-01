@@ -29,10 +29,10 @@
 .code-window {
   background: #0B1F3B;
   color: #fafaf9;
-  border-radius: var(--radius, 12px);
+  border-radius: var(--radius-lg, 14px);
   overflow: hidden;
-  box-shadow: 0 12px 30px -4px rgba(11, 31, 59, 0.18), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
-  border: 1px solid var(--border-glass, rgba(226, 222, 212, 0.3));
+  box-shadow: var(--ui-shadow-lg, 0 12px 28px -6px rgba(11, 31, 59, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.08);
   max-width: 100%;
   min-width: 0;
   width: 100%;
@@ -42,8 +42,8 @@ html[data-theme="dark"] .code-window,
 [data-theme="dark"] .code-window,
 .dark .code-window {
   background: #071426;
-  border-color: var(--border-glass, rgba(255, 255, 255, 0.1));
-  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.6), 0 0 16px rgba(57, 211, 83, 0.1);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.35);
 }
 .code-window-bar {
   display: flex;

@@ -37,9 +37,9 @@
   position: relative;
   background: #0B1F3B;
   color: #fafaf9;
-  border-radius: var(--radius, 10px);
-  border: 1px solid var(--border-glass, rgba(226, 222, 212, 0.3));
-  box-shadow: 0 10px 25px -4px rgba(11, 31, 59, 0.15), var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--ui-shadow-md, 0 6px 16px -4px rgba(11, 31, 59, 0.08));
   box-sizing: border-box;
   max-width: 100%;
   overflow: hidden;
@@ -48,8 +48,8 @@ html[data-theme="dark"] .terminal,
 [data-theme="dark"] .terminal,
 .dark .terminal {
   background: #071426;
-  border-color: var(--border-glass, rgba(255, 255, 255, 0.1));
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.6), 0 0 14px rgba(57, 211, 83, 0.1);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.3);
 }
 .terminal-bar {
   display: flex;
