@@ -587,6 +587,21 @@ html[data-theme="dark"] .navbar,
   }
 }`,
 	},
+	{
+		Name:    "CodeInline",
+		Trigger: "code-inline",
+		CSS: `.code-inline {
+  border-radius: var(--ui-radius-xs, 4px);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-text-xs);
+  font-weight: var(--ui-font-bold);
+  background-color: var(--bg-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  line-height: var(--ui-leading-normal);
+}`,
+	},
 }
 
 // RenderSemanticCSS generates the CSS rules for semantic components whose triggers are matched.

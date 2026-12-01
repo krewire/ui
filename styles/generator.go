@@ -3,6 +3,7 @@ package styles
 import (
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -569,10 +570,21 @@ func resolveBaseUtility(cls string) string {
 	}
 
 	// 5. Spacing: p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml, gap, gap-x, gap-y
-	parts := strings.SplitN(cls, "-", 2)
-	if len(parts) == 2 {
-		prefix := parts[0]
-		valKey := parts[1]
+	var prefix, valKey string
+	switch {
+	case strings.HasPrefix(cls, "gap-x-"):
+		prefix = "gap-x"
+		valKey = strings.TrimPrefix(cls, "gap-x-")
+	case strings.HasPrefix(cls, "gap-y-"):
+		prefix = "gap-y"
+		valKey = strings.TrimPrefix(cls, "gap-y-")
+	default:
+		if parts := strings.SplitN(cls, "-", 2); len(parts) == 2 {
+			prefix = parts[0]
+			valKey = parts[1]
+		}
+	}
+	if prefix != "" {
 		valKeyNorm := strings.ReplaceAll(valKey, "_", ".")
 		if val, ok := spacingScale[valKeyNorm]; ok {
 			switch prefix {
@@ -816,6 +828,10 @@ func resolveBaseUtility(cls string) string {
 		return "background-color: var(--surface);"
 	case "bg-bg":
 		return "background-color: var(--bg);"
+	case "bg-bg-2":
+		return "background-color: var(--bg-2);"
+	case "bg-card":
+		return "background-color: var(--card, var(--surface));"
 	case "bg-muted":
 		return "background-color: var(--bg-2);"
 	case "bg-subtle":
@@ -887,6 +903,8 @@ func resolveBaseUtility(cls string) string {
 	case "border-border":
 		return "border-color: var(--border);"
 	case "border-subtle":
+		return "border-color: var(--border-subtle, var(--border));"
+	case "border-border-subtle":
 		return "border-color: var(--border-subtle, var(--border));"
 	case "border-muted":
 		return "border-color: var(--border);"
@@ -1196,8 +1214,69 @@ func resolveBaseUtility(cls string) string {
 		return "aspect-ratio: 16 / 9;"
 	case "aspect-auto":
 		return "aspect-ratio: auto;"
+	case "animate-pulse":
+		return "animation: kui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;"
+	case "animate-spin":
+		return "animation: kui-spin 1s linear infinite;"
 	}
 
+	if strings.Contains(cls, "/") {
+		if decl := resolveColorOpacity(cls); decl != "" {
+			return decl
+		}
+	}
+
+	return ""
+}
+
+var colorTokenExprs = map[string]string{
+	"primary":       "var(--primary)",
+	"secondary":     "var(--secondary)",
+	"accent":        "var(--accent)",
+	"surface":       "var(--surface)",
+	"bg":            "var(--bg)",
+	"bg-2":          "var(--bg-2)",
+	"card":          "var(--card, var(--surface))",
+	"fg":            "var(--fg)",
+	"muted":         "var(--fg-muted)",
+	"subtle":        "var(--fg-subtle, var(--fg-muted))",
+	"border":        "var(--border)",
+	"border-subtle": "var(--border-subtle, var(--border))",
+	"error":         "var(--error)",
+	"success":       "var(--success, #10b981)",
+	"warning":       "var(--warning, #f59e0b)",
+	"info":          "var(--info, #3b82f6)",
+	"white":         "#ffffff",
+	"black":         "#000000",
+}
+
+// resolveColorOpacity resolves color utilities with an explicit /opacity suffix
+// (e.g., bg-primary/20, text-fg/80, border-border/50) using CSS color-mix.
+func resolveColorOpacity(cls string) string {
+	base, alphaStr, ok := strings.Cut(cls, "/")
+	if !ok {
+		return ""
+	}
+	pct, err := strconv.Atoi(alphaStr)
+	if err != nil || pct < 0 || pct > 100 {
+		return ""
+	}
+	prefixes := []struct {
+		prefix string
+		prop   string
+	}{
+		{"bg-", "background-color"},
+		{"text-", "color"},
+		{"border-", "border-color"},
+	}
+	for _, p := range prefixes {
+		if strings.HasPrefix(base, p.prefix) {
+			token := strings.TrimPrefix(base, p.prefix)
+			if expr, exists := colorTokenExprs[token]; exists {
+				return fmt.Sprintf("%s: color-mix(in srgb, %s %d%%, transparent);", p.prop, expr, pct)
+			}
+		}
+	}
 	return ""
 }
 

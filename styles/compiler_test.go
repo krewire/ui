@@ -123,3 +123,39 @@ func TestCompiler_ScopedPrefix(t *testing.T) {
 		}
 	}
 }
+
+func TestCompiler_CompletedUtilities(t *testing.T) {
+	c := styles.NewCompiler()
+	out := c.GenerateCSS([]string{
+		"kui-gap-x-4",
+		"kui-gap-y-2",
+		"kui-gap-y-3",
+		"code-inline",
+		"kui-bg-bg-2",
+		"kui-bg-card",
+		"kui-border-border-subtle",
+		"kui-animate-pulse",
+		"kui-animate-spin",
+		"kui-bg-primary/20",
+		"kui-bg-success/20",
+	})
+	for _, want := range []string{
+		".kui-gap-x-4 { column-gap: 1rem; }",
+		".kui-gap-y-2 { row-gap: 0.5rem; }",
+		".kui-gap-y-3 { row-gap: 0.75rem; }",
+		".code-inline {",
+		".kui-bg-bg-2 { background-color: var(--bg-2); }",
+		".kui-bg-card { background-color: var(--card, var(--surface)); }",
+		".kui-border-border-subtle { border-color: var(--border-subtle, var(--border)); }",
+		".kui-animate-pulse { animation: kui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }",
+		".kui-animate-spin { animation: kui-spin 1s linear infinite; }",
+		"@keyframes kui-pulse {",
+		"@keyframes kui-spin {",
+		".kui-bg-primary\\/20 { background-color: color-mix(in srgb, var(--primary) 20%, transparent); }",
+		".kui-bg-success\\/20 { background-color: color-mix(in srgb, var(--success, #10b981) 20%, transparent); }",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in CSS output", want)
+		}
+	}
+}

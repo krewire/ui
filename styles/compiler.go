@@ -343,6 +343,16 @@ func (c *Compiler) renderAnimations() string {
   to { opacity: 0; transform: scale(0.97) translateY(4px); }
 }
 
+@keyframes kui-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes kui-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .animate-in {
   animation-duration: var(--kui-duration-normal);
   animation-timing-function: var(--kui-ease-standard);
