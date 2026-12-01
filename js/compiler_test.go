@@ -53,6 +53,11 @@ func TestCompiler_ScopedPrefix(t *testing.T) {
 	if strings.Contains(out, "root.kui =") {
 		t.Error("expected root.kui alias not to be bound when custom prefix is used")
 	}
+
+	drawerOut := js.NewCompiler().GenerateJS([]string{"kui-drawer-toggle"})
+	if !strings.Contains(drawerOut, "behaviors.drawer") || !strings.Contains(drawerOut, "drawer-open") {
+		t.Error("expected drawer behavior with drawer-open class toggle for kui-drawer-toggle")
+	}
 }
 
 func TestRuntime_IncludesAllDirectivesAndBehaviors(t *testing.T) {
