@@ -12,7 +12,7 @@
     </div>
 
     <!-- Main / Desktop navigation slot -->
-    <div class="ml-auto hidden md:flex items-center gap-1 nav-menu">
+    <div class="ml-auto hidden lg:flex items-center gap-1 nav-menu">
       {#if showEcosystemMenu}
         {#if body}
           <NavMenu show-ecosystem-menu=true show-products-dropdown=true hide-links=true />
@@ -49,12 +49,12 @@
       </a>
       {/if}
       <ThemeSwitch />
-      <Hamburger id="nav-toggler" label="Toggle menu" controls="nav-mobile-menu" data-drawer-toggle="nav-mobile-menu" class="navbar-hamburger md:hidden shrink-0" />
+      <Hamburger id="nav-toggler" label="Toggle menu" controls="nav-mobile-menu" data-drawer-toggle="nav-mobile-menu" class="navbar-hamburger lg:hidden shrink-0" />
     </div>
   </div>
 
   <!-- Mobile navigation drawer -->
-  <div id="nav-mobile-menu" class="drawer drawer-right md:hidden" role="dialog" aria-modal="true" aria-label="Menu" data-kiw-component="Drawer">
+  <div id="nav-mobile-menu" class="drawer drawer-right lg:hidden" role="dialog" aria-modal="true" aria-label="Menu" data-kiw-component="Drawer">
     <div class="drawer-panel max-w-sm sm:max-w-md w-full">
       <div class="drawer-head">
         <div class="drawer-title-area">
@@ -185,22 +185,6 @@ if (typeof window !== 'undefined' && !window.__kuiDropdownListenerInstalled) {
 </script>
 
 <style>
-/* Navbar border and consistent vertical padding */
-.navbar,
-header.navbar {
-  border: none !important;
-  border-top: none !important;
-  border-left: none !important;
-  border-right: none !important;
-  border-bottom: 1px solid var(--border) !important;
-}
-
-:root[data-theme="dark"] .navbar,
-html[data-theme="dark"] .navbar,
-.dark .navbar {
-  border-bottom: 1px solid var(--border) !important;
-}
-
 .navbar .container-site {
   padding-top: 0.875rem !important;
   padding-bottom: 0.875rem !important;
@@ -211,7 +195,7 @@ html[data-theme="dark"] .navbar,
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-menu,
   div.nav-menu,
   nav.nav-menu,

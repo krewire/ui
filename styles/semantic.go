@@ -611,7 +611,7 @@ html[data-theme="dark"] .navbar,
 .nav-menu {
   display: none;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-menu,
   div.nav-menu,
   nav.nav-menu,
@@ -631,8 +631,6 @@ html[data-theme="dark"] .navbar,
   .navbar-hamburger {
     display: none !important;
   }
-}
-@media (min-width: 1024px) {
   .navbar-github {
     display: inline-flex !important;
   }
