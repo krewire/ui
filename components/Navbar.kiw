@@ -60,7 +60,7 @@
         <div class="drawer-title-area">
           <h3 class="drawer-title">Menu</h3>
         </div>
-        <button type="button" class="drawer-close" aria-label="Close drawer" data-drawer-close="nav-mobile-menu" data-kui-drawer-close="nav-mobile-menu">
+        <button type="button" class="drawer-close" aria-label="Close drawer" data-kui-drawer-close="nav-mobile-menu">
           ✕
         </button>
       </div>
@@ -159,7 +159,7 @@
       </div>
     </div>
   </div>
-  <div id="nav-mobile-menu-backdrop" class="drawer-backdrop lg:hidden" data-drawer-backdrop="nav-mobile-menu" data-kui-drawer-backdrop="nav-mobile-menu" data-kui-drawer-close="nav-mobile-menu" aria-hidden="true"></div>
+  <div id="nav-mobile-menu-backdrop" class="drawer-backdrop lg:hidden" data-kui-drawer-backdrop="nav-mobile-menu" data-kui-drawer-close="nav-mobile-menu" aria-hidden="true"></div>
 </header>
 
 <script>

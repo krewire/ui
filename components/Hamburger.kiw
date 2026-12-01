@@ -5,7 +5,7 @@
   aria-label="{#if label}{label}{:else if Label}{Label}{:else}Toggle navigation{/if}"
   aria-expanded="{#if expanded}{expanded}{:else if Expanded}{Expanded}{:else}false{/if}"
   {#if controls}aria-controls="{controls}"{:else if Controls}aria-controls="{Controls}"{/if}
-  {#if dataDrawerToggle}data-drawer-toggle="{dataDrawerToggle}" data-kui-drawer-toggle="{dataDrawerToggle}"{:else if DataDrawerToggle}data-drawer-toggle="{DataDrawerToggle}" data-kui-drawer-toggle="{DataDrawerToggle}"{:else if controls}data-drawer-toggle="{controls}" data-kui-drawer-toggle="{controls}"{:else if Controls}data-drawer-toggle="{Controls}" data-kui-drawer-toggle="{Controls}"{/if}
+  {#if dataDrawerToggle}data-kui-drawer-toggle="{dataDrawerToggle}"{:else if DataDrawerToggle}data-kui-drawer-toggle="{DataDrawerToggle}"{:else if controls}data-kui-drawer-toggle="{controls}"{:else if Controls}data-kui-drawer-toggle="{Controls}"{/if}
   data-kiw-component="Hamburger">
   <span class="hamburger-box" aria-hidden="true">
     <span class="hamburger-line line-1"></span>
