@@ -609,6 +609,46 @@ html[data-theme="dark"] .navbar,
 }`,
 	},
 	{
+		Name:    "Brand",
+		Trigger: "brand",
+		CSS: `.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand:hover {
+  text-decoration: none;
+  color: var(--fg);
+}
+.brand-icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border-radius: var(--ui-radius, 10px);
+  background-color: var(--primary);
+  color: var(--primary-content);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.brand-name {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}`,
+	},
+	{
 		Name:    "CodeInline",
 		Trigger: "code-inline",
 		CSS: `.code-inline {
