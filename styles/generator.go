@@ -103,7 +103,7 @@ func ResolveUtility(rawClass string) (*Rule, bool) {
 }
 
 // ResolveUtilityWithPrefix resolves a utility class with an optional scoped
-// prefix (e.g. "kui-" or a custom prefix from krewire.yaml). It supports both
+// prefix (e.g. "kui-" or a custom scoped prefix). It supports both
 // `<variant>:<prefix><utility>` (e.g. "md:kui-grid-cols-2") and
 // `<prefix><variant>:<utility>` (e.g. "kui-md:grid-cols-2"), as well as
 // unprefixed utilities for backward compatibility with embedded .kiw templates.
