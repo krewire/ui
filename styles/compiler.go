@@ -284,6 +284,10 @@ a {
   text-decoration: none;
 }
 
+[kui-cloak], [data-kui-cloak] {
+  display: none !important;
+}
+
 button, input, select, textarea {
   font-family: inherit;
   font-size: inherit;

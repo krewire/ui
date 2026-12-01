@@ -1,0 +1,265 @@
+package js
+
+type behaviorSpec struct {
+	name     string
+	triggers []string
+	body     string
+}
+
+var behaviorRegistry = []behaviorSpec{
+	{
+		name:     "toggle",
+		triggers: []string{"toggle", "target", "navbar", "hamburger"},
+		body: `  function toggleTarget(trigger) {
+    var sel = trigger.getAttribute('data-' + P + 'toggle') || trigger.getAttribute(P + 'toggle');
+    if (!sel) return;
+    var targets = sel.charAt(0) === '#' || sel.charAt(0) === '.'
+      ? root.document.querySelectorAll(sel)
+      : [root.document.getElementById(sel)].filter(Boolean);
+    targets.forEach(function (el) {
+      var isHidden = el.classList.contains(P + 'hidden') || el.classList.contains('hidden') || el.getAttribute('data-state') === 'closed';
+      if (isHidden) {
+        el.classList.remove(P + 'hidden', 'hidden');
+        el.setAttribute('data-state', 'open');
+        trigger.setAttribute('aria-expanded', 'true');
+      } else {
+        el.classList.add(P + 'hidden');
+        el.setAttribute('data-state', 'closed');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  behaviors.toggle = function (scope) {
+    qsa(scope, '[data-' + P + 'toggle], [' + P + 'toggle]').forEach(function (btn) {
+      if (bound(btn, 'toggle')) return;
+      btn.addEventListener('click', function () { toggleTarget(btn); });
+    });
+  };
+  api.toggle = function (elOrSel) {
+    var el = typeof elOrSel === 'string' ? root.document.querySelector(elOrSel) : elOrSel;
+    if (el) toggleTarget(el);
+  };`,
+	},
+	{
+		name:     "dismiss",
+		triggers: []string{"dismiss", "alert", "toast"},
+		body: `  behaviors.dismiss = function (scope) {
+    qsa(scope, '[data-' + P + 'dismiss], [' + P + 'dismiss]').forEach(function (btn) {
+      if (bound(btn, 'dismiss')) return;
+      btn.addEventListener('click', function () {
+        var sel = btn.getAttribute('data-' + P + 'dismiss') || btn.getAttribute(P + 'dismiss');
+        var target = sel && sel !== 'true'
+          ? (root.document.querySelector(sel) || btn.closest(sel))
+          : btn.closest('.alert, .toast, [data-' + P + 'alert], [data-' + P + 'toast]');
+        if (target) {
+          target.setAttribute('data-state', 'closed');
+          target.classList.add(P + 'hidden');
+        }
+      });
+    });
+  };`,
+	},
+	{
+		name:     "copy",
+		triggers: []string{"copy", "terminal", "code-window"},
+		body: `  function copyText(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var orig = btn.getAttribute('data-' + P + 'copy-label') || btn.textContent;
+      btn.setAttribute('data-' + P + 'copy-label', orig);
+      btn.setAttribute('data-copied', 'true');
+      btn.textContent = btn.getAttribute('data-' + P + 'copied-text') || 'Copied';
+      root.setTimeout(function () {
+        btn.removeAttribute('data-copied');
+        btn.textContent = orig;
+      }, 1600);
+    };
+    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
+      root.navigator.clipboard.writeText(text).then(done).catch(function () {});
+    } else {
+      var ta = root.document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      root.document.body.appendChild(ta);
+      ta.select();
+      try { root.document.execCommand('copy'); done(); } catch (e) {}
+      root.document.body.removeChild(ta);
+    }
+  }
+  behaviors.copy = function (scope) {
+    qsa(scope, '[data-' + P + 'copy], [' + P + 'copy]').forEach(function (btn) {
+      if (bound(btn, 'copy')) return;
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-' + P + 'copy') || btn.getAttribute(P + 'copy');
+        var target = val && (val.charAt(0) === '#' || val.charAt(0) === '.') ? root.document.querySelector(val) : null;
+        copyText(target ? target.textContent.trim() : val, btn);
+      });
+    });
+  };
+  api.copy = function (text) { copyText(text, null); };`,
+	},
+	{
+		name:     "tabs",
+		triggers: []string{"tabs", "tab"},
+		body: `  behaviors.tabs = function (scope) {
+    qsa(scope, '[data-' + P + 'tabs], [' + P + 'tabs]').forEach(function (group) {
+      if (bound(group, 'tabs')) return;
+      var tabs = qsa(group, '[data-' + P + 'tab], [' + P + 'tab]');
+      function activate(tab) {
+        var targetId = tab.getAttribute('data-' + P + 'tab') || tab.getAttribute(P + 'tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('data-state', active ? 'active' : 'inactive');
+          var pid = t.getAttribute('data-' + P + 'tab') || t.getAttribute(P + 'tab');
+          var panel = pid ? root.document.getElementById(pid) : null;
+          if (panel) {
+            panel.hidden = !active;
+            panel.setAttribute('data-state', active ? 'open' : 'closed');
+          }
+        });
+        if (targetId) {
+          var el = root.document.getElementById(targetId);
+          if (el) el.hidden = false;
+        }
+      }
+      tabs.forEach(function (t, idx) {
+        t.addEventListener('click', function () { activate(t); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); var n = tabs[(idx + 1) % tabs.length]; n.focus(); activate(n); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); var p = tabs[(idx - 1 + tabs.length) % tabs.length]; p.focus(); activate(p); }
+        });
+      });
+    });
+  };`,
+	},
+	{
+		name:     "modal",
+		triggers: []string{"modal", "modal-open", "modal-close"},
+		body: `  function setModal(id, open) {
+    var el = typeof id === 'string' ? root.document.getElementById(id) : id;
+    if (!el) return;
+    el.setAttribute('data-state', open ? 'open' : 'closed');
+    el.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) el.classList.remove(P + 'hidden', 'hidden');
+    else el.classList.add(P + 'hidden');
+  }
+  behaviors.modal = function (scope) {
+    qsa(scope, '[data-' + P + 'modal-open], [' + P + 'modal-open]').forEach(function (btn) {
+      if (bound(btn, 'modal-open')) return;
+      btn.addEventListener('click', function () { setModal(btn.getAttribute('data-' + P + 'modal-open') || btn.getAttribute(P + 'modal-open'), true); });
+    });
+    qsa(scope, '[data-' + P + 'modal-close], [' + P + 'modal-close]').forEach(function (btn) {
+      if (bound(btn, 'modal-close')) return;
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-' + P + 'modal-close') || btn.getAttribute(P + 'modal-close');
+        setModal(id && id !== 'true' ? id : btn.closest('[data-' + P + 'modal], [' + P + 'modal], .modal'), false);
+      });
+    });
+    qsa(scope, '[data-' + P + 'modal], [' + P + 'modal]').forEach(function (m) {
+      if (bound(m, 'modal')) return;
+      m.addEventListener('click', function (e) { if (e.target === m) setModal(m, false); });
+    });
+    if (!root.__kuiEscModal) {
+      root.__kuiEscModal = true;
+      root.document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          qsa(root.document, '[data-' + P + 'modal][data-state="open"], [' + P + 'modal][data-state="open"]').forEach(function (m) { setModal(m, false); });
+        }
+      });
+    }
+  };
+  api.openModal = function (id) { setModal(id, true); };
+  api.closeModal = function (id) { setModal(id, false); };`,
+	},
+	{
+		name:     "drawer",
+		triggers: []string{"drawer", "drawer-open", "drawer-close"},
+		body: `  function setDrawer(el, open) {
+    if (typeof el === 'string') el = root.document.getElementById(el);
+    if (!el) return;
+    el.setAttribute('data-state', open ? 'open' : 'closed');
+    el.classList.toggle('open', open);
+  }
+  behaviors.drawer = function (scope) {
+    qsa(scope, '[data-' + P + 'drawer-open], [' + P + 'drawer-open]').forEach(function (btn) {
+      if (bound(btn, 'drawer-open')) return;
+      btn.addEventListener('click', function () { setDrawer(btn.getAttribute('data-' + P + 'drawer-open') || btn.getAttribute(P + 'drawer-open'), true); });
+    });
+    qsa(scope, '[data-' + P + 'drawer-close], [' + P + 'drawer-close]').forEach(function (btn) {
+      if (bound(btn, 'drawer-close')) return;
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-' + P + 'drawer-close') || btn.getAttribute(P + 'drawer-close');
+        setDrawer(id && id !== 'true' ? id : btn.closest('[data-' + P + 'drawer], [' + P + 'drawer], .drawer'), false);
+      });
+    });
+  };`,
+	},
+	{
+		name:     "dropdown",
+		triggers: []string{"dropdown", "dropdown-trigger", "dropdown-menu"},
+		body: `  behaviors.dropdown = function (scope) {
+    qsa(scope, '[data-' + P + 'dropdown], [' + P + 'dropdown]').forEach(function (dd) {
+      if (bound(dd, 'dropdown')) return;
+      var trigger = dd.querySelector('[data-' + P + 'dropdown-trigger], [' + P + 'dropdown-trigger]');
+      var menu = dd.querySelector('[data-' + P + 'dropdown-menu], [' + P + 'dropdown-menu]');
+      if (!trigger || !menu) return;
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = menu.getAttribute('data-state') !== 'open';
+        menu.setAttribute('data-state', open ? 'open' : 'closed');
+        menu.classList.toggle(P + 'hidden', !open);
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    if (!root.__kuiDropdownDoc) {
+      root.__kuiDropdownDoc = true;
+      root.document.addEventListener('click', function () {
+        qsa(root.document, '[data-' + P + 'dropdown-menu][data-state="open"], [' + P + 'dropdown-menu][data-state="open"]').forEach(function (m) {
+          m.setAttribute('data-state', 'closed');
+          m.classList.add(P + 'hidden');
+        });
+      });
+    }
+  };`,
+	},
+	{
+		name:     "collapse",
+		triggers: []string{"collapse", "accordion"},
+		body: `  behaviors.collapse = function (scope) {
+    qsa(scope, '[data-' + P + 'collapse], [' + P + 'collapse]').forEach(function (btn) {
+      if (bound(btn, 'collapse')) return;
+      btn.addEventListener('click', function () {
+        var target = root.document.querySelector(btn.getAttribute('data-' + P + 'collapse') || btn.getAttribute(P + 'collapse'));
+        if (!target) return;
+        var open = target.getAttribute('data-state') !== 'open';
+        target.setAttribute('data-state', open ? 'open' : 'closed');
+        target.classList.toggle(P + 'hidden', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  };`,
+	},
+	{
+		name:     "theme",
+		triggers: []string{"theme-toggle", "theme-switch"},
+		body: `  function setTheme(mode) {
+    var html = root.document.documentElement;
+    var dark = mode === 'dark';
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    html.classList.toggle('dark', dark);
+    try { root.localStorage.setItem(P + 'theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  behaviors.theme = function (scope) {
+    qsa(scope, '[data-' + P + 'theme-toggle], [' + P + 'theme-toggle]').forEach(function (btn) {
+      if (bound(btn, 'theme')) return;
+      btn.addEventListener('click', function () {
+        var isDark = root.document.documentElement.classList.contains('dark') || root.document.documentElement.getAttribute('data-theme') === 'dark';
+        setTheme(isDark ? 'light' : 'dark');
+      });
+    });
+  };
+  api.setTheme = setTheme;`,
+	},
+}

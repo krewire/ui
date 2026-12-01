@@ -9,18 +9,32 @@ import (
 )
 
 var (
-	dataAttrRe = regexp.MustCompile(`data-([a-z0-9-]+)`)
-	classToken = regexp.MustCompile(`(?:class|className)\s*=\s*["']([^"']+)["']`)
+	dataAttrRe      = regexp.MustCompile(`data-([a-z0-9-]+)`)
+	directiveAttrRe = regexp.MustCompile(`\b([a-z0-9]+-(?:data|show|text|html|model|if|for|init|effect|ref|cloak|on|bind|toggle|dismiss|copy|tabs|tab|modal|drawer|dropdown|collapse|theme-toggle))\b`)
+	shorthandOnRe   = regexp.MustCompile(`\s@[a-z0-9.-]+`)
+	shorthandBindRe = regexp.MustCompile(`\s:[a-z0-9-]+=`)
+	classToken      = regexp.MustCompile(`(?:class|className)\s*=\s*["']([^"']+)["']`)
 )
 
-// ScanSource extracts interactive behavior tokens and data-* triggers from
-// HTML, .kiw, template, Markdown, Go, or JS source code.
+// ScanSource extracts interactive behavior tokens, reactive directives, and
+// data-* triggers from HTML, .kiw, template, Markdown, Go, or JS source code.
 func ScanSource(src string) []string {
 	seen := make(map[string]bool)
 	for _, m := range dataAttrRe.FindAllStringSubmatch(src, -1) {
 		if len(m) > 1 {
 			seen[m[1]] = true
 		}
+	}
+	for _, m := range directiveAttrRe.FindAllStringSubmatch(src, -1) {
+		if len(m) > 1 {
+			seen[m[1]] = true
+		}
+	}
+	if shorthandOnRe.MatchString(src) {
+		seen["@"] = true
+	}
+	if shorthandBindRe.MatchString(src) {
+		seen[":"] = true
 	}
 	for _, m := range classToken.FindAllStringSubmatch(src, -1) {
 		if len(m) > 1 {
@@ -36,8 +50,8 @@ func ScanSource(src string) []string {
 	return out
 }
 
-// ScanDir walks root and extracts behavior tokens across all template, markup,
-// component, and script files.
+// ScanDir walks root and extracts behavior and directive tokens across all
+// template, markup, component, and script files.
 func ScanDir(root string) ([]string, error) {
 	seen := make(map[string]bool)
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {

@@ -7,14 +7,17 @@ import (
 	"github.com/krewire/ui/js"
 )
 
-func TestScanner_ExtractTokens(t *testing.T) {
+func TestScanner_ExtractTokensAndDirectives(t *testing.T) {
 	src := `
-		<button data-kui-toggle="#nav" data-kui-copy="krew dev">Copy</button>
-		<div data-acme-modal="login"></div>
+		<div kui-data="{ open: false }" kui-cloak>
+			<button @click="open = !open" :aria-expanded="open" data-kui-toggle="#nav">Toggle</button>
+			<div kui-show="open" kui-text="count"></div>
+			<input kui-model.trim="name" />
+		</div>
 	`
 	tokens := js.ScanSource(src)
 	joined := strings.Join(tokens, " ")
-	for _, want := range []string{"kui-toggle", "kui-copy", "acme-modal"} {
+	for _, want := range []string{"kui-data", "kui-cloak", "kui-show", "kui-text", "kui-model", "kui-toggle", "@", ":"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("expected token %q in %q", want, joined)
 		}
@@ -23,37 +26,50 @@ func TestScanner_ExtractTokens(t *testing.T) {
 
 func TestCompiler_TreeShaking_OnDemand(t *testing.T) {
 	c := js.NewCompiler()
-	out := c.GenerateJS([]string{"kui-toggle"})
+	out := c.GenerateJS([]string{"kui-data", "kui-show", "kui-toggle"})
 
-	if !strings.Contains(out, "behaviors.toggle") {
-		t.Error("expected toggle behavior to be included")
+	for _, want := range []string{"initReactiveScope", "directive: show", "behaviors.toggle"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in tree-shaken output", want)
+		}
 	}
-	if strings.Contains(out, "behaviors.modal") {
-		t.Error("expected unused modal behavior to be tree-shaken out")
-	}
-	if strings.Contains(out, "behaviors.tabs") {
-		t.Error("expected unused tabs behavior to be tree-shaken out")
+	for _, unwanted := range []string{"directive: model", "directive: for", "behaviors.modal", "behaviors.tabs"} {
+		if strings.Contains(out, unwanted) {
+			t.Errorf("expected unused %q to be tree-shaken out", unwanted)
+		}
 	}
 }
 
 func TestCompiler_ScopedPrefix(t *testing.T) {
 	c := js.NewCompiler(js.WithPrefix("acme-"))
-	out := c.GenerateJS([]string{"acme-modal", "acme-copy"})
+	out := c.GenerateJS([]string{"acme-data", "acme-show", "acme-modal"})
 
 	if !strings.Contains(out, `var P = "acme-";`) {
-		t.Errorf("expected custom prefix P = \"acme-\", got:\n%s", out)
+		t.Errorf("expected custom prefix P = \"acme-\"")
 	}
-	if !strings.Contains(out, "behaviors.modal") || !strings.Contains(out, "behaviors.copy") {
-		t.Error("expected modal and copy behaviors for acme- prefix")
+	if !strings.Contains(out, "initReactiveScope") || !strings.Contains(out, "directive: show") || !strings.Contains(out, "behaviors.modal") {
+		t.Error("expected reactive scope, show directive, and modal behavior for acme- prefix")
 	}
 	if strings.Contains(out, "root.kui =") {
 		t.Error("expected root.kui alias not to be bound when custom prefix is used")
 	}
 }
 
-func TestRuntime_IncludesAllBehaviors(t *testing.T) {
+func TestRuntime_IncludesAllDirectivesAndBehaviors(t *testing.T) {
 	out := js.Runtime()
 	for _, want := range []string{
+		"initReactiveScope",
+		"api.store",
+		"api.data",
+		"directive: show",
+		"directive: text",
+		"directive: html",
+		"directive: effect",
+		"directive: bind",
+		"directive: on",
+		"directive: model",
+		"directive: if",
+		"directive: for",
 		"behaviors.toggle",
 		"behaviors.dismiss",
 		"behaviors.copy",
@@ -63,6 +79,7 @@ func TestRuntime_IncludesAllBehaviors(t *testing.T) {
 		"behaviors.dropdown",
 		"behaviors.collapse",
 		"behaviors.theme",
+		"MutationObserver",
 		"root.KrewireUI",
 		"root.kui = root.KrewireUI",
 	} {
