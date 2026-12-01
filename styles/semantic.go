@@ -579,8 +579,18 @@ html[data-theme="dark"] .navbar,
   background-color: color-mix(in srgb, var(--bg) 82%, transparent) !important;
 }
 .navbar .container-site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   padding-top: 0.875rem !important;
   padding-bottom: 0.875rem !important;
+}
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 .nav-menu {
   display: none;
@@ -592,6 +602,9 @@ html[data-theme="dark"] .navbar,
   .navbar .nav-menu {
     display: flex !important;
     align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    margin-right: 0.5rem;
   }
 }`,
 	},

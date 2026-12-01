@@ -33,7 +33,7 @@
       {/if}
     </div>
 
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="navbar-actions flex items-center gap-2 shrink-0">
       {#if actions}
         {actions}
       {:else if actionHref}
