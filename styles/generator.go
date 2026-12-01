@@ -94,13 +94,28 @@ var breakpoints = map[string]string{
 }
 
 // ResolveUtility parses a class name and generates a CSS Rule if it is a valid utility.
+// DefaultPrefix is the default scoped CSS prefix for KrewireCSS utilities.
+const DefaultPrefix = "kui-"
+
 func ResolveUtility(rawClass string) (*Rule, bool) {
+	return ResolveUtilityWithPrefix(rawClass, "")
+}
+
+// ResolveUtilityWithPrefix resolves a utility class with an optional scoped
+// prefix (e.g. "kui-" or a custom prefix from krewire.yaml). It supports both
+// `<variant>:<prefix><utility>` (e.g. "md:kui-grid-cols-2") and
+// `<prefix><variant>:<utility>` (e.g. "kui-md:grid-cols-2"), as well as
+// unprefixed utilities for backward compatibility with embedded .kiw templates.
+func ResolveUtilityWithPrefix(rawClass, scopePrefix string) (*Rule, bool) {
 	class := rawClass
+	if scopePrefix != "" && strings.HasPrefix(class, scopePrefix) {
+		class = strings.TrimPrefix(class, scopePrefix)
+	}
 	media := ""
 	pseudo := ""
 	isDark := false
 
-	// Check prefixes (e.g. sm:hover:bg-primary, md:flex, dark:bg-surface)
+	// Check variant prefixes (e.g. sm:hover:kui-bg-primary, md:kui-flex)
 	for {
 		if strings.HasPrefix(class, "sm:") {
 			media = "min-width: 640px"
@@ -141,6 +156,10 @@ func ResolveUtility(rawClass string) (*Rule, bool) {
 		} else {
 			break
 		}
+	}
+
+	if scopePrefix != "" && strings.HasPrefix(class, scopePrefix) {
+		class = strings.TrimPrefix(class, scopePrefix)
 	}
 
 	decl := resolveBaseUtility(class)

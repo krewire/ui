@@ -95,3 +95,31 @@ func TestCompiler_SemanticComponents(t *testing.T) {
 		t.Error("expected .card to be omitted when not used")
 	}
 }
+
+func TestCompiler_ScopedPrefix(t *testing.T) {
+	// Default prefix "kui-"
+	c := styles.NewCompiler()
+	out := c.GenerateCSS([]string{"kui-flex", "md:kui-grid-cols-2", "hover:kui-bg-subtle", "kui-md:text-lg"})
+	for _, want := range []string{
+		".kui-flex { display: flex; }",
+		".md\\:kui-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }",
+		".hover\\:kui-bg-subtle:hover { background-color: var(--surface-subtle, var(--bg-2)); }",
+		".kui-md\\:text-lg {",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("default kui- prefix: expected %q in CSS output", want)
+		}
+	}
+
+	// Custom prefix "acme-"
+	custom := styles.NewCompiler(styles.WithPrefix("acme-"))
+	outCustom := custom.GenerateCSS([]string{"acme-flex", "acme-text-primary"})
+	for _, want := range []string{
+		".acme-flex { display: flex; }",
+		".acme-text-primary { color: var(--primary); }",
+	} {
+		if !strings.Contains(outCustom, want) {
+			t.Errorf("custom acme- prefix: expected %q in CSS output", want)
+		}
+	}
+}

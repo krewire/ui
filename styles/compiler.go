@@ -10,6 +10,7 @@ import (
 type Compiler struct {
 	tokens     ThemeTokens
 	includeAll bool
+	prefix     string
 }
 
 // Option configures the Compiler.
@@ -22,11 +23,20 @@ func WithAllSemantic(all bool) Option {
 	}
 }
 
+// WithPrefix sets the scoped CSS class prefix (default: "kui-").
+// Pass an empty string to disable scoped prefix resolution.
+func WithPrefix(prefix string) Option {
+	return func(c *Compiler) {
+		c.prefix = prefix
+	}
+}
+
 // NewCompiler creates a new KrewireCSS compiler instance.
 func NewCompiler(opts ...Option) *Compiler {
 	c := &Compiler{
 		tokens:     LightTheme,
 		includeAll: false,
+		prefix:     DefaultPrefix,
 	}
 	for _, opt := range opts {
 		opt(c)
@@ -68,7 +78,7 @@ func (c *Compiler) GenerateCSS(classes []string) string {
 	seenSelectors := make(map[string]bool)
 
 	for _, cls := range classes {
-		rule, ok := ResolveUtility(cls)
+		rule, ok := ResolveUtilityWithPrefix(cls, c.prefix)
 		if !ok {
 			continue
 		}
