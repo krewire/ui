@@ -475,6 +475,26 @@ var behaviorRegistry = []behaviorSpec{
         } else if (lpResume) {
           lpResume.style.display = 'none';
         }
+
+        var mot = doc.querySelector('[data-' + P + 'motivation], #lg-motivation');
+        if (mot) {
+          var firstBtn = doc.querySelector('[data-' + P + 'progress-toggle], [data-progress-toggle]');
+          var curPath = firstBtn ? (firstBtn.getAttribute('data-' + P + 'progress-toggle') || firstBtn.getAttribute('data-progress-toggle')) : '';
+          var curDone = curPath ? !!completedMap[curPath] : false;
+          if (curDone) {
+            mot.textContent = isId
+              ? ('✓ Pelajaran selesai! Progres Anda sekarang ' + done + ' dari ' + total + ' (' + pct + '%).')
+              : ('✓ Lesson completed! Your progress is now ' + done + ' of ' + total + ' (' + pct + '%).');
+          } else if (done > 0) {
+            mot.textContent = isId
+              ? ('Progres bagus! ' + done + ' dari ' + total + ' pelajaran selesai (' + pct + '%). Teruskan momentumnya!')
+              : ('Great momentum! ' + done + ' of ' + total + ' lessons completed (' + pct + '%). Keep going!');
+          } else {
+            mot.textContent = isId
+              ? 'Mulai belajar — tandai selesai setiap bab yang Anda kuasai.'
+              : 'Start your journey — mark lessons complete as you learn.';
+          }
+        }
       }
 
       var firstToggle = doc.querySelector('[data-' + P + 'progress-toggle], [data-progress-toggle]');
@@ -503,7 +523,38 @@ var behaviorRegistry = []behaviorSpec{
         });
       });
 
+      qsa(doc, '[data-' + P + 'complete-next]').forEach(function (nextLink) {
+        if (bound(nextLink, 'complete-next')) return;
+        nextLink.addEventListener('click', function () {
+          var path = nextLink.getAttribute('data-' + P + 'complete-next');
+          if (!path) return;
+          var st = loadProgress();
+          st.completed[path] = true;
+          saveProgress(st);
+        });
+      });
+
       syncProgressUI();
+    }
+
+    var sectionLinks = qsa(doc, '.lg-section-link[data-section-id]');
+    if (sectionLinks.length > 0 && !doc._kuiSectionsBound) {
+      doc._kuiSectionsBound = true;
+      function updateActiveSection() {
+        var activeId = sectionLinks[0].getAttribute('data-section-id');
+        for (var i = 0; i < sectionLinks.length; i++) {
+          var id = sectionLinks[i].getAttribute('data-section-id');
+          var h = doc.getElementById(id);
+          if (h && h.getBoundingClientRect().top <= 140) {
+            activeId = id;
+          }
+        }
+        sectionLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('data-section-id') === activeId);
+        });
+      }
+      root.addEventListener('scroll', updateActiveSection, { passive: true });
+      updateActiveSection();
     }
 
     var readFill = doc.querySelector('[data-' + P + 'reading-progress], #reading-progress-fill');
