@@ -3,6 +3,7 @@ package components_test
 import (
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"reflect"
 	"regexp"
 	"sort"
@@ -111,6 +112,28 @@ func TestManifestConformsToSchema(t *testing.T) {
 		if !seen[want] {
 			t.Errorf("starter pack %q is missing", want)
 		}
+	}
+}
+
+func TestPackageMetadataContract(t *testing.T) {
+	m, err := components.LoadManifest()
+	if err != nil {
+		t.Fatalf("LoadManifest: %v", err)
+	}
+	if m.Package.Name != "@krewire/ui" {
+		t.Errorf("Package.Name = %q, want %q", m.Package.Name, "@krewire/ui")
+	}
+	if m.Package.Version != components.Version() {
+		t.Errorf("Package.Version = %q, want %q", m.Package.Version, components.Version())
+	}
+	if m.Package.Styles == "" {
+		t.Fatal("Package.Styles must not be empty")
+	}
+	if _, err := os.Stat(filepath.Join("..", m.Package.Styles)); err != nil {
+		t.Errorf("Package.Styles target %q missing on disk: %v", m.Package.Styles, err)
+	}
+	if len(m.Components) == 0 {
+		t.Error("expected non-empty Components catalog")
 	}
 }
 

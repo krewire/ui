@@ -4,6 +4,14 @@ package components
 var componentCatalog = Manifest{
 	Schema:  "./components.schema.json",
 	Version: 1,
+	Package: PackageMeta{
+		Name:        "@krewire/ui",
+		Version:     "0.2.0",
+		Description: "Clean, composable .kiw UI component catalog for the Krewire ecosystem",
+		License:     "MIT",
+		Main:        "components.go",
+		Styles:      "styles/krewire.css",
+	},
 	Packs: []Pack{
 		{Name: "base", Description: "Page foundation: Container, Button, Card and Input", Components: []string{"Container", "Button", "Card", "Input"}},
 		{Name: "dashboard", Description: "Admin and dashboard screens: Table, Stat, Sidebar and Modal", Components: []string{"Table", "Stat", "Sidebar", "Modal"}},
