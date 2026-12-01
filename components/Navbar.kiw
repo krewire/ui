@@ -1,6 +1,6 @@
 <header class="navbar" data-kiw-component="Navbar">
   <div class="container-site flex items-center justify-between gap-3 py-3.5">
-    <div class="flex items-center gap-3 min-w-0">
+    <div class="navbar-brand-slot flex items-center gap-3 min-w-0">
       {#if showSidebarToggle}
       <Hamburger id="site-sidebar-toggle" label="Open navigation" controls="site-sidebar" data-drawer-toggle="site-sidebar" class="lg:hidden sidebar-toggle shrink-0" />
       {/if}
@@ -44,12 +44,12 @@
       {/if}
       {#if !hideGitHub && gitHubURL}
       <a href="{gitHubURL}" target="_blank" rel="noopener"
-         class="hidden lg:inline-flex items-center gap-1.5 btn btn-primary text-xs px-3.5 py-1.5 min-h-0 shadow-sm">
+         class="navbar-github hidden lg:inline-flex items-center gap-1.5 btn btn-primary text-xs px-3.5 py-1.5 min-h-0 shadow-sm">
         <span>★</span><span>GitHub</span>
       </a>
       {/if}
       <ThemeSwitch />
-      <Hamburger id="nav-toggler" label="Toggle menu" controls="nav-mobile-menu" data-drawer-toggle="nav-mobile-menu" class="md:hidden shrink-0" />
+      <Hamburger id="nav-toggler" label="Toggle menu" controls="nav-mobile-menu" data-drawer-toggle="nav-mobile-menu" class="navbar-hamburger md:hidden shrink-0" />
     </div>
   </div>
 

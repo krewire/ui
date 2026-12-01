@@ -582,14 +582,30 @@ html[data-theme="dark"] .navbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 0.75rem;
   padding-top: 0.875rem !important;
   padding-bottom: 0.875rem !important;
 }
+.navbar-brand-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex-shrink: 0;
+}
 .navbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 0.5rem;
+  flex-shrink: 0;
+}
+.navbar-github {
+  display: none !important;
+}
+.navbar-hamburger {
+  display: inline-flex;
   flex-shrink: 0;
 }
 .nav-menu {
@@ -602,9 +618,23 @@ html[data-theme="dark"] .navbar,
   .navbar .nav-menu {
     display: flex !important;
     align-items: center;
+    flex-wrap: nowrap;
     gap: 0.25rem;
     margin-left: auto;
     margin-right: 0.5rem;
+    white-space: nowrap;
+  }
+  .navbar .nav-menu a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .navbar-hamburger {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .navbar-github {
+    display: inline-flex !important;
   }
 }`,
 	},
