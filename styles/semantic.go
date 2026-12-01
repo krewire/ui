@@ -557,6 +557,10 @@ select.form-select:focus, textarea.form-textarea:focus {
 		Trigger: "navbar",
 		CSS: `.navbar,
 header.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
   border: none !important;
   border-top: none !important;
   border-left: none !important;
