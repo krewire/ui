@@ -424,11 +424,35 @@ var behaviorRegistry = []behaviorSpec{
           var parsed = raw ? JSON.parse(raw) : {};
           return {
             completed: (parsed && parsed.completed && typeof parsed.completed === 'object') ? parsed.completed : {},
-            lastRead: (parsed && parsed.lastRead && typeof parsed.lastRead === 'object') ? parsed.lastRead : null
+            lastRead: (parsed && parsed.lastRead && typeof parsed.lastRead === 'object') ? parsed.lastRead : null,
+            streak: (parsed && typeof parsed.streak === 'number') ? parsed.streak : 0,
+            lastDay: (parsed && typeof parsed.lastDay === 'string') ? parsed.lastDay : ''
           };
         } catch (_) {
-          return { completed: {}, lastRead: null };
+          return { completed: {}, lastRead: null, streak: 0, lastDay: '' };
         }
+      }
+
+      function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function bumpStreak(state) {
+        var today = todayKey();
+        if (state.lastDay === today) {
+          if (state.streak < 1) state.streak = 1;
+          return;
+        }
+        if (state.lastDay) {
+          var prev = new Date(state.lastDay + 'T00:00:00');
+          var cur = new Date(today + 'T00:00:00');
+          var diffDays = Math.round((cur - prev) / 86400000);
+          state.streak = diffDays === 1 ? (state.streak + 1) : 1;
+        } else {
+          state.streak = 1;
+        }
+        state.lastDay = today;
       }
 
       function saveProgress(state) {
@@ -476,24 +500,45 @@ var behaviorRegistry = []behaviorSpec{
           lpResume.style.display = 'none';
         }
 
-        var mot = doc.querySelector('[data-' + P + 'motivation], #lg-motivation');
-        if (mot) {
-          var firstBtn = doc.querySelector('[data-' + P + 'progress-toggle], [data-progress-toggle]');
-          var curPath = firstBtn ? (firstBtn.getAttribute('data-' + P + 'progress-toggle') || firstBtn.getAttribute('data-progress-toggle')) : '';
-          var curDone = curPath ? !!completedMap[curPath] : false;
-          if (curDone) {
-            mot.textContent = isId
-              ? ('✓ Pelajaran selesai! Progres Anda sekarang ' + done + ' dari ' + total + ' (' + pct + '%).')
-              : ('✓ Lesson completed! Your progress is now ' + done + ' of ' + total + ' (' + pct + '%).');
-          } else if (done > 0) {
-            mot.textContent = isId
-              ? ('Progres bagus! ' + done + ' dari ' + total + ' pelajaran selesai (' + pct + '%). Teruskan momentumnya!')
-              : ('Great momentum! ' + done + ' of ' + total + ' lessons completed (' + pct + '%). Keep going!');
-          } else {
-            mot.textContent = isId
-              ? 'Mulai belajar — tandai selesai setiap bab yang Anda kuasai.'
-              : 'Start your journey — mark lessons complete as you learn.';
+        var chaptersDone = 0;
+        qsa(doc, '#sidebar-toc > [data-group]').forEach(function (g) {
+          var subs = qsa(g, 'a[href]');
+          var gDone = 0;
+          subs.forEach(function (a) {
+            if (completedMap[a.getAttribute('href')]) gDone++;
+          });
+          if (subs.length > 0 && gDone === subs.length) chaptersDone++;
+          var row = g.querySelector('.toc-parent-row');
+          if (row && subs.length > 0) {
+            var badge = row.querySelector('.toc-group-count');
+            if (!badge) {
+              badge = doc.createElement('span');
+              badge.className = 'toc-group-count';
+              var toggleBtn = row.querySelector('.toc-toggle');
+              row.insertBefore(badge, toggleBtn || null);
+            }
+            badge.textContent = gDone + '/' + subs.length;
           }
+        });
+
+        var badgesEl = lpRoot.querySelector('.lp-badges');
+        if (!badgesEl) {
+          badgesEl = doc.createElement('div');
+          badgesEl.className = 'lp-badges';
+          lpRoot.appendChild(badgesEl);
+        }
+        badgesEl.innerHTML = '';
+        if (state.streak > 0) {
+          var sBadge = doc.createElement('span');
+          sBadge.className = 'lp-badge';
+          sBadge.textContent = '🔥 ' + state.streak + (isId ? ' hari' : 'd streak');
+          badgesEl.appendChild(sBadge);
+        }
+        if (chaptersDone > 0) {
+          var cBadge = doc.createElement('span');
+          cBadge.className = 'lp-badge';
+          cBadge.textContent = '★ ' + chaptersDone + (isId ? ' bab tuntas' : ' ch mastered');
+          badgesEl.appendChild(cBadge);
         }
       }
 
@@ -517,6 +562,7 @@ var behaviorRegistry = []behaviorSpec{
             delete st.completed[path];
           } else {
             st.completed[path] = true;
+            bumpStreak(st);
           }
           saveProgress(st);
           syncProgressUI();
@@ -530,6 +576,7 @@ var behaviorRegistry = []behaviorSpec{
           if (!path) return;
           var st = loadProgress();
           st.completed[path] = true;
+          bumpStreak(st);
           saveProgress(st);
         });
       });
@@ -540,18 +587,28 @@ var behaviorRegistry = []behaviorSpec{
     var sectionLinks = qsa(doc, '.lg-section-link[data-section-id]');
     if (sectionLinks.length > 0 && !doc._kuiSectionsBound) {
       doc._kuiSectionsBound = true;
+      var readMap = {};
+      var secCounter = doc.querySelector('[data-' + P + 'section-counter], #lg-section-counter');
       function updateActiveSection() {
         var activeId = sectionLinks[0].getAttribute('data-section-id');
+        var readCount = 0;
         for (var i = 0; i < sectionLinks.length; i++) {
           var id = sectionLinks[i].getAttribute('data-section-id');
           var h = doc.getElementById(id);
-          if (h && h.getBoundingClientRect().top <= 140) {
+          if (h && h.getBoundingClientRect().top <= 160) {
             activeId = id;
+            readMap[id] = true;
           }
+          if (readMap[id]) readCount++;
         }
         sectionLinks.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('data-section-id') === activeId);
+          var id = a.getAttribute('data-section-id');
+          a.classList.toggle('is-active', id === activeId);
+          a.classList.toggle('is-read', !!readMap[id]);
         });
+        if (secCounter) {
+          secCounter.textContent = readCount + '/' + sectionLinks.length;
+        }
       }
       root.addEventListener('scroll', updateActiveSection, { passive: true });
       updateActiveSection();
