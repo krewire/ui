@@ -6,6 +6,7 @@ use (
 	./dsl
 	./editors
 	./form
+	./js
 	./kiw
 	./node
 	./panel
