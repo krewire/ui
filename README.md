@@ -36,6 +36,10 @@ Krewire UI is organized into **10 independent Go modules**:
 
 ---
 
+## Prerequisites
+
+- [Go](https://go.dev/) 1.27.3 or higher
+
 ## Quality Gates
 
 Before submitting changes:
