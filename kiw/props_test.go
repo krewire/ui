@@ -38,3 +38,13 @@ func TestPropAliases(t *testing.T) {
 		}
 	}
 }
+
+func TestDesugarComponent_HTMLEntitiesAndASCIICodes(t *testing.T) {
+	_, call := desugarComponent("Card", `title="ui &amp; tui" subtitle="&#65;&#66; &#x26; &copy; &rarr; &lt;tag&gt;"`, "", "")
+	if got, want := call.Props["title"], "ui & tui"; got != want {
+		t.Errorf("title prop = %q, want %q", got, want)
+	}
+	if got, want := call.Props["subtitle"], "AB & © → <tag>"; got != want {
+		t.Errorf("subtitle prop = %q, want %q", got, want)
+	}
+}

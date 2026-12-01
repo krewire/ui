@@ -2,6 +2,7 @@ package kiw
 
 import (
 	"fmt"
+	"html"
 	"regexp"
 	"strconv"
 	"strings"
@@ -182,6 +183,9 @@ func desugarComponent(name, attrStr, bodyContent, raw string) (string, Component
 				}
 			}
 
+			if !isExpr {
+				val = html.UnescapeString(val)
+			}
 			call.Props[key] = val
 			if isExpr {
 				dictPairs = append(dictPairs, fmt.Sprintf("%q %s", key, val))
