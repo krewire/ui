@@ -17,7 +17,7 @@ kui owns the **shared presentation foundation**:
 
 | Area | What kui provides | Where |
 |---|---|---|
-| Components | 66 reusable `.kiw` single-file components (markup + scoped `<style>`, optionally `<script>`) | `components/*.kiw` |
+| Components | 85 reusable `.kiw` single-file components (markup + scoped `<style>`, optionally `<script>`) | `components/*.kiw` |
 | Component catalog | Name, category, description, props, defaults, dependencies, preview of every component, and starter packs | `components/metadata.go` (authored metadata) + embedded `*.kiw` (derived), `components.Registry`, `components.Resolve()` |
 | Distribution | The components as a standard `embed.FS`, and raw source by name | `components.FS`, `components.Get()` |
 | Design tokens & base styles | CSS custom properties (colour, surface, typography, spacing, radius, pop-border/shadow), resets, dark mode, layout primitives | `styles/krewire.css`, `styles.CSS` |

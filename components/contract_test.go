@@ -38,7 +38,7 @@ var goTemplateWords = map[string]bool{
 
 var categories = map[string]bool{
 	"Layout": true, "Atoms": true, "Forms": true, "Navigation": true,
-	"Feedback": true, "Overlays": true, "Data Display": true, "Document": true,
+	"Feedback": true, "Overlays": true, "Data Display": true, "Document": true, "Sections": true,
 }
 
 var (
