@@ -33,7 +33,7 @@ func ExampleList() {
 	fmt.Println(len(names))
 	fmt.Println(names[:3])
 	// Output:
-	// 66
+	// 85
 	// [Accordion ActionMenu Alert]
 }
 
@@ -43,7 +43,7 @@ func ExampleRegistry() {
 	for _, meta := range components.Registry {
 		counts[meta.Category]++
 	}
-	for _, c := range []string{"Layout", "Atoms", "Forms", "Navigation", "Feedback", "Overlays", "Data Display", "Document"} {
+	for _, c := range []string{"Layout", "Atoms", "Forms", "Navigation", "Feedback", "Overlays", "Data Display", "Document", "Sections"} {
 		fmt.Printf("%s: %d\n", c, counts[c])
 	}
 	// Output:
@@ -55,6 +55,7 @@ func ExampleRegistry() {
 	// Overlays: 7
 	// Data Display: 13
 	// Document: 1
+	// Sections: 19
 }
 
 // FS is a standard io/fs filesystem, so the usual fs helpers work on it.

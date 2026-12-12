@@ -43,7 +43,7 @@ Krewire UI is organized into **11 independent Go modules** with zero third-party
 
 - **`styles` (`github.com/krewire/ui/styles`)**: KrewireCSS — scoped (`kui-*`), tree-shakeable CSS compiler, design tokens, and semantic components.
 - **`js` (`github.com/krewire/ui/js`)**: KrewireJS — scoped (`data-kui-*`), tree-shakeable, zero-dependency interactive runtime (`toggle`, `dismiss`, `copy`, `tabs`, `modal`, `drawer`, `dropdown`, `collapse`, `theme`).
-- **`components` (`github.com/krewire/ui/components`)**: 66 clean, modern `.kiw` templates embedded via standard library `embed.FS`.
+- **`components` (`github.com/krewire/ui/components`)**: 85 clean, modern `.kiw` templates embedded via standard library `embed.FS`.
 - **`core` (`github.com/krewire/ui/core`)**: Theme management, component registry, app builder, and layout tokens.
 - **`dsl` (`github.com/krewire/ui/dsl`)**: Domain Specific Language parser for `.kiw` templates.
 - **`kiw` (`github.com/krewire/ui/kiw`)**: Template compiler and tag lexer.
