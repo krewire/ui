@@ -1,5 +1,7 @@
 # Krewire UI (`github.com/krewire/ui`)
 
+Part of the [Krewire](https://krewire.com) ecosystem.
+
 Framework-agnostic, zero-dependency UI framework, scoped CSS (`KrewireCSS`), scoped JS (`KrewireJS`), and composable `.kiw` component catalog — built for **any web project** (plain HTML, Go `net/http`, React, Vue, Svelte, Django, Rails, Laravel, or Krewire apps).
 
 Inspired by the **shadcn/ui** philosophy: components stay transparent and forkable, but distribution is **package-based by default**. Import modular Go packages (`github.com/krewire/ui/styles`, `js`, `components`, `core`, etc.) or drop in the standalone compiled `krewire.css` and `krewire.js` assets in any non-Go project.
@@ -73,9 +75,9 @@ Krewire UI is organized into **11 independent Go modules** with zero third-party
 Before submitting changes:
 ```bash
 gofmt -l .
-go vet ./styles/... ./js/... ./components/...
-go test ./styles/... ./js/... ./components/...
-CGO_ENABLED=0 go build ./styles/... ./js/... ./components/...
+for mod in $(awk '/^\t\.\//{print $1"/..."}' go.work); do
+  go vet "$mod" && go test "$mod" && CGO_ENABLED=0 go build "$mod"
+done
 ```
 
 ## License

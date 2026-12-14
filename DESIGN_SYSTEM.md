@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Krewire UI Design System (`kui`) is an accessible, clean, and modern design system designed specifically for the Krewire Go ecosystem. It pairs refined borders, soft elevation shadows, brand accents, and monospace cues with rock-solid semantic HTML and WCAG AA/AAA accessibility.
+The Krewire UI Design System (`kui`) is an accessible, clean, and modern design system designed specifically for the [Krewire](https://krewire.com) Go ecosystem. It pairs refined borders, soft elevation shadows, brand accents, and monospace cues with rock-solid semantic HTML and WCAG AA/AAA accessibility.
 
 ---
 

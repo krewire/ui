@@ -101,8 +101,7 @@ func TestArchitecture_EcosystemIsolation(t *testing.T) {
 
 	forbiddenPrefixes := []string{
 		"github.com/krewire/krew",
-		"github.com/krewire/cloud",
-		"github.com/krewire/auth",
+		"github.com/krewire/services",
 		"github.com/krewire/dash",
 	}
 

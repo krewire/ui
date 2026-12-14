@@ -801,13 +801,157 @@ html[data-theme="dark"] .drawer,
   line-height: var(--ui-leading-normal);
 }`,
 	},
+	{
+		Name:    "ThemeSwitch",
+		Trigger: "theme-switch",
+		CSS: `.theme-switch .sun-icon { display: var(--show-sun, inline); }
+.theme-switch .moon-icon { display: var(--show-moon, none); }
+html[data-theme="dark"] .theme-switch .sun-icon,
+.dark .theme-switch .sun-icon {
+  display: none !important;
+}
+html[data-theme="dark"] .theme-switch .moon-icon,
+.dark .theme-switch .moon-icon {
+  display: inline !important;
+}`,
+	},
+	{
+		Name:    "AppLayout",
+		Trigger: "app-shell",
+		CSS: `.app-shell {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.app-sidebar-wrap {
+  width: 16.5rem;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-2);
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+html.sidebar-collapsed .app-sidebar-wrap {
+  width: 0;
+  border-right: 0;
+}
+.app-sidebar {
+  width: 16.5rem;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  box-sizing: border-box;
+}
+.sidebar-heading {
+  padding: 0 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius, 0.625rem);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar-link:hover {
+  background: var(--bg);
+  color: var(--primary);
+  text-decoration: none;
+}
+.sidebar-link.is-active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-weight: 700;
+}
+.app-sidebar-close { display: none; }
+.sidebar-overlay { display: none; }
+@media (max-width: 63.99rem) {
+  .app-sidebar-wrap { width: 0; border-right: 0; }
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(82vw, 18.5rem);
+    z-index: 60;
+    background: var(--bg-2);
+    border-right: 1px solid var(--border);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+    transform: translateX(-100%);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+  }
+  html.sidebar-open .app-sidebar { transform: translateX(0); }
+  html.sidebar-open .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 55;
+  }
+  .app-sidebar-close { display: inline-flex; }
+}
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1.75rem 2rem;
+  box-sizing: border-box;
+}
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fg);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm, 0.375rem);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover {
+  background: var(--bg-2);
+  color: var(--primary);
+  text-decoration: none;
+}
+.nav-link.is-active {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}`,
+	},
+}
+
+var semanticAliases = map[string][]string{
+	"form":    {"form-group", "form-label", "form-input", "form-select", "form-textarea", "field-input"},
+	"top-bar": {"brand-icon-box", "brand-badge", "metric-card"},
+	"app-shell": {"app-main", "app-sidebar", "sidebar-link", "nav-link"},
 }
 
 // RenderSemanticCSS generates the CSS rules for semantic components whose triggers are matched.
 func RenderSemanticCSS(usedTriggers map[string]bool) string {
 	var b strings.Builder
 	for _, comp := range SemanticComponents {
-		if usedTriggers[comp.Trigger] || usedTriggers[strings.ToLower(comp.Name)] {
+		matched := usedTriggers[comp.Trigger] || usedTriggers[strings.ToLower(comp.Name)]
+		if !matched {
+			for _, alias := range semanticAliases[comp.Trigger] {
+				if usedTriggers[alias] {
+					matched = true
+					break
+				}
+			}
+		}
+		if matched {
 			b.WriteString(comp.CSS)
 			b.WriteString("\n\n")
 		}

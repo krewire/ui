@@ -26,3 +26,13 @@ func Compile(src string, opts ...Option) string {
 func CompileTokens(tokens []string, opts ...Option) string {
 	return NewCompiler(opts...).GenerateJS(tokens)
 }
+
+// CompileDir scans dir for interactive behavior tokens and directives and
+// returns a minimal, tree-shaken KrewireJS runtime using the scoped prefix.
+func CompileDir(dir string, opts ...Option) (string, error) {
+	tokens, err := ScanDir(dir)
+	if err != nil {
+		return "", err
+	}
+	return NewCompiler(opts...).GenerateJS(tokens), nil
+}

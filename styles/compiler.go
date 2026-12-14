@@ -44,6 +44,16 @@ func NewCompiler(opts ...Option) *Compiler {
 	return c
 }
 
+// CompileDir scans root for CSS class candidates and compiles only the CSS
+// tokens, semantic components, and utility rules actually used.
+func CompileDir(dir string, opts ...Option) (string, error) {
+	classes, err := ScanDir(dir)
+	if err != nil {
+		return "", err
+	}
+	return NewCompiler(opts...).GenerateCSS(classes), nil
+}
+
 // GenerateCSS compiles on-demand CSS for the provided list of classes.
 func (c *Compiler) GenerateCSS(classes []string) string {
 	var sb strings.Builder

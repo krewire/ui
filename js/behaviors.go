@@ -283,7 +283,7 @@ var behaviorRegistry = []behaviorSpec{
 	},
 	{
 		name:     "theme",
-		triggers: []string{"theme-toggle", "theme-switch"},
+		triggers: []string{"theme-toggle", "kui-theme-toggle", "theme-switch"},
 		body: `  function setTheme(mode) {
     var html = root.document.documentElement;
     var dark = mode === 'dark';
@@ -301,6 +301,47 @@ var behaviorRegistry = []behaviorSpec{
     });
   };
   api.setTheme = setTheme;`,
+	},
+	{
+		name:     "sidebar",
+		triggers: []string{"sidebar-toggle", "kui-sidebar-toggle", "site-sidebar"},
+		body: `  behaviors.sidebar = function (scope) {
+    var html = root.document.documentElement;
+    qsa(scope, '[data-' + P + 'sidebar-toggle], [' + P + 'sidebar-toggle]').forEach(function (btn) {
+      if (bound(btn, 'sidebar')) return;
+      btn.addEventListener('click', function () {
+        if (root.innerWidth < 1024) {
+          html.classList.toggle('sidebar-open');
+        } else {
+          html.classList.toggle('sidebar-collapsed');
+        }
+      });
+    });
+    var closeBtn = root.document.getElementById('site-sidebar-close');
+    if (closeBtn && !bound(closeBtn, 'sidebar-close')) {
+      closeBtn.addEventListener('click', function () { html.classList.remove('sidebar-open'); });
+    }
+    var overlay = root.document.getElementById('site-sidebar-overlay');
+    if (overlay && !bound(overlay, 'sidebar-overlay')) {
+      overlay.addEventListener('click', function () { html.classList.remove('sidebar-open'); });
+    }
+  };`,
+	},
+	{
+		name:     "lang",
+		triggers: []string{"lang-toggle", "kui-lang-toggle", "lang-switch"},
+		body: `  behaviors.lang = function (scope) {
+    qsa(scope, '[data-' + P + 'lang-toggle], [' + P + 'lang-toggle]').forEach(function (btn) {
+      if (bound(btn, 'lang')) return;
+      btn.addEventListener('click', function () {
+        var html = root.document.documentElement;
+        var next = (html.lang || 'en').toLowerCase() === 'en' ? 'id' : 'en';
+        html.lang = next;
+        try { root.localStorage.setItem(P + 'lang', next); } catch (e) {}
+        qsa(root.document, '.lang-code').forEach(function (el) { el.textContent = next.toUpperCase(); });
+      });
+    });
+  };`,
 	},
 	{
 		name:     "transition",

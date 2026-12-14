@@ -748,6 +748,8 @@ func resolveBaseUtility(cls string) string {
 		return "text-decoration-line: line-through;"
 	case "no-underline":
 		return "text-decoration-line: none;"
+	case "box-border":
+		return "box-sizing: border-box;"
 	case "leading-none":
 		return "line-height: 1;"
 	case "leading-tight":
@@ -1230,24 +1232,29 @@ func resolveBaseUtility(cls string) string {
 }
 
 var colorTokenExprs = map[string]string{
-	"primary":       "var(--primary)",
-	"secondary":     "var(--secondary)",
-	"accent":        "var(--accent)",
-	"surface":       "var(--surface)",
-	"bg":            "var(--bg)",
-	"bg-2":          "var(--bg-2)",
-	"card":          "var(--card, var(--surface))",
-	"fg":            "var(--fg)",
-	"muted":         "var(--fg-muted)",
-	"subtle":        "var(--fg-subtle, var(--fg-muted))",
-	"border":        "var(--border)",
-	"border-subtle": "var(--border-subtle, var(--border))",
-	"error":         "var(--error)",
-	"success":       "var(--success, #10b981)",
-	"warning":       "var(--warning, #f59e0b)",
-	"info":          "var(--info, #3b82f6)",
-	"white":         "#ffffff",
-	"black":         "#000000",
+	"primary":         "var(--primary)",
+	"primary-content": "var(--primary-content, #ffffff)",
+	"secondary":       "var(--secondary)",
+	"accent":          "var(--accent)",
+	"surface":         "var(--surface)",
+	"bg":              "var(--bg)",
+	"bg-2":            "var(--bg-2)",
+	"bg-dark":         "var(--bg)",
+	"bg-dark-2":       "var(--bg-2)",
+	"card":            "var(--card, var(--surface))",
+	"fg":              "var(--fg)",
+	"fg-dark":         "var(--fg)",
+	"muted":           "var(--fg-muted)",
+	"muted-dark":      "var(--fg-muted)",
+	"subtle":          "var(--fg-subtle, var(--fg-muted))",
+	"border":          "var(--border)",
+	"border-subtle":   "var(--border-subtle, var(--border))",
+	"error":           "var(--error)",
+	"success":         "var(--success, #10b981)",
+	"warning":         "var(--warning, #f59e0b)",
+	"info":            "var(--info, #3b82f6)",
+	"white":           "#ffffff",
+	"black":           "#000000",
 }
 
 // resolveColorOpacity resolves color utilities with an explicit /opacity suffix
@@ -1306,7 +1313,7 @@ func GenerateStaticUtilities() string {
 		"leading-none", "leading-tight", "leading-normal", "leading-relaxed",
 		"tracking-tight", "tracking-normal", "tracking-wide", "tracking-wider",
 		"text-primary", "text-primary-content", "text-secondary", "text-accent", "text-fg", "text-muted", "text-subtle", "text-white", "text-error", "text-success", "text-warning", "text-info",
-		"bg-primary", "bg-primary-content", "bg-secondary", "bg-accent", "bg-surface", "bg-bg", "bg-muted", "bg-subtle", "bg-white", "bg-transparent", "bg-error", "bg-success", "bg-warning", "bg-info", "bg-glass", "bg-surface-glass",
+		"bg-primary", "bg-primary-content", "bg-secondary", "bg-accent", "bg-surface", "bg-bg", "bg-bg-2", "bg-muted", "bg-subtle", "bg-white", "bg-transparent", "bg-error", "bg-success", "bg-warning", "bg-info", "bg-glass", "bg-surface-glass",
 		"border", "border-0", "border-2", "border-t", "border-b", "border-l", "border-r", "border-solid", "border-dashed", "border-none",
 		"border-border", "border-subtle", "border-primary", "border-secondary", "border-transparent", "border-glass",
 		"rounded-none", "rounded-xs", "rounded-sm", "rounded", "rounded-md", "rounded-lg", "rounded-xl", "rounded-2xl", "rounded-full",
@@ -1320,7 +1327,7 @@ func GenerateStaticUtilities() string {
 	}
 
 	// Add standard spacing for p-*, m-*, gap-*
-	standardKeys := []string{"0", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "auto"}
+	standardKeys := []string{"0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4", "5", "6", "7", "8", "9", "10", "11", "12", "14", "16", "20", "24", "auto"}
 	for _, k := range standardKeys {
 		classes = append(classes, "p-"+k, "px-"+k, "py-"+k, "pt-"+k, "pb-"+k, "pl-"+k, "pr-"+k)
 		classes = append(classes, "m-"+k, "mx-"+k, "my-"+k, "mt-"+k, "mb-"+k, "ml-"+k, "mr-"+k)
