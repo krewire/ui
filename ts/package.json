@@ -1,0 +1,18 @@
+{
+  "name": "@krewire/ui-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test src/index.test.ts"
+  },
+  "dependencies": {
+    "@krewire/ui": "file:../../ts/ui/core",
+    "@krewire/ui-styles": "file:../../ts/ui/styles"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
