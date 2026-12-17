@@ -1,19 +1,4 @@
-# Binaries
-bin/
-*.exe
-*.test
-
-# OS & Editor
+node_modules/
+dist/
+*.tsbuildinfo
 .DS_Store
-Thumbs.db
-.idea/
-.vscode/
-# Environment & Secrets
-.env
-.env.*
-.env.local
-.env.*.local
-!.env.example
-
-# Go workspace
-components.json

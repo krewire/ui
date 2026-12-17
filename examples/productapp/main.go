@@ -3,8 +3,8 @@
 //
 // It shows the integration boundary described in ARCHITECTURE.md:
 //
-//   - The app imports only github.com/krewire/ui/components and
-//     github.com/krewire/ui/styles. It does not import the kiw CLI or any other
+//   - The app imports only go.krewire.com/ui/components and
+//     go.krewire.com/ui/styles. It does not import the kiw CLI or any other
 //     part of github.com/krewire/go.
 //   - Product-owned components (site/components) live in the product and take
 //     precedence over kui components with the same name, mirroring the override
@@ -33,8 +33,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/krewire/ui/components"
-	"github.com/krewire/ui/styles"
+	"go.krewire.com/ui/components"
+	"go.krewire.com/ui/styles"
 )
 
 //go:embed site

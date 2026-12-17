@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/krewire/ui/components"
+	"go.krewire.com/ui/components"
 )
 
 func newTestServer(t *testing.T) *httptest.Server {
