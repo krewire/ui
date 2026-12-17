@@ -89,7 +89,7 @@ func main() {
 
 ## Verification
 
-Run from `/home/krewire/workspace/krewire/ui/core`:
+Run from `https://github.com/krewire/ui/tree/main/core`:
 
 ```bash
 gofmt -l .

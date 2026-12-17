@@ -74,7 +74,7 @@ func main() {
 
 ## Verification
 
-Run from `/home/krewire/workspace/krewire/ui/components` (or repository root via `go.work`):
+Run from `https://github.com/krewire/ui/tree/main/components` (or repository root via `go.work`):
 
 ```bash
 gofmt -l .

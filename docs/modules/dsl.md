@@ -50,7 +50,7 @@ func main() {
 
 ## Verification
 
-Run from `/home/krewire/workspace/krewire/ui/dsl`:
+Run from `https://github.com/krewire/ui/tree/main/dsl`:
 
 ```bash
 gofmt -l .

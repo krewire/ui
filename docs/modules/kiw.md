@@ -80,7 +80,7 @@ title: Dashboard
 
 ## Verification
 
-Run from `/home/krewire/workspace/krewire/ui/kiw`:
+Run from `https://github.com/krewire/ui/tree/main/kiw`:
 
 ```bash
 gofmt -l .

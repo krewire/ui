@@ -50,7 +50,7 @@ func main() {
 
 ## Verification
 
-Run from `/home/krewire/workspace/krewire/ui/styles`:
+Run from `https://github.com/krewire/ui/tree/main/styles`:
 
 ```bash
 gofmt -l .
