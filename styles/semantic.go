@@ -933,8 +933,8 @@ html.sidebar-collapsed .app-sidebar-wrap {
 }
 
 var semanticAliases = map[string][]string{
-	"form":    {"form-group", "form-label", "form-input", "form-select", "form-textarea", "field-input"},
-	"top-bar": {"brand-icon-box", "brand-badge", "metric-card"},
+	"form":      {"form-group", "form-label", "form-input", "form-select", "form-textarea", "field-input"},
+	"top-bar":   {"brand-icon-box", "brand-badge", "metric-card"},
 	"app-shell": {"app-main", "app-sidebar", "sidebar-link", "nav-link"},
 }
 

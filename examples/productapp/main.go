@@ -5,7 +5,7 @@
 //
 //   - The app imports only github.com/krewire/ui/components and
 //     github.com/krewire/ui/styles. It does not import the kiw CLI or any other
-//     part of github.com/krewire/krewire.
+//     part of github.com/krewire/go.
 //   - Product-owned components (site/components) live in the product and take
 //     precedence over kui components with the same name, mirroring the override
 //     rule used by the .kiw site loader.
@@ -13,7 +13,7 @@
 //     product components; kui itself knows nothing about servers or billing.
 //
 // The site/ directory is a regular .kiw site that a .kiw renderer (for example
-// `kiw build` in github.com/krewire/krewire) can render. This program only
+// `kiw build` in github.com/krewire/go) can render. This program only
 // serves the stylesheet and the resolved component sources, so it stays
 // renderer-agnostic.
 //
