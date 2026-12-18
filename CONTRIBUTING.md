@@ -7,14 +7,14 @@ Guidelines for contributing components, styles, and primitives to **Krewire UI**
 ## Invariants
 
 1. **Pure Go & Zero CGO**: All modules must compile with `CGO_ENABLED=0`.
-2. **Modular Architecture**: Code belongs to its respective module (`core/`, `components/`, `styles/`, etc.).
+2. **Polyglot Layering**: Core Go UI libraries live in `go.krewire.com/ui/*` (`krewire/go`) and TS UI libraries in `@krewire/ui*` (`krewire/ts`); `krewire/ui` provides the polyglot `.kiw` runtime, showcase, and examples.
 3. **Accessibility**: Components must support native HTML semantics, ARIA landmarks, and high contrast.
 
 ## Quality Gates
 
 ```bash
 gofmt -l .
-for mod in $(awk '/^\t\.\//{print $1"/..."}' go.work); do
-  go vet "$mod" && go test "$mod" && CGO_ENABLED=0 go build "$mod"
-done
+go vet ./...
+go test ./...
+CGO_ENABLED=0 go build ./...
 ```

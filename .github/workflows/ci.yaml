@@ -1,9 +1,8 @@
 name: CI
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Krewire UI Component Library Continuous Integration Pipeline (ADR-R7P3K)
-# Read-only quality gates validating all 10 UI constituent modules:
-# components, core, dsl, editors, form, kiw, node, panel, styles, widget.
+# Krewire UI Runtime & Showcase Continuous Integration Pipeline
+# Read-only quality gates validating the Krewire UI Go runtime/showcase and TS app.
 # Triggered on pull requests and pushes to main.
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -67,11 +66,7 @@ jobs:
           cache: false
 
       - name: Module Manifest Verification
-        run: |
-          for mod in components core dsl editors form kiw node panel styles widget; do
-            echo "▶ Verifying module manifests in ${mod}..."
-            (cd "${mod}" && go mod verify)
-          done
+        run: go mod verify
 
   vet:
     name: vet
@@ -90,7 +85,7 @@ jobs:
           cache: false
 
       - name: Static Analysis (go vet)
-        run: go vet ./components/... ./core/... ./dsl/... ./editors/... ./form/... ./kiw/... ./node/... ./panel/... ./styles/... ./widget/...
+        run: go vet ./...
 
   test:
     name: test
@@ -109,7 +104,7 @@ jobs:
           cache: false
 
       - name: Run Test Suite & Contract Checks
-        run: go test -v ./components/... ./core/... ./dsl/... ./editors/... ./form/... ./kiw/... ./node/... ./panel/... ./styles/... ./widget/...
+        run: go test -v ./...
 
   build:
     name: build-purego
@@ -128,7 +123,7 @@ jobs:
           cache: false
 
       - name: Pure-Go Compilation Invariant
-        run: CGO_ENABLED=0 go build ./components/... ./core/... ./dsl/... ./editors/... ./form/... ./kiw/... ./node/... ./panel/... ./styles/... ./widget/...
+        run: CGO_ENABLED=0 go build ./...
 
   ci-ok:
     name: ci-ok
