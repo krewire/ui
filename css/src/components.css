@@ -359,44 +359,138 @@ a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
   color: var(--secondary-content, #0A0F1A) !important;
 }
 
-.btn-accent, .btn-danger, .btn-error,
-button.btn-accent, button.btn-danger, button.btn-error,
-a.btn-accent, a.btn-danger, a.btn-error {
-  background: var(--accent, #f59e0b);
-  color: #ffffff !important;
-  border-color: var(--accent, #f59e0b);
+.btn-accent, button.btn-accent, a.btn-accent {
+  background: var(--accent, #15803D);
+  color: var(--accent-content, #FFFFFF) !important;
+  border-color: var(--accent, #15803D);
 }
 .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-accent:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--accent-hover, #d97706);
-  border-color: var(--accent-hover, #d97706);
-  color: #ffffff !important;
+  background: var(--accent-hover, #166534);
+  border-color: var(--accent-hover, #166534);
+  color: var(--accent-content, #FFFFFF) !important;
+}
+
+.btn-info, button.btn-info, a.btn-info {
+  background: var(--info, #0EA5E9);
+  color: var(--info-content, #FFFFFF) !important;
+  border-color: var(--info, #0EA5E9);
+}
+.btn-info:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-info:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-info:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--info, #0EA5E9) 88%, #000000);
+  border-color: color-mix(in srgb, var(--info, #0EA5E9) 88%, #000000);
+  color: var(--info-content, #FFFFFF) !important;
+}
+
+.btn-warning, button.btn-warning, a.btn-warning {
+  background: var(--warning, #F59E0B);
+  color: var(--warning-content, #1C1917) !important;
+  border-color: var(--warning, #F59E0B);
+}
+.btn-warning:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-warning:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-warning:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--warning, #F59E0B) 88%, #000000);
+  border-color: color-mix(in srgb, var(--warning, #F59E0B) 88%, #000000);
+  color: var(--warning-content, #1C1917) !important;
+}
+
+.btn-success, button.btn-success, a.btn-success {
+  background: var(--success, #22C55E);
+  color: var(--success-content, #052E16) !important;
+  border-color: var(--success, #22C55E);
+}
+.btn-success:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-success:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-success:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--success, #22C55E) 88%, #000000);
+  border-color: color-mix(in srgb, var(--success, #22C55E) 88%, #000000);
+  color: var(--success-content, #052E16) !important;
+}
+
+.btn-error, .btn-danger,
+button.btn-error, button.btn-danger,
+a.btn-error, a.btn-danger {
+  background: var(--error, #F43F5E);
+  color: var(--error-content, #FFFFFF) !important;
+  border-color: var(--error, #F43F5E);
+}
+.btn-error:hover:not(:disabled):not([aria-disabled="true"]),
+.btn-danger:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-error:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-danger:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-error:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--error, #F43F5E) 88%, #000000);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 88%, #000000);
+  color: var(--error-content, #FFFFFF) !important;
+}
+
+.btn-neutral, button.btn-neutral, a.btn-neutral {
+  background: var(--bg-3, #ECEFEE);
+  color: var(--fg, #111613) !important;
+  border-color: var(--border, #E2E7E4);
+}
+.btn-neutral:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-neutral:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-neutral:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--fg, #111613) 10%, var(--bg-3, #ECEFEE));
+  border-color: color-mix(in srgb, var(--fg, #111613) 20%, var(--border, #E2E7E4));
+  color: var(--fg, #111613) !important;
+}
+
+.btn-muted, button.btn-muted, a.btn-muted {
+  background: var(--bg-2, #F6F8F7);
+  color: var(--fg-muted, #525B56) !important;
+  border-color: var(--border-subtle, #EDF1EE);
+  box-shadow: none;
+}
+.btn-muted:hover:not(:disabled):not([aria-disabled="true"]),
+button.btn-muted:hover:not(:disabled):not([aria-disabled="true"]),
+a.btn-muted:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--bg-3, #ECEFEE);
+  color: var(--fg, #111613) !important;
 }
 
 .btn-outline, button.btn-outline, a.btn-outline {
   background: transparent;
-  color: var(--fg, #1c1917) !important;
-  border-color: var(--border, #e2ded4);
+  color: var(--fg, #111613) !important;
+  border: 1.5px solid color-mix(in srgb, var(--fg, #111613) 30%, transparent);
+  box-shadow: none;
 }
 .btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--bg-2, #f5f5f4);
-  color: var(--fg, #1c1917) !important;
+  background: color-mix(in srgb, var(--fg, #111613) 6%, transparent);
+  border-color: color-mix(in srgb, var(--fg, #111613) 55%, transparent);
+  color: var(--fg, #111613) !important;
 }
 
 .btn-ghost, button.btn-ghost, a.btn-ghost {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: var(--fg, #1c1917) !important;
+  color: var(--fg-muted, #525B56) !important;
 }
 .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--bg-2, #f5f5f4);
-  color: var(--fg, #1c1917) !important;
+  background: color-mix(in srgb, var(--fg, #111613) 8%, transparent);
+  color: var(--fg, #111613) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-disabled, button.btn-disabled, a.btn-disabled {
+  background: var(--bg-2, #F6F8F7);
+  color: var(--fg-subtle, #78827C) !important;
+  border-color: var(--border, #E2E7E4);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
   transform: none;
   box-shadow: none;
 }

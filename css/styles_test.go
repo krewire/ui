@@ -85,6 +85,33 @@ func TestButtonSizeClassesShareBaseBorderRadius(t *testing.T) {
 	}
 }
 
+func TestButtonVariantsAreDistinctAndComplete(t *testing.T) {
+	for _, want := range []string{
+		".btn-primary",
+		".btn-secondary",
+		".btn-accent",
+		".btn-info",
+		".btn-warning",
+		".btn-success",
+		".btn-error",
+		".btn-neutral",
+		".btn-muted",
+		".btn-outline",
+		".btn-ghost",
+		".btn-disabled",
+	} {
+		if !strings.Contains(styles.CSS, want) {
+			t.Errorf("styles.CSS missing button variant %s", want)
+		}
+	}
+	if strings.Contains(styles.CSS, ".btn-accent, .btn-danger, .btn-error") {
+		t.Error("expected .btn-accent to be styled independently from .btn-error/.btn-danger")
+	}
+	if strings.Contains(styles.CSS, ".btn-tertiary") {
+		t.Error("did not expect removed .btn-tertiary variant in styles.CSS")
+	}
+}
+
 func TestComponentBorderRadiusTokensAreUnified(t *testing.T) {
 	expected := []string{
 		"--ui-radius-ratio: 0.24;",

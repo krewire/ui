@@ -133,53 +133,98 @@ a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
 }
 
 .btn-secondary, a.btn-secondary {
-  background: var(--secondary, #00D1C1);
-  color: var(--secondary-content, #1c1917) !important;
-  border-color: var(--border, #1c1917);
+  background: var(--secondary, #FFFFFF);
+  color: var(--secondary-content, #111613) !important;
+  border: 1.5px solid var(--primary, #39D353);
 }
 .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: #00b8aa;
-  color: var(--secondary-content, #1c1917) !important;
+  background: var(--secondary-hover, #ECFDF0);
+  border-color: var(--primary-hover, #2FC449);
+  color: var(--secondary-content, #111613) !important;
 }
 
 .btn-accent, a.btn-accent {
   background: var(--accent, #15803D);
   color: var(--accent-content, #FFFFFF) !important;
+  border-color: var(--accent, #15803D);
 }
 .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-accent:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--accent-hover, #166534);
+  border-color: var(--accent-hover, #166534);
   color: var(--accent-content, #FFFFFF) !important;
+}
+
+.btn-info, a.btn-info {
+  background: var(--info, #0EA5E9);
+  color: var(--info-content, #FFFFFF) !important;
+  border-color: var(--info, #0EA5E9);
+}
+.btn-warning, a.btn-warning {
+  background: var(--warning, #F59E0B);
+  color: var(--warning-content, #1C1917) !important;
+  border-color: var(--warning, #F59E0B);
+}
+.btn-success, a.btn-success {
+  background: var(--success, #22C55E);
+  color: var(--success-content, #052E16) !important;
+  border-color: var(--success, #22C55E);
 }
 
 .btn-error, a.btn-error,
 .btn-danger, a.btn-danger {
   background: var(--error, #F43F5E);
   color: var(--error-content, #FFFFFF) !important;
+  border-color: var(--error, #F43F5E);
+}
+
+.btn-neutral, a.btn-neutral {
+  background: var(--bg-3, #ECEFEE);
+  color: var(--fg, #111613) !important;
+  border-color: var(--border, #E2E7E4);
+}
+.btn-muted, a.btn-muted {
+  background: var(--bg-2, #F6F8F7);
+  color: var(--fg-muted, #525B56) !important;
+  border-color: var(--border-subtle, #EDF1EE);
+  box-shadow: none;
 }
 
 .btn-outline, a.btn-outline {
-  background: var(--bg, #fafaf9);
-  color: var(--fg, #1c1917) !important;
-  border-color: var(--border, #1c1917);
+  background: transparent;
+  color: var(--fg, #111613) !important;
+  border: 1.5px solid color-mix(in srgb, var(--fg, #111613) 30%, transparent);
+  box-shadow: none;
 }
 .btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--bg-2, #f0ede5);
-  color: var(--fg, #1c1917) !important;
+  background: color-mix(in srgb, var(--fg, #111613) 6%, transparent);
+  border-color: color-mix(in srgb, var(--fg, #111613) 55%, transparent);
+  color: var(--fg, #111613) !important;
 }
 
 .btn-ghost, a.btn-ghost {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: var(--fg, #1c1917) !important;
+  color: var(--fg-muted, #525B56) !important;
 }
 .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--bg-2, #f0ede5);
-  color: var(--fg, #1c1917) !important;
+  background: color-mix(in srgb, var(--fg, #111613) 8%, transparent);
+  color: var(--fg, #111613) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-disabled, a.btn-disabled {
+  background: var(--bg-2, #F6F8F7);
+  color: var(--fg-subtle, #78827C) !important;
+  border-color: var(--border, #E2E7E4);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
   transform: none;
   box-shadow: none;
 }
@@ -208,18 +253,18 @@ html[data-theme="dark"] .btn-secondary,
 .dark .btn-secondary,
 html[data-theme="dark"] a.btn-secondary,
 .dark a.btn-secondary {
-  background: #112646;
-  color: #fafaf9 !important;
-  border-color: var(--border-glass, rgba(255, 255, 255, 0.15));
+  background: var(--secondary, #121915);
+  color: var(--secondary-content, #F2F5F3) !important;
+  border: 1.5px solid var(--primary, #39D353);
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html[data-theme="dark"] .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 html[data-theme="dark"] a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: #1a3865;
+  background: var(--secondary-hover, #18261E);
   color: #ffffff !important;
-  border-color: var(--border-glass, rgba(255, 255, 255, 0.25));
+  border-color: var(--primary-hover, #4CE066);
   box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.3));
 }
 
@@ -229,23 +274,25 @@ html[data-theme="dark"] a.btn-outline,
 .dark a.btn-outline {
   background: transparent;
   color: #fafaf9 !important;
-  border-color: var(--border-glass, rgba(255, 255, 255, 0.2));
-  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: none;
 }
 html[data-theme="dark"] .btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 .dark .btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 html[data-theme="dark"] a.btn-outline:hover:not(:disabled):not([aria-disabled="true"]),
 .dark a.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: rgba(250, 248, 244, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
   color: #ffffff !important;
-  box-shadow: var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08));
 }
 
 html[data-theme="dark"] .btn-ghost,
 .dark .btn-ghost,
 html[data-theme="dark"] a.btn-ghost,
 .dark a.btn-ghost {
-  color: #fafaf9 !important;
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-muted, #93A098) !important;
 }
 html[data-theme="dark"] .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]),
 .dark .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]),
