@@ -9,7 +9,7 @@ import (
 
 var (
 	identPathRe       = regexp.MustCompile(`^[a-zA-Z_$][a-zA-Z0-9_$]*(?:\.[a-zA-Z0-9_$]+)*$`)
-	funcCallRe        = regexp.MustCompile(`^[a-zA-Z_][a-zA-Z0-9_]*\([\s\S]*\)$`)
+	funcCallRe        = regexp.MustCompile(`^[a-zA-Z_$][a-zA-Z0-9_$]*(?:\.[a-zA-Z0-9_$]+)*\([\s\S]*\)$`)
 	safeExprCharsRe   = regexp.MustCompile(`^[a-zA-Z0-9_$."'()\[\]\s+\-!<>=&|?]+$`)
 	forTagOpenRe      = regexp.MustCompile(`<for\s+([a-zA-Z0-9_$]+)(?:\s*,\s*([a-zA-Z0-9_$]+))?\s+in\s*=\s*\{([^}]+)\}\s*>`)
 	ifElemTagRe       = regexp.MustCompile(`<if\s*=\s*\{([^}]+)\}\s*>`)

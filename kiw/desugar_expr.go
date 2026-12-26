@@ -249,7 +249,11 @@ type astCall struct {
 
 func (a astCall) toGo(loopVars map[string]bool) string {
 	parts := make([]string, 0, len(a.args)+2)
-	parts = append(parts, a.name)
+	callName := a.name
+	if strings.Contains(callName, ".") {
+		callName = toGoField(callName, loopVars)
+	}
+	parts = append(parts, callName)
 	if (a.name == "role" || a.name == "permission") && len(a.args) > 0 {
 		if lit, ok := a.args[0].(astLiteral); ok && lit.kind == tokStrLit {
 			parts = append(parts, ".")
@@ -302,6 +306,9 @@ type astUnary struct {
 }
 
 func (a astUnary) toGo(loopVars map[string]bool) string {
+	if a.sub == nil {
+		return ""
+	}
 	return fmt.Sprintf("(not %s)", a.sub.toGo(loopVars))
 }
 
@@ -312,6 +319,9 @@ type astBinary struct {
 }
 
 func (a astBinary) toGo(loopVars map[string]bool) string {
+	if a.left == nil || a.right == nil {
+		return ""
+	}
 	fn := ""
 	switch a.op {
 	case tokOpEq:

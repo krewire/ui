@@ -36,4 +36,4 @@
 <if={body}>
   {body}
 </if>
-<if={AssetVersion}>{{assetLinks .AssetVersion}}</if>
+<if={AssetVersion}>{assetLinks(AssetVersion)}</if>

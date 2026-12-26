@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/krewire/ui/web/components"
 	"github.com/krewire/ui/kiw"
+	"github.com/krewire/ui/web/components"
 )
 
 func TestRenderer_StaticNestedAndDynamic(t *testing.T) {
@@ -33,6 +33,7 @@ func TestRenderer_StaticNestedAndDynamic(t *testing.T) {
 
 	src := `<Card Class="p-6">
   <h2>{{upper .Title}}</h2>
+  <Navbar brandName="Acme" brandBadge="UI" logoSrc="/assets/logo.svg?v=3" logoAlt="Acme logo" />
   <ThemeSwitch />
   <LangSwitch code="EN" />
   <Brand name="Acme" badge="Beta" />
@@ -60,6 +61,9 @@ func TestRenderer_StaticNestedAndDynamic(t *testing.T) {
 	for _, want := range []string{
 		`data-component="Card"`,
 		`<h2>TEAM</h2>`,
+		`data-component="Navbar"`,
+		`src="/assets/logo.svg?v=3"`,
+		`alt="Acme logo"`,
 		`data-component="ThemeSwitch"`,
 		`data-component="LangSwitch"`,
 		`data-component="Brand"`,

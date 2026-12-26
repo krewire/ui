@@ -180,7 +180,7 @@ func desugarComponentScoped(name, attrStr, bodyContent, raw string, loopVars map
 						val = strings.TrimSpace(val[2 : len(val)-2])
 						isExpr = true
 					}
-				} else if strings.HasPrefix(val, "{") && strings.HasSuffix(val, "}") {
+				} else if isSingleBraceExpr(val) || strings.HasPrefix(val, "{#") {
 					val = strings.TrimSpace(val[1 : len(val)-1])
 					isExpr = true
 					if funcCallRe.MatchString(val) || isSafeInterpExpr(val) {
@@ -188,6 +188,8 @@ func desugarComponentScoped(name, attrStr, bodyContent, raw string, loopVars map
 					} else if identPathRe.MatchString(val) && !strings.HasPrefix(val, ".") && !strings.HasPrefix(val, "$") && val != "true" && val != "false" && val != "nil" && val != "null" {
 						val = toGoField(val, loopVars)
 					}
+				} else if strings.Contains(val, "{") && strings.Contains(val, "}") {
+					val = desugarInterpolation(val, loopVars)
 				}
 			} else if len(sm) > 3 && sm[3] != "" {
 				val = sm[3]
@@ -483,4 +485,25 @@ func desugarPairedComponents(src string, loopVars map[string]bool, pad bool, cm 
 		res = res[:m[0]] + keepLines(fullTag, replacement, pad) + res[closeIdx+len(closeTag):]
 	}
 	return res
+}
+
+// isSingleBraceExpr reports whether val is wrapped in a single matching {...} pair
+// (so "{a}/b/{c}" returns false and is preserved as multi-interpolation text).
+func isSingleBraceExpr(val string) bool {
+	if len(val) < 2 || val[0] != '{' || val[len(val)-1] != '}' {
+		return false
+	}
+	depth := 0
+	for i := 0; i < len(val); i++ {
+		switch val[i] {
+		case '{':
+			depth++
+		case '}':
+			depth--
+			if depth == 0 && i < len(val)-1 {
+				return false
+			}
+		}
+	}
+	return depth == 0
 }

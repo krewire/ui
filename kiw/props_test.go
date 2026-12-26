@@ -94,6 +94,8 @@ func TestDesugarExpressions_CompleteOperators(t *testing.T) {
 		{`<if={user != nil && count > -1}>ok</if>`, `{{if and (ne .User nil) (gt .Count -1)}}ok{{end}}`},
 		{`<div data="{ tab: 0 }" :class="{ 'is-active': tab === 0 }">x</div>`, `<div data="{ tab: 0 }" :class="{ 'is-active': tab === 0 }">x</div>`},
 		{`<Badge label="{user.Name ?? 'Guest'}" />`, `{{component "Badge" (dict "label" (or .User.Name "Guest"))}}`},
+		{`<Button Href="{$.Prefix}/paths/{pc.Path.Slug}" />`, `{{component "Button" (dict "Href" "{{$.Prefix}}/paths/{{.Pc.Path.Slug}}" "__ctx" .)}}`},
+		{`<td>{job.LastRunAt.Format('2006-01-02 15:04:05')}</td>`, `<td>{{.Job.LastRunAt.Format "2006-01-02 15:04:05"}}</td>`},
 	}
 	for _, tc := range cases {
 		mod, err := ParseKiw(tc.in)

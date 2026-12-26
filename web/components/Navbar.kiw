@@ -7,7 +7,7 @@
       <if={brand}>
         {brand}
       <else>
-        <Brand name={brandName} href={brandHref} icon={brandIcon} {version} badge={brandBadge} badge-i18n={brandBadgeI18n} />
+        <Brand name={brandName} href={brandHref} icon={brandIcon} {logoSrc} {logoAlt} {version} badge={brandBadge} badge-i18n={brandBadgeI18n} />
       </if>
     </div>
 
