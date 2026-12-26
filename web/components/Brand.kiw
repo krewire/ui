@@ -8,7 +8,7 @@
       <if={icon}>
         {icon}
       <else>
-        <img src="{logoSrc ? logoSrc : '/assets/images/krewire-logo.svg'}" alt="{logoAlt ? logoAlt : ''}" width="26" height="18" class="h-[18px] w-auto" {logoAlt ? '' : 'aria-hidden="true"'}>
+        <img src="{logoSrc ? logoSrc : '/assets/images/krewire-logo.svg'}" alt="{logoAlt ? logoAlt : ''}" width="26" height="18" {logoAlt ? '' : 'aria-hidden="true"'}>
       </if>
     </span>
     <span class="brand-name text-base font-black tracking-tighter"><if={name}>{name}<else if={title}>{title}<else>App</if></span>

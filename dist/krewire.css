@@ -1343,7 +1343,8 @@ html[data-theme="dark"] .drawer,
   justify-content: center;
   flex-shrink: 0;
 }
-.brand-icon svg {
+.brand-icon svg,
+.brand-icon img {
   height: 100%;
   width: auto;
   display: block;

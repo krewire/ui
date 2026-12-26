@@ -78,7 +78,8 @@
   box-shadow: none;
   flex-shrink: 0;
 }
-.topbar .brand-icon svg { height: 100%; width: auto; display: block; }
+.topbar .brand-icon svg,
+.topbar .brand-icon img { height: 100%; width: auto; display: block; }
 .topbar .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
 .topbar .brand-text { font-weight: 900; font-size: 15px; }
 .topbar .brand .badge,
