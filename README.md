@@ -20,7 +20,7 @@ Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Termina
 Add the scoped registry to your `.npmrc` (or pass `--registry`):
 
 ```ini
-@krewire:registry=https://pkg.krewire.com/npm/
+@krewire:registry=https://pkg.krewire.com/ts/
 ```
 
 ```bash
