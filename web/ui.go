@@ -3,7 +3,7 @@
 package ui
 
 import (
-	"github.com/krewire/ui/kiw"
+	"pkg.krewire.com/go/kiw"
 	"github.com/krewire/ui/css"
 	"github.com/krewire/ui/ts"
 )

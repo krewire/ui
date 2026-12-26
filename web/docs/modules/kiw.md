@@ -1,10 +1,8 @@
-# `kiw` (`github.com/krewire/ui/kiw`)
+# `kiw` (`pkg.krewire.com/go/kiw`)
 
 ## Purpose & Design Role
 
-`kiw` is the canonical Go-native parser, template desugarer, linter, diagnostic mapper, and package bundler for the `.kiw` single-file component format. A `.kiw` file combines optional YAML frontmatter (`---`), Svelte-inspired template markup (`{#if}`, `{#each}`, `{#snippet}`, `{@render}`, `<slot>`), JSX-like PascalCase component tags (`<Card title={title} />`), scoped `<style>` blocks, `<script>` island blocks, and `<markdown>` sections.
-
-Because `kiw` is a Go-first leaf package, static-site generators (`web/ssg`), UI libraries, and the `krew` CLI can all parse and validate `.kiw` files without any import cycles or Node.js runtime.
+`kiw` (`pkg.krewire.com/go/kiw`) is owned by Krewire Libraries (`krewire/go/kiw`). It provides the Go-native parser, template desugarer, linter, diagnostic mapper, and package bundler for the `.kiw` single-file component format. Krewire UI is built on top of this view renderer and `.kiw` DSL so UI components, static-site generators (`web/ssg`), and the `krew` CLI share a single foundation with zero import cycles.
 
 ## Architectural Position
 
@@ -51,7 +49,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/ui/kiw"
+	"pkg.krewire.com/go/kiw"
 )
 
 func main() {

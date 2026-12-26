@@ -192,7 +192,7 @@ A renderer that wants to render kui components must provide:
    when the markup does not already carry it (`web/ssg/scope.go`).
 
 The minimum toolchain packages for rendering are therefore
-`github.com/krewire/ui/kiw` (parser) and
+`pkg.krewire.com/go/kiw` (parser) and
 `github.com/krewire/krewire/web/ssg` (renderer). A product that does not
 render `.kiw` itself (for example, it only serves `styles.CSS` or ships the
 component sources) needs neither.

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/krewire/ui/kiw"
+	"pkg.krewire.com/go/kiw"
 	"github.com/krewire/ui/web/components"
 )
 

@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/krewire/ui/kiw"
+	"pkg.krewire.com/go/kiw"
 )
 
 // Renderer compiles and renders the embedded Krewire UI .kiw component catalog

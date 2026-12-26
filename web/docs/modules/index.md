@@ -11,8 +11,8 @@ Nine of the ten modules are self-contained leaf or near-leaf packages with minim
 
 ### Template Engine & Component Catalog
 - [`components`](components.md) (`github.com/krewire/ui/components`) — Embedded catalog of 66+ clean, modern `.kiw` single-file components (`FS`, `Registry`, `Resolve`, starter `Packs`).
-- [`kiw`](kiw.md) (`github.com/krewire/ui/kiw`) — Canonical `.kiw` parser, Svelte-style template desugarer (`{#if}`, `{#each}`, `{#snippet}`, `<slot>`), linter, diagnostic explainer, and `.kpkg` packager.
-- [`dsl`](dsl.md) (`github.com/krewire/ui/dsl`) — Backward-compatible forwarding alias for `github.com/krewire/ui/kiw`.
+- [`kiw`](kiw.md) (`pkg.krewire.com/go/kiw`) — Canonical `.kiw` parser, Svelte-style template desugarer (`{#if}`, `{#each}`, `{#snippet}`, `<slot>`), linter, diagnostic explainer, and `.kpkg` packager.
+- [`dsl`](dsl.md) (`github.com/krewire/ui/dsl`) — Backward-compatible forwarding alias for `pkg.krewire.com/go/kiw`.
 - [`editors`](editors.md) (`github.com/krewire/ui/editors`) — TextMate grammar (`text.html.kiw`), VS Code extension manifest, language configuration, and grammar validation tests.
 
 ### Programmatic Go UI Primitives

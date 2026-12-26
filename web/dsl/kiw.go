@@ -1,16 +1,16 @@
 // Package dsl is the historical import path for the `.kiw` module parser.
 //
-// The parser now lives in github.com/krewire/ui/kiw. It had to move: the
+// The parser now lives in pkg.krewire.com/go/kiw. It had to move: the
 // SSG loader needs to parse a .kiw file, and libraries must never import the devtool
 // that sits above them in the layering (boost → kiw → pkg/* → kern). Keeping the
 // parser in pkg/kiw points the dependency arrow down and lets ui and web parse
 // .kiw files without a cycle.
 //
 // This package forwards to the canonical home so existing imports keep working. New
-// code should import github.com/krewire/ui/kiw directly.
+// code should import pkg.krewire.com/go/kiw directly.
 package dsl
 
-import kiw "github.com/krewire/ui/kiw"
+import kiw "pkg.krewire.com/go/kiw"
 
 // KiwModule is the parsed result of a .kiw file.
 type KiwModule = kiw.KiwModule

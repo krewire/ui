@@ -168,9 +168,9 @@ func TestModuleHasNoExternalDependencies(t *testing.T) {
 			p, _ := strconv.Unquote(imp.Path.Value)
 			first := strings.SplitN(p, "/", 2)[0]
 			stdlib := !strings.Contains(first, ".")
-			own := strings.HasPrefix(p, "github.com/krewire/ui/")
+			own := strings.HasPrefix(p, "github.com/krewire/ui/") || p == "pkg.krewire.com/go/kiw"
 			if !stdlib && !own {
-				t.Errorf("%s imports %q; ui may import only the standard library and its own packages", rel, p)
+				t.Errorf("%s imports %q; ui may import only the standard library, its own packages, and pkg.krewire.com/go/kiw", rel, p)
 			}
 		}
 		return nil

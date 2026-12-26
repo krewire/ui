@@ -1,6 +1,6 @@
 # Krewire UI
 
-Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Terminal** applications — works with or without `.kiw` templates.
+Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Terminal** applications — built on top of the view renderer and `.kiw` DSL provided by Krewire Libraries (`pkg.krewire.com/go/kiw`), and usable with or without `.kiw` templates.
 
 ## Modules
 
@@ -8,7 +8,6 @@ Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Termina
 |---|---|---|
 | `web/` | `github.com/krewire/ui/web` | 107 reusable `.kiw` components, standalone `components.NewRenderer` for `html/template`, forms, widgets, and layouts |
 | `css/` | `github.com/krewire/ui/css` | **KrewireCSS** design tokens, light/dark semantic palette, utilities, JIT compiler, and purger |
-| `kiw/` | `github.com/krewire/ui/kiw` | **`.kiw` Component DSL** parser, desugarer, formatter, diagnostics, and linter |
 | `ts/` | `github.com/krewire/ui/ts` | **KrewireTS** zero-dependency, CSP-safe reactive runtime (`data`, `init`, `show`, `text`, `html`, `model`, `bind:*`/`:*`, `on:*`/`@*`, `if`, `for`, `animate:*`), built-in UI behaviors, and TypeScript transpiler |
 | `tui/` | `github.com/krewire/ui/tui` | Pure-Go Elm-architecture Terminal UI toolkit (`Box`, `Table`, `List`, `Spinner`, `Prompt`, themes, layouts) |
 | `dist/` | — | Prebuilt standalone `krewire.css` and `krewire.js` for plain HTML or any non-Go framework |
@@ -72,7 +71,7 @@ Include the standalone bundles directly in plain HTML, PHP/Blade, Livewire, Pyth
 
 ```go
 import (
-    "github.com/krewire/ui/kiw"
+    "pkg.krewire.com/go/kiw"
     "github.com/krewire/ui/web/components"
 )
 

@@ -10,7 +10,7 @@ Because TextMate grammars are editor-agnostic JSON, `kiw.tmLanguage.json` can al
 
 - **Layer**: Layer 2 (Developer Experience & Tooling Support within `github.com/krewire/ui`).
 - **Distribution Model**: Model C Go module + static TextMate/VS Code extension assets.
-- **Dependencies**: Go standard library (`encoding/json`, `os`, `regexp`, `strings`, `testing`) and `github.com/krewire/ui/kiw` (used in `editors_test.go` to validate `Sample.kiw`).
+- **Dependencies**: Go standard library (`encoding/json`, `os`, `regexp`, `strings`, `testing`) and `pkg.krewire.com/go/kiw` (used in `editors_test.go` to validate `Sample.kiw`).
 
 ## Core Concepts & Assets
 

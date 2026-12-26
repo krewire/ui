@@ -15,8 +15,8 @@ Welcome to the internal engineering documentation for **`github.com/krewire/ui`*
 - [Modules Overview](modules/index.md): Architecture, dependency rules, and module catalog.
 - [`core`](modules/core.md) (`github.com/krewire/ui/web/core`): Public facade, `App` builder, `Layout`, `Theme`, `Palette`, and `Registry`.
 - [`components`](modules/components.md) (`github.com/krewire/ui/web/components`): Embedded `.kiw` component catalog (`FS`, `Registry`, `Resolve`, starter `Packs`).
-- [`kiw`](modules/kiw.md) (`github.com/krewire/ui/kiw`): `.kiw` parser, template desugarer, linter, diagnostic explainer, and `.kpkg` packager.
-- [`dsl`](modules/dsl.md) (`github.com/krewire/ui/web/dsl`): Backward-compatible forwarding alias for `github.com/krewire/ui/kiw`.
+- [`kiw`](modules/kiw.md) (`pkg.krewire.com/go/kiw`): `.kiw` parser, template desugarer, linter, diagnostic explainer, and `.kpkg` packager.
+- [`dsl`](modules/dsl.md) (`github.com/krewire/ui/web/dsl`): Backward-compatible forwarding alias for `pkg.krewire.com/go/kiw`.
 - [`editors`](modules/editors.md) (`github.com/krewire/ui/web/editors`): TextMate grammar (`text.html.kiw`) and VS Code extension support.
 - [`node`](modules/node.md) (`github.com/krewire/ui/web/node`): Streaming `Node` render tree, `SafeURL`, named `Slot`s, layout primitives, and `Kiw()` adapter.
 - [`widget`](modules/widget.md) (`github.com/krewire/ui/web/widget`): Fluent HTML `Widget` builders (`Button`, `Badge`, `Card`, `Alert`, `Modal`, `Table`, `Grid`, `Stack`).
