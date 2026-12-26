@@ -9,9 +9,11 @@
   background: var(--bg-3, var(--bg-2, #f2ede4));
   color: var(--fg, #1c1917);
   border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-  border-radius: calc(var(--radius, 10px) * 0.4);
-  padding: 0.1em 0.35em;
-  white-space: nowrap;
+  border-radius: calc(var(--radius, 10px) * 0.45);
+  padding: 0.12em 0.42em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   scrollbar-width: none;
   scrollbar-color: transparent transparent;
   -ms-overflow-style: none;
