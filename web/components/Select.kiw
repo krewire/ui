@@ -9,9 +9,11 @@
     <select
       name="{name}"
       id?={id}
+      model?={model}
       required?={required}
       disabled?={disabled}
       class="field-input field-select {error ? 'has-error' : ''}"
+      aria-label?={ariaLabel}
       aria-describedby?={help && id ? id + '-help' : ''}
     >
       <if={options}>

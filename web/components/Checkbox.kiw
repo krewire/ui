@@ -4,6 +4,7 @@
     name="{name}"
     id?={id}
     value?={value}
+    model?={model}
     checked?={checked}
     required?={required}
     disabled?={disabled}
