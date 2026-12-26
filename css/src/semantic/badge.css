@@ -26,7 +26,32 @@
 .badge-accent {
   background-color: var(--accent-subtle);
   color: var(--accent);
-  border-color: rgba(255, 59, 46, 0.3);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.badge-neutral {
+  background-color: var(--bg-2);
+  color: var(--fg);
+  border-color: var(--border);
+}
+.badge-info {
+  background-color: color-mix(in srgb, var(--info, #0EA5E9) 14%, transparent);
+  color: var(--info, #0EA5E9);
+  border-color: color-mix(in srgb, var(--info, #0EA5E9) 32%, transparent);
+}
+.badge-success {
+  background-color: color-mix(in srgb, var(--success, #22C55E) 14%, transparent);
+  color: var(--success, #22C55E);
+  border-color: color-mix(in srgb, var(--success, #22C55E) 32%, transparent);
+}
+.badge-warning {
+  background-color: color-mix(in srgb, var(--warning, #F59E0B) 14%, transparent);
+  color: color-mix(in srgb, var(--warning, #F59E0B) 78%, var(--fg));
+  border-color: color-mix(in srgb, var(--warning, #F59E0B) 35%, transparent);
+}
+.badge-error {
+  background-color: color-mix(in srgb, var(--error, #F43F5E) 14%, transparent);
+  color: var(--error, #F43F5E);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 32%, transparent);
 }
 .badge-muted {
   background-color: var(--bg-2);
@@ -43,14 +68,14 @@
   color: var(--accent, #15803D);
 }
 .badge-yellow {
-  background-color: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: var(--accent, #f59e0b);
+  background-color: color-mix(in srgb, var(--warning, #F59E0B) 14%, transparent);
+  border-color: color-mix(in srgb, var(--warning, #F59E0B) 35%, transparent);
+  color: color-mix(in srgb, var(--warning, #F59E0B) 78%, var(--fg));
 }
 .badge-red {
-  background-color: rgba(255, 59, 46, 0.14);
-  border-color: rgba(255, 59, 46, 0.3);
-  color: var(--error, #FF3B2E);
+  background-color: color-mix(in srgb, var(--error, #F43F5E) 14%, transparent);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 32%, transparent);
+  color: var(--error, #F43F5E);
 }
 .badge-purple {
   background-color: rgba(139, 92, 246, 0.12);

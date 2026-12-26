@@ -114,6 +114,14 @@ func TestButtonVariantsAreDistinctAndComplete(t *testing.T) {
 	if strings.Contains(styles.CSS, ".btn-tertiary") {
 		t.Error("did not expect removed .btn-tertiary variant in styles.CSS")
 	}
+	for _, want := range []string{".card-body", ".badge-neutral", ".badge-info", ".badge-success", ".badge-warning", ".badge-error"} {
+		if !strings.Contains(styles.CSS, want) {
+			t.Errorf("styles.CSS missing semantic class %s", want)
+		}
+	}
+	if strings.Contains(styles.CSS, "rgba(255, 59, 46, 0.3)") {
+		t.Error("found stale red border rgba(255, 59, 46, 0.3) in styles.CSS")
+	}
 }
 
 func TestComponentBorderRadiusTokensAreUnified(t *testing.T) {

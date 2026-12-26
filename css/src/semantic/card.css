@@ -8,7 +8,7 @@
   border-radius: var(--card-radius);
   background-color: var(--surface);
   padding: var(--card-pad);
-  border: 1px solid var(--border-subtle, var(--border));
+  border: 1px solid var(--border);
   box-shadow: var(--ui-shadow-sm);
   transition: transform var(--ui-duration-fast) var(--ui-ease-standard), box-shadow var(--ui-duration-fast) var(--ui-ease-standard), border-color var(--ui-duration-fast) var(--ui-ease-standard);
   box-sizing: border-box;
@@ -57,6 +57,16 @@
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap, 0.75rem);
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: inherit;
 }
 .card-header {
   font-weight: 700;

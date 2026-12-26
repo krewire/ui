@@ -44,7 +44,7 @@ select.form-select:focus, textarea.form-textarea:focus {
   box-shadow: 0 0 0 3px rgba(57, 211, 83, 0.18), 0 0 14px rgba(57, 211, 83, 0.12);
 }
 .field-input.has-error, input.form-input.has-error {
-  border-color: var(--error, #FF3B2E);
+  border-color: var(--error, #F43F5E);
 }
 .form-hint, .field-help {
   font-size: 0.78rem;
@@ -54,6 +54,6 @@ select.form-select:focus, textarea.form-textarea:focus {
 .form-error, .field-error {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--error, #FF3B2E);
+  color: var(--error, #F43F5E);
   margin-top: 0.25rem;
 }

@@ -40,7 +40,32 @@
 .badge-accent {
   background-color: var(--accent-subtle);
   color: var(--accent);
-  border-color: rgba(245, 158, 11, 0.3);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.badge-neutral {
+  background-color: var(--bg-2);
+  color: var(--fg);
+  border-color: var(--border);
+}
+.badge-info {
+  background-color: color-mix(in srgb, var(--info, #0EA5E9) 14%, transparent);
+  color: var(--info, #0EA5E9);
+  border-color: color-mix(in srgb, var(--info, #0EA5E9) 32%, transparent);
+}
+.badge-success {
+  background-color: color-mix(in srgb, var(--success, #22C55E) 14%, transparent);
+  color: var(--success, #22C55E);
+  border-color: color-mix(in srgb, var(--success, #22C55E) 32%, transparent);
+}
+.badge-warning {
+  background-color: color-mix(in srgb, var(--warning, #F59E0B) 14%, transparent);
+  color: color-mix(in srgb, var(--warning, #F59E0B) 78%, var(--fg));
+  border-color: color-mix(in srgb, var(--warning, #F59E0B) 35%, transparent);
+}
+.badge-error {
+  background-color: color-mix(in srgb, var(--error, #F43F5E) 14%, transparent);
+  color: var(--error, #F43F5E);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 32%, transparent);
 }
 .badge-muted {
   background-color: var(--bg-2);
@@ -57,14 +82,14 @@
   color: var(--accent, #15803D);
 }
 .badge-yellow {
-  background-color: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: var(--accent, #f59e0b);
+  background-color: color-mix(in srgb, var(--warning, #F59E0B) 14%, transparent);
+  border-color: color-mix(in srgb, var(--warning, #F59E0B) 35%, transparent);
+  color: color-mix(in srgb, var(--warning, #F59E0B) 78%, var(--fg));
 }
 .badge-red {
-  background-color: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: var(--error, #ef4444);
+  background-color: color-mix(in srgb, var(--error, #F43F5E) 14%, transparent);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 32%, transparent);
+  color: var(--error, #F43F5E);
 }
 .badge-purple {
   background-color: rgba(139, 92, 246, 0.12);
@@ -101,9 +126,8 @@
   backdrop-filter: blur(var(--glass-blur, 16px)) saturate(var(--glass-saturate, 180%));
   -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(var(--glass-saturate, 180%));
   padding: var(--card-pad);
-  border: 1px solid var(--border-glass);
-  border-top-color: var(--border-glass-highlight);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-sm);
   transition: transform var(--ui-duration-fast) var(--ui-ease-standard), box-shadow var(--ui-duration-fast) var(--ui-ease-standard), border-color var(--ui-duration-fast) var(--ui-ease-standard);
   box-sizing: border-box;
 }
@@ -129,9 +153,8 @@
   background: var(--surface-glass);
   backdrop-filter: blur(var(--glass-blur, 16px)) saturate(var(--glass-saturate, 180%));
   -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(var(--glass-saturate, 180%));
-  border: 1px solid var(--border-glass);
-  border-top-color: var(--border-glass-highlight);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-sm);
 }
 .glass-subtle {
   background: var(--surface-glass-subtle);
@@ -143,9 +166,8 @@
   background: var(--surface-glass-strong);
   backdrop-filter: blur(var(--glass-blur-lg, 24px)) saturate(var(--glass-saturate, 180%));
   -webkit-backdrop-filter: blur(var(--glass-blur-lg, 24px)) saturate(var(--glass-saturate, 180%));
-  border: 1px solid var(--border-glass);
-  border-top-color: var(--border-glass-highlight);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-sm);
 }
 .glass-emerald {
   background: color-mix(in srgb, var(--primary, #39D353) 10%, var(--surface-glass));
@@ -180,9 +202,8 @@
 .dark .card-glass,
 .dark .glass {
   background: var(--surface-glass);
-  border: 1px solid var(--border-glass);
-  border-top-color: var(--border-glass-highlight);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-sm);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card, .card-glass, .glass, .glass-subtle, .glass-strong, .glass-panel, .glass-emerald, .glass-pill {
@@ -218,6 +239,16 @@
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap, 0.75rem);
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: inherit;
 }
 .card-header {
   font-weight: 700;

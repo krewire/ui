@@ -33,8 +33,9 @@
   color: var(--primary-content, #1c1917);
 }
 .badge-secondary {
-  background: var(--secondary, #00D1C1);
-  color: var(--secondary-content, #1c1917);
+  background: var(--secondary, #FFFFFF);
+  color: var(--secondary-content, #111613);
+  border: 1px solid var(--primary, #39D353);
 }
 .badge-accent {
   background: var(--accent, #15803D);
