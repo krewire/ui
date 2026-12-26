@@ -6,9 +6,9 @@
    ============================================================================ */
 
 :root {
-  --code-bg: var(--bg-code, #071527);
-  --code-fg: var(--fg-code, #FAF8F4);
-  --code-bar: var(--bg-code-bar, #040d1a);
+  --code-bg: var(--bg-code, #090D0B);
+  --code-fg: var(--fg-code, #F2F5F3);
+  --code-bar: var(--bg-code-bar, #101713);
 }
 
 .theme-toggle {

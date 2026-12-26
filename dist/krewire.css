@@ -4757,7 +4757,7 @@ h1 span.text-primary {
   margin: 0;
   padding: 1rem 1.15rem;
   border-radius: var(--ui-radius-lg, 14px);
-  background: #040d1a;
+  background: #090D0B;
   color: #e6edf7;
   border: 1px solid color-mix(in srgb, var(--secondary, #15803D) 34%, transparent);
   font-family: var(--font-mono);
@@ -4900,9 +4900,9 @@ error-code {
    ============================================================================ */
 
 :root {
-  --code-bg: var(--bg-code, #071527);
-  --code-fg: var(--fg-code, #FAF8F4);
-  --code-bar: var(--bg-code-bar, #040d1a);
+  --code-bg: var(--bg-code, #090D0B);
+  --code-fg: var(--fg-code, #F2F5F3);
+  --code-bar: var(--bg-code-bar, #101713);
 }
 
 .theme-toggle {

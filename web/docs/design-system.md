@@ -43,7 +43,7 @@ All variants preserve Krewire's canonical 5-color identity across both Dark HUD 
 | Success | `--success` | `#39D353` | `#39D353` |
 | Info | `--info` | `#00D1C1` | `#00D1C1` |
 | **Surface Base 1** | `--bg` | `#FAF8F4` | `#0B1F3B` |
-| **Surface Base 2** | `--bg-2` | `#F2EDE4` | `#071527` |
+| **Surface Base 2** | `--bg-2` | `#F6F8F7` | `#101512` |
 | **Surface Base 3** | `--bg-3` | `#E8E2D5` | `#112646` |
 | **Glass Surface** | `--surface-glass` | `rgba(255, 255, 255, 0.78)` | `rgba(11, 31, 59, 0.72)` |
 | **Foreground Text** | `--fg` | `#0B1F3B` | `#FAF8F4` |

@@ -390,7 +390,7 @@
   margin: 0;
   padding: 1rem 1.15rem;
   border-radius: var(--ui-radius-lg, 14px);
-  background: #040d1a;
+  background: #090D0B;
   color: #e6edf7;
   border: 1px solid color-mix(in srgb, var(--secondary, #15803D) 34%, transparent);
   font-family: var(--font-mono);
