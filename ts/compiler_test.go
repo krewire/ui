@@ -32,11 +32,15 @@ func TestScanner_PrefixFreeDirectives(t *testing.T) {
 			t.Errorf("expected %q in compiled prefix-free runtime", want)
 		}
 	}
-	onOut := ts.NewCompiler().CompileSource(`<div data="{ open: false }" init="open = false"><button on:click="open = true" @keydown.escape.window="open = false">Open</button><input model.lazy="q" /><div show="open" animate:enter="enter" animate:enter.duration="300" animate:leave="leave" animate:leave.duration="200">Hi</div><section animate:onscroll="fade-in" animate:onscroll.delay="120" animate:onscroll.duration="400" animate:onscroll.threshold="0.2"></section></div>`)
-	for _, want := range []string{"keyMap", "ArrowDown", "mods.indexOf('ctrl')", "mods.indexOf('lazy')", "api.enter", "api.leave", "animate:' + phase + '.duration", "behaviors.reveal", "reveal-ready", `animate\\:onscroll`} {
+	onOut := ts.NewCompiler().CompileSource(`<div data="{ open: false }" init="open = false"><button on:click="open = true" @keydown.escape.window="open = false">Open</button><input model.lazy="q" /><div show="open" animate:enter="enter" animate:enter.duration="300" animate:leave="leave" animate:leave.duration="200">Hi</div><section animate:onscroll="fade-in" animate:delay="120" animate:repeat animate:onscroll.duration="400" animate:onscroll.threshold="0.2"></section></div>`)
+	for _, want := range []string{"keyMap", "ArrowDown", "mods.indexOf('ctrl')", "mods.indexOf('lazy')", "api.enter", "api.leave", "animate:' + phase + '.duration", "behaviors.reveal", "reveal-ready", `animate\\:onscroll`, `animate\\:repeat`, "parseRepeat", "startRepeat"} {
 		if !strings.Contains(onOut, want) {
 			t.Errorf("expected %q in compiled on/model/animation runtime", want)
 		}
+	}
+	repeatOut := ts.NewCompiler().CompileSource(`<div animate:repeat animate:delay="500"></div>`)
+	if !strings.Contains(repeatOut, "behaviors.reveal") || !strings.Contains(repeatOut, "behaviors.transition") {
+		t.Errorf("expected bare animate:repeat and animate:delay to pull in reveal and transition behaviors")
 	}
 	if strings.Contains(onOut, "new Function") {
 		t.Errorf("reactive runtime must not use new Function (breaks strict CSP)")

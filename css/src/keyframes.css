@@ -82,6 +82,7 @@
 
 [animate\:onscroll],
 [animate\:reveal],
+[animate\:repeat],
 [data-reveal],
 [reveal],
 [data-onscroll],
@@ -93,6 +94,7 @@
 }
 html.reveal-ready [animate\:onscroll]:not(.reveal-in),
 html.reveal-ready [animate\:reveal]:not(.reveal-in),
+html.reveal-ready [animate\:repeat]:not(.reveal-in),
 html.reveal-ready [data-reveal]:not(.reveal-in),
 html.reveal-ready [reveal]:not(.reveal-in),
 html.reveal-ready [data-onscroll]:not(.reveal-in),
@@ -138,11 +140,11 @@ html.reveal-ready [onscroll="slide-right"]:not(.reveal-in) {
 }
 .reveal-out {
   opacity: 0;
-  transform: translateY(12px);
 }
 @media (prefers-reduced-motion: reduce) {
   [animate\:onscroll],
   [animate\:reveal],
+  [animate\:repeat],
   [data-reveal],
   [reveal],
   [data-onscroll],

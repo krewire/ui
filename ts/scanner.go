@@ -48,10 +48,10 @@ func ScanSource(src string) []string {
 			seen[m[1]] = true
 		}
 	}
-	if strings.Contains(src, "animate:enter") || strings.Contains(src, "animate:leave") || strings.Contains(src, "animate:duration") {
+	if strings.Contains(src, "animate:enter") || strings.Contains(src, "animate:leave") || strings.Contains(src, "animate:duration") || strings.Contains(src, "animate:delay") {
 		seen["transition"] = true
 	}
-	if strings.Contains(src, "animate:onscroll") || strings.Contains(src, "animate:reveal") {
+	if strings.Contains(src, "animate:onscroll") || strings.Contains(src, "animate:reveal") || strings.Contains(src, "animate:repeat") || strings.Contains(src, "animate:delay") {
 		seen["reveal"] = true
 	}
 	if shorthandOnRe.MatchString(src) {
