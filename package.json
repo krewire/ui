@@ -1,0 +1,25 @@
+{
+  "name": "@krewire/ui",
+  "version": "0.2.0",
+  "description": "Standalone Krewire UI CSS tokens, components stylesheet, and CSP-safe reactive runtime for Web, PHP, Python, Rust, React, Vue, Svelte, Astro, Bun, and npm.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krewire/ui.git"
+  },
+  "homepage": "https://ui.krewire.com",
+  "main": "./dist/krewire.js",
+  "style": "./dist/krewire.css",
+  "exports": {
+    ".": "./dist/krewire.js",
+    "./krewire.js": "./dist/krewire.js",
+    "./js": "./dist/krewire.js",
+    "./krewire.css": "./dist/krewire.css",
+    "./css": "./dist/krewire.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}

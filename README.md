@@ -15,6 +15,29 @@ Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Termina
 
 ## Use Outside `.kiw` (Any Stack)
 
+### Install with npm or bun (Krewire Package Registry)
+
+Add the scoped registry to your `.npmrc` (or pass `--registry`):
+
+```ini
+@krewire:registry=https://pkg.krewire.com/npm/
+```
+
+```bash
+npm install @krewire/ui
+# or
+bun add @krewire/ui
+```
+
+Then import the CSS and CSP-safe reactive runtime in your app:
+
+```js
+import "@krewire/ui/krewire.css";
+import "@krewire/ui/krewire.js";
+```
+
+### Direct HTML / CDN Bundle
+
 Include the standalone bundles directly in plain HTML, PHP/Blade, Livewire, Python/Jinja, Rust/Askama, React, Vue, Svelte, or Astro:
 
 ```html
