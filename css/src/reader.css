@@ -303,13 +303,11 @@
 .toc-group.open > .toc-parent-row .toc-toggle svg,
 .toc-subgroup.open > .toc-parent-row .toc-toggle svg { transform: rotate(90deg); }
 .toc-subs {
-  max-height: 0; opacity: 0; overflow: hidden; display: flex; flex-direction: column; gap: 3px;
+  display: none; flex-direction: column; gap: 3px;
   margin: 0 0 0 0.85rem; padding-left: 0.6rem;
   border-left: 1.5px solid color-mix(in srgb, var(--secondary) 24%, var(--border));
-  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, margin 0.2s ease;
-  pointer-events: none;
 }
-.toc-group.open > .toc-subs { max-height: 2500px; opacity: 1; margin: 4px 0 8px 0.85rem; pointer-events: auto; }
+.toc-group.open > .toc-subs { display: flex; max-height: none; overflow: visible; opacity: 1; margin: 4px 0 8px 0.85rem; pointer-events: auto; }
 .toc-group.has-active > .toc-subs,
 .toc-group:has(.active) > .toc-subs { border-left-color: var(--primary); }
 .toc-sub.nested { padding-left: 0.6rem; font-size: 12.5px; opacity: 0.92; }
