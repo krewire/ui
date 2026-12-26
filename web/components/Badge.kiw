@@ -58,12 +58,15 @@
 }
 
 .badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 8px currentColor;
-  animation: pulse-ring 2.4s infinite;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78em;
+  line-height: 1;
+  color: currentColor;
+  text-shadow: 0 0 6px currentColor;
+}
+.badge-dot::before {
+  content: "◈";
 }
 </style>
