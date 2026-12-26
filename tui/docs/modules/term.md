@@ -1,6 +1,6 @@
 # `term` Module Reference
 
-- **Module Path**: `github.com/krewire/tui/term` (`term/go.mod`)
+- **Module Path**: `github.com/krewire/ui/tui/term` (`term/go.mod`)
 - **Package Name**: `package term`
 
 ## Purpose & Domain Responsibility
@@ -14,7 +14,7 @@
 - **Dependencies**:
   - Third-party: None
   - Ecosystem: None (strictly Go standard library: `io`, `os`, `strconv`, `strings`, `unicode/utf8`)
-  - **Leaf Invariant**: Enforced by `tui/core/architecture_test.go`, which fails if `term/` imports `github.com/krewire/tui` or any non-stdlib package.
+  - **Leaf Invariant**: Enforced by `tui/core/architecture_test.go`, which fails if `term/` imports `github.com/krewire/ui/tui` or any non-stdlib package.
 
 ## Core Concepts & APIs
 
@@ -52,7 +52,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/tui/term"
+	"github.com/krewire/ui/tui/term"
 )
 
 func main() {
@@ -69,7 +69,7 @@ func main() {
 ## Verification
 
 ```bash
-cd https://github.com/krewire/tui/tree/main/term
+cd https://github.com/krewire/ui/tui/tree/main/term
 gofmt -l .
 go vet ./...
 CGO_ENABLED=0 go test -v ./...

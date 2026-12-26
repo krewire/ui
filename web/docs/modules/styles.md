@@ -1,4 +1,4 @@
-# `styles` (`github.com/krewire/ui/styles`)
+# `styles` (`github.com/krewire/ui/css`)
 
 ## Purpose & Design Role
 
@@ -33,7 +33,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/krewire/ui/styles"
+	"github.com/krewire/ui/css"
 )
 
 func main() {

@@ -43,7 +43,7 @@ Include the clean, modern CSS tokens in your HTML head or layout:
 <link rel="stylesheet" href="/styles/krewire.css">
 ```
 
-Or embed `github.com/krewire/ui/styles` in Go-first binaries via `styles.FS`.
+Or embed `github.com/krewire/ui/css` in Go-first binaries via `styles.FS`.
 
 ## 4. Running Quality Gates
 

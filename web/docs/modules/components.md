@@ -1,4 +1,4 @@
-# `components` (`github.com/krewire/ui/components`)
+# `components` (`github.com/krewire/ui/web/components`)
 
 ## Purpose & Design Role
 
@@ -43,7 +43,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/ui/components"
+	"github.com/krewire/ui/web/components"
 )
 
 func main() {

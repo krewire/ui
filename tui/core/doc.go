@@ -16,7 +16,7 @@
 //
 // # Package Structure & Modular Growth Boundaries
 //
-//   - github.com/krewire/tui (Root):
+//   - github.com/krewire/ui/tui (Root):
 //     The primary public entrypoint and unified application model.
 //
 //   - github.com/krewire/ui/tui/term:

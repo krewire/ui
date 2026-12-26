@@ -1,6 +1,6 @@
 # Krewire TUI — Developer & Contributor Documentation
 
-Welcome to the internal engineering documentation for **`krewire/tui`** (`github.com/krewire/tui`), the lightweight, Go-first terminal user interface toolkit and ANSI styling engine for the Krewire digital SDLC ecosystem.
+Welcome to the internal engineering documentation for **`krewire/tui`** (`github.com/krewire/ui/tui`), the lightweight, Go-first terminal user interface toolkit and ANSI styling engine for the Krewire digital SDLC ecosystem.
 
 ## Documentation Index
 

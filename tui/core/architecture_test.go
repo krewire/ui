@@ -37,7 +37,7 @@ func TestArchitectureInvariants(t *testing.T) {
 			}
 			for _, imp := range file.Imports {
 				path := strings.Trim(imp.Path.Value, `"`)
-				if strings.Contains(path, "github.com/krewire/tui") {
+				if strings.Contains(path, "github.com/krewire/ui/tui") {
 					t.Errorf("term package (%s in %s) must NOT import %s (acyclic invariant violation)", pkgName, fileName, path)
 				}
 				if strings.Contains(path, ".") {
