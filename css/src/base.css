@@ -33,7 +33,13 @@ body {
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Hide scrollbars by default on Code, CodeWindow, and Terminal */
+/* Hide scrollbars by default on Code, CodeWindow, Terminal, and preformatted code blocks */
+pre,
+pre code,
+.chapter pre,
+.chapter pre code,
+.code-block-wrapper pre,
+.cpv-code-pre,
 .terminal,
 .terminal-body,
 .terminal-code,
@@ -48,6 +54,12 @@ body {
   scrollbar-color: transparent transparent;
   -ms-overflow-style: none;
 }
+pre::-webkit-scrollbar,
+pre code::-webkit-scrollbar,
+.chapter pre::-webkit-scrollbar,
+.chapter pre code::-webkit-scrollbar,
+.code-block-wrapper pre::-webkit-scrollbar,
+.cpv-code-pre::-webkit-scrollbar,
 .terminal::-webkit-scrollbar,
 .terminal-body::-webkit-scrollbar,
 .terminal-code::-webkit-scrollbar,

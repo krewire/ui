@@ -78,10 +78,14 @@ func TestButtonSizeClassesShareBaseBorderRadius(t *testing.T) {
 		".btn-sm { --btn-pad-y: 0.375rem; --btn-pad-x: 0.75rem; --btn-font: 0.8125rem; }",
 		".btn-md { --btn-pad-y: 0.5rem; --btn-pad-x: 1rem; --btn-font: 0.875rem; }",
 		".btn-lg { --btn-pad-y: 0.625rem; --btn-pad-x: 1.25rem; --btn-font: 1rem; }",
+		".btn-xl { --btn-pad-y: 0.75rem; --btn-pad-x: 1.5rem; --btn-font: 1.125rem; }",
 	} {
 		if !strings.Contains(styles.CSS, rule) {
 			t.Errorf("expected proportional button size variables rule: %s", rule)
 		}
+	}
+	if !strings.Contains(styles.CSS, ".chapter pre::-webkit-scrollbar") || !strings.Contains(styles.CSS, "pre::-webkit-scrollbar") {
+		t.Error("expected pre and .chapter pre scrollbars to be hidden by default")
 	}
 }
 
