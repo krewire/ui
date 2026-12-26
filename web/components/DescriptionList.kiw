@@ -1,0 +1,3 @@
+<dl class="dl {class}" id?={id} data-component="DescriptionList">
+  {body}
+</dl>
