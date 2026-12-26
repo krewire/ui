@@ -1,0 +1,139 @@
+<div class="preview-box {class}" id?={id} data="{ tab: 'preview', vp: 'desktop' }" data-component="Preview">
+  <div class="preview-toolbar">
+    <div class="preview-tabs" role="tablist" aria-label="View mode">
+      <button type="button" class="preview-tab" role="tab" :class="{ 'is-active': tab === 'preview' }" :aria-selected="tab === 'preview' ? 'true' : 'false'" @click="tab = 'preview'">Preview</button>
+      <button type="button" class="preview-tab" role="tab" :class="{ 'is-active': tab === 'code' }" :aria-selected="tab === 'code' ? 'true' : 'false'" @click="tab = 'code'">Code</button>
+      <button type="button" class="preview-tab" role="tab" :class="{ 'is-active': tab === 'split' }" :aria-selected="tab === 'split' ? 'true' : 'false'" @click="tab = 'split'">Split</button>
+    </div>
+
+    <if={title}><span class="preview-title">{title}</span></if>
+
+    <div class="preview-viewports" role="group" aria-label="Viewport size" show="tab !== 'code'">
+      <button type="button" class="preview-vp" :class="{ 'is-active': vp === 'desktop' }" :aria-pressed="vp === 'desktop' ? 'true' : 'false'" @click="vp = 'desktop'">Desktop</button>
+      <button type="button" class="preview-vp" :class="{ 'is-active': vp === 'tablet' }" :aria-pressed="vp === 'tablet' ? 'true' : 'false'" @click="vp = 'tablet'">Tablet</button>
+      <button type="button" class="preview-vp" :class="{ 'is-active': vp === 'mobile' }" :aria-pressed="vp === 'mobile' ? 'true' : 'false'" @click="vp = 'mobile'">Mobile</button>
+    </div>
+  </div>
+
+  <div class="preview-body" :class="{ 'is-split': tab === 'split' }">
+    <div class="preview-stage-wrap" show="tab === 'preview' || tab === 'split'">
+      <div class="preview-stage" :class="{ 'vp-tablet': vp === 'tablet', 'vp-mobile': vp === 'mobile' }">
+        <if={body}>{body}</if>
+      </div>
+    </div>
+
+    <div class="preview-code-wrap" show="tab === 'code' || tab === 'split'" style="display:none">
+      <CodeWindow title={codeTitle} code={code}>
+        <if={codeSlot}>{codeSlot}</if>
+      </CodeWindow>
+    </div>
+  </div>
+</div>
+
+<style>
+.preview-box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--bg);
+  overflow: hidden;
+  min-width: 0;
+}
+.preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+.preview-tabs,
+.preview-viewports {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.18rem;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.preview-tab,
+.preview-vp {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fg-muted, var(--muted));
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.28rem 0.6rem;
+  border-radius: calc(var(--radius-sm, 8px) - 2px);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.preview-tab:hover,
+.preview-vp:hover {
+  color: var(--fg);
+}
+.preview-tab.is-active,
+.preview-vp.is-active {
+  background: var(--primary, #39D353);
+  color: var(--primary-content, #0B1F3B);
+}
+.preview-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg-muted, var(--muted));
+}
+.preview-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.preview-body.is-split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 900px) {
+  .preview-body.is-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.preview-stage-wrap {
+  padding: 1rem;
+  background: var(--bg);
+  min-width: 0;
+}
+.preview-stage {
+  width: 100%;
+  margin: 0 auto;
+  transition: max-width 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.preview-stage.vp-tablet {
+  max-width: 768px;
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md, 10px);
+}
+.preview-stage.vp-mobile {
+  max-width: 375px;
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md, 10px);
+}
+.preview-code-wrap {
+  min-width: 0;
+  border-left: 1px solid var(--border);
+}
+.preview-body:not(.is-split) .preview-code-wrap {
+  border-left: 0;
+}
+.preview-code-wrap .code-window {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+}
+</style>
