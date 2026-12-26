@@ -146,3 +146,36 @@ func TestRenderer_UndefinedComponent(t *testing.T) {
 		t.Fatal("expected error for undefined component")
 	}
 }
+
+func TestTerminal_MultilineAndSingleLine(t *testing.T) {
+	r, err := components.NewRenderer(nil)
+	if err != nil {
+		t.Fatalf("NewRenderer: %v", err)
+	}
+	src := `<Terminal title="cmd" command="krew build" />
+<Terminal title="out" multiline=true>line 1
+line 2</Terminal>`
+	mod, err := kiw.ParseKiw(src)
+	if err != nil {
+		t.Fatalf("ParseKiw: %v", err)
+	}
+	tmpl, err := r.Parse("term", mod.Body)
+	if err != nil {
+		t.Fatalf("Parse: %v", err)
+	}
+	var buf bytes.Buffer
+	if err := tmpl.Execute(&buf, nil); err != nil {
+		t.Fatalf("Execute: %v", err)
+	}
+	out := buf.String()
+	for _, want := range []string{
+		`class="terminal-body`,
+		`krew build`,
+		`class="terminal-pre"`,
+		"line 1\nline 2",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("Terminal render missing %q\ngot:\n%s", want, out)
+		}
+	}
+}
