@@ -36,18 +36,18 @@
       <!-- Grid: 1 col on mobile → 2 col on sm → 3 col on lg -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 md:gap-4 lg:gap-5">
 
-        <!-- 1. krewire -->
-        <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener"
+        <!-- 1. go -->
+        <a href="https://github.com/krewire/go" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 word-break-all bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="badge badge-primary text-2xs font-mono" data-i18n="ecosystem.core_badge">Core Monorepo</span>
+            <span class="badge badge-primary text-2xs font-mono" data-i18n="ecosystem.core_badge">Go Libraries</span>
             <span class="eco-arrow text-base font-black text-muted dark:text-muted-dark transition-all duration-150">↗</span>
           </div>
-          <h3 class="text-lg font-black tracking-tight mb-2 text-fg dark:text-fg-dark">krewire</h3>
-          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed flex-1 mb-3" data-i18n="ecosystem.core_desc">Modular Go packages (pkg/*), devtool CLI (kiw), WebAssembly web runtime, ORM, and Boost AI agents.</p>
+          <h3 class="text-lg font-black tracking-tight mb-2 text-fg dark:text-fg-dark">go</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed flex-1 mb-3" data-i18n="ecosystem.core_desc">Universal, domain-agnostic Go modules: core contracts, config, data and ORM, web, security, async, messaging, and observability.</p>
           <div class="mt-auto px-2 py-1 rounded-md font-mono text-xs font-bold text-muted dark:text-muted-dark bg-bg-2 dark:bg-bg-dark-2 w-fit" style="border: 1px solid var(--border)">
-            <code>github.com/krewire/krewire</code>
+            <code>pkg.krewire.com/go</code>
           </div>
         </a>
 
@@ -66,7 +66,7 @@
           </div>
         </a>
 
-        <!-- 2. krew -->
+        <!-- 3. krew -->
         <a href="https://github.com/krewire/krew" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -81,7 +81,7 @@
           </div>
         </a>
 
-        <!-- 3. cloud (Enterprise Platform) -->
+        <!-- 4. cloud (Enterprise Platform) -->
         <a href="https://cloud.krewire.com" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -96,7 +96,7 @@
           </div>
         </a>
 
-        <!-- 4. auth (Enterprise Platform) -->
+        <!-- 5. auth (Enterprise Platform) -->
         <a href="https://auth.krewire.com" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -111,7 +111,7 @@
           </div>
         </a>
 
-        <!-- 5. dash (Krewire Dash) -->
+        <!-- 6. dash (Krewire Dash) -->
         <a href="https://dash.krewire.com" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -126,7 +126,7 @@
           </div>
         </a>
 
-        <!-- 6. krewire.com -->
+        <!-- 7. krewire.com -->
         <a href="https://krewire.com"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -141,7 +141,7 @@
           </div>
         </a>
 
-        <!-- 7. krewire.github.io -->
+        <!-- 8. krewire.github.io -->
         <a href="https://github.com/krewire/krewire.github.io" target="_blank" rel="noopener"
           class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
           style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
@@ -153,21 +153,6 @@
           <p class="text-sm text-muted dark:text-muted-dark leading-relaxed flex-1 mb-3" data-i18n="ecosystem.community_desc">Community portal for contributors, guides, release announcements, and sponsorships.</p>
           <div class="mt-auto px-2 py-1 rounded-md font-mono text-xs font-bold text-muted dark:text-muted-dark bg-bg-2 dark:bg-bg-dark-2 w-fit" style="border: 1px solid var(--border)">
             <code>github.com/krewire/krewire.github.io</code>
-          </div>
-        </a>
-
-        <!-- 8. internal (Docs Hub) -->
-        <a href="https://krewire.com/docs"
-          class="eco-card flex flex-col p-5 rounded-xl no-underline transition-all duration-150 bg-bg dark:bg-bg-dark"
-          style="border:1px solid var(--border); box-shadow:var(--shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.08))">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="badge badge-primary text-2xs font-mono" data-i18n="ecosystem.internal_badge">Docs Hub</span>
-            <span class="eco-arrow text-base font-black text-muted dark:text-muted-dark transition-all duration-150">↗</span>
-          </div>
-          <h3 class="text-lg font-black tracking-tight mb-2 text-fg dark:text-fg-dark">internal</h3>
-          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed flex-1 mb-3" data-i18n="ecosystem.internal_desc">Architecture decision records (ADRs), roadmaps, contributor guides, and engineering specifications.</p>
-          <div class="mt-auto px-2 py-1 rounded-md font-mono text-xs font-bold text-muted dark:text-muted-dark bg-bg-2 dark:bg-bg-dark-2 w-fit" style="border: 1px solid var(--border)">
-            <code>krewire.com/docs</code>
           </div>
         </a>
 
