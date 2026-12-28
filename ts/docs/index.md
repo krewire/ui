@@ -43,10 +43,10 @@ from (`cd38c5b`).
 | `Transpile(src string) string` | Strip TypeScript types, enums and type-only imports, returning JavaScript |
 | `EmbeddedTSRuntime() string`, `EmbeddedTSEffects() string` | The embedded TypeScript sources |
 
-The visual effects are inlined only when everything is included
-(`Runtime()` or `WithAllBehaviors(true)`). A tree-shaken build that triggers
-the `fx` behavior (for example by using the `card` or `btn` class) contains
-the behavior but not `initVisualEffects`, so no effect runs.
+The visual effects (`initVisualEffects`) are inlined whenever the `fx`
+behavior is part of the build: in `Runtime()`, with `WithAllBehaviors(true)`,
+and in a tree-shaken build that triggers `fx` (for example through the `card`
+or `btn` class or a `data-fx` attribute).
 
 ```go
 package main
@@ -152,7 +152,7 @@ shown and hidden without motion.
 
 ### Visual effects
 
-Included by `Runtime()`: `--mx`, `--my`, `--rx`, `--ry` on `card`,
+Included with the `fx` behavior: `--mx`, `--my`, `--rx`, `--ry` on `card`,
 `metric-card`, `stat`, `stat-card`, `chapter-card`, `learning-guide`,
 `glow-card` and `[data-fx="spotlight"]`; `--mag-x`, `--mag-y`, `--btn-mx`,
 `--btn-my` on `btn-primary`, `btn-secondary`, `btn-sso` and

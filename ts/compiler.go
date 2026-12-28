@@ -170,7 +170,15 @@ func (c *Compiler) GenerateJS(usedTokens []string) string {
 	}
 	sort.Strings(names)
 
-	if c.includeAll {
+	// The fx behavior calls initVisualEffects, so the effects are inlined
+	// whenever fx is part of the build, not only for the full runtime.
+	includeEffects := c.includeAll
+	for _, s := range activeBehaviors {
+		if s.name == "fx" {
+			includeEffects = true
+		}
+	}
+	if includeEffects {
 		if fx := tsEffectsInline(); fx != "" {
 			sb.WriteString("  /* --- visual effects (@krewire/ui/runtime) --- */\n")
 			sb.WriteString(fx)

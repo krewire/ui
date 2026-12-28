@@ -140,3 +140,20 @@ func TestRuntime_IncludesAllDirectivesAndBehaviors(t *testing.T) {
 		t.Errorf("expected embedded @krewire/ui/runtime effects to export initVisualEffects")
 	}
 }
+
+func TestCompiler_TreeShakenFxIncludesVisualEffects(t *testing.T) {
+	out := ts.Compile(`<div class="card p-6"><button class="btn btn-primary">Go</button></div>`)
+	for _, want := range []string{"behaviors.fx", "function initVisualEffects(", "function initPointerEffects("} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in a tree-shaken build that uses fx", want)
+		}
+	}
+	if strings.Contains(out, "tsEffectsInline") {
+		t.Error("the fx behavior still contains the Go placeholder tsEffectsInline")
+	}
+
+	plain := ts.CompileTokens([]string{"data", "show"})
+	if strings.Contains(plain, "initVisualEffects(") {
+		t.Error("a build without fx should not include initVisualEffects")
+	}
+}
