@@ -1,19 +1,44 @@
-# Krewire TUI — Developer & Contributor Documentation
+# Krewire TUI
 
-Welcome to the internal engineering documentation for **`krewire/tui`** (`github.com/krewire/ui/tui`), the lightweight, Go-first terminal user interface toolkit and ANSI styling engine for the Krewire digital SDLC ecosystem.
+Documentation for the `tui` module (`github.com/krewire/ui/tui`): a Go
+toolkit for command-line and terminal applications, used by the `krew` CLI
+and `krewire/go`. It has no third-party dependencies; `tui/core` imports
+`pkg.krewire.com/go/core/errors` for exit codes.
 
-## Documentation Index
+## Guides
 
-- [Architecture & Design](architecture.md): Two-package design (`core` / `package tui` and `term`), leaf invariant, downward dependency rules, and terminal primitives.
-- [Getting Started](getting-started.md): Installation, quickstart examples, command dispatching, flag registration, and formatting.
-- [Module Catalog](modules/index.md): Reference documentation for [`core`](modules/core.md) (`github.com/krewire/ui/tui/core`) and [`term`](modules/term.md) (`github.com/krewire/ui/tui/term`).
-- [Contributing Guide](../../../CONTRIBUTING.md): Quality gates, Go-first invariant, testing standards, and pull request workflow.
+- [Getting Started](getting-started.md): a complete CLI with commands, flags,
+  environment configuration, JSON output and prompt blocks.
+- [Architecture](architecture.md): packages, dependency rules and design
+  invariants.
 
-## Overview & Core Principles
+## Package reference
 
-- **Minimal Dependencies**: Implemented strictly using the Go standard library (`os`, `fmt`, `strings`, `strconv`, `io`, `unicode/utf8`, `flag`, `encoding/json`, `log/slog`, `sort`) plus `pkg.krewire.com/go/core/errors` in `core`.
-- **Go-First (`CGO_ENABLED=0`)**: Completely CGO-free, enabling seamless cross-compilation across Linux, macOS, and Windows.
-- **Polyglot Libraries Consumed**:
-  - [`github.com/krewire/ui/tui/core`](modules/core.md) (`package tui`): CLI command routing, flag binding, progressive-disclosure help, `<APP>_` environment config, JSON output, and typo suggestions.
-  - [`github.com/krewire/ui/tui/term`](modules/term.md) (`package term`): Leaf ANSI styling, terminal injection sanitization (`Sanitize`), capability detection (`NO_COLOR`, `TERM=dumb`, TTY), and stream separation.
-- **Leaf Invariant**: `term` must never import `core` (`tui`) or any package outside the Go standard library, enforced by `core/architecture_test.go`.
+- [Overview](modules/index.md)
+- [`core`](modules/core.md) (`github.com/krewire/ui/tui/core`, package `tui`):
+  `App`, `Command`, progressive-disclosure help, output modes, `Env`, JSON
+  results, typo suggestions.
+- [`prompt`](modules/prompt.md) (`github.com/krewire/ui/tui/core/prompt`):
+  interactive prompts (`Text`, `Password`, `Confirm`, `Select`,
+  `MultiSelect`, `Spinner`) and output blocks (`Intro`, `Note`, `Table`,
+  `Cards`, `BarChart`, `Progress`, …).
+- [`screen`](modules/screen.md) (`github.com/krewire/ui/tui/screen`):
+  full-screen, double-buffered TrueColor renderer with keyboard and mouse
+  input.
+- [`term`](modules/term.md) (`github.com/krewire/ui/tui/term`): ANSI and
+  TrueColor painting, sanitizing, width, wrapping, capability detection,
+  terminal graphics.
+- The root package `github.com/krewire/ui/tui` (package `tui`) re-exports the
+  most used names of `core` and `term`; see [modules/index.md](modules/index.md).
+- `github.com/krewire/ui/tui/showcase`: `BuildApp(out io.Writer) *tui.App`, a
+  demo app with `info` and `demo` commands.
+
+## Principles
+
+- Standard library first: `flag` for flags, `log/slog` and `encoding/json` for
+  output, no CGO.
+- Data on stdout, diagnostics on stderr (`term.Terminal.DataWriter` /
+  `DiagWriter`).
+- Colour only when the terminal supports it: `NO_COLOR`, `CLICOLOR_FORCE` /
+  `FORCE_COLOR`, `TERM=dumb` and TTY detection.
+- Untrusted text is sanitized before it is painted (`term.Sanitize`).

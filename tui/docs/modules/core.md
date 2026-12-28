@@ -1,90 +1,110 @@
-# `core` Module Reference
+# `core`: application model
 
-- **Module Path**: `github.com/krewire/ui/tui/core` (`core/go.mod`)
-- **Package Name**: `package tui`
+Import path `github.com/krewire/ui/tui/core`, package name `tui`. Most code
+imports it as `tui "github.com/krewire/ui/tui/core"`.
 
-## Purpose & Domain Responsibility
+## App
 
-`core` provides the command-line application model and TUI orchestration layer for Krewire CLI tools. It composes Go's standard `flag.FlagSet` and `log/slog` with `github.com/krewire/ui/tui/term` and `pkg.krewire.com/go/core/errors` to deliver subcommand routing, flexible flag reordering, progressive-disclosure help, typed `<APP>_` environment configuration, machine-readable JSON output, and typo suggestions.
+| API | Description |
+|---|---|
+| `NewApp(name, version string) *App` | New application. Help and diagnostics go to stderr. |
+| `(*App).WithDescription(desc) *App` | One-line description shown in the help banner. |
+| `(*App).Command(cmd *Command) *App` | Registers a command (chainable). |
+| `(*App).WithHint(name, suggestion) *App` | Text shown when `name` is typed but is not a command, instead of the generic "did you mean" match. |
+| `(*App).HasCommand(name) bool` | Reports whether a command is registered. |
+| `(*App).Name() string` | Application name. |
+| `(*App).Run(tokens []string) ExitCode` | Parses `os.Args[1:]`, dispatches, returns the exit code. |
 
-## Architectural Position
+`Run` behaviour:
 
-- **Layer**: Layer 2 (Core TUI / CLI Framework)
-- **Go-First Invariant**: Compiles cleanly with `CGO_ENABLED=0`
-- **Dependencies**:
-  - Third-party: None
-  - Ecosystem: `github.com/krewire/ui/tui/term`, `pkg.krewire.com/go/core/errors`
+1. No tokens: general help, `ExitCodeUsage` (2).
+2. `help`, `--help`, `-h`, `-help`: general help, exit 0. `help --all` / `-a`
+   / `--all`: every command in full.
+3. `help <cmd>`, `<cmd> help`, `<cmd> --help`, `<cmd> -h`: command help, exit 0.
+4. Unknown command: "unknown command" plus a hint (`WithHint`) or a suggestion
+   (`Suggest`), then general help, exit 2.
+5. Otherwise: new `flag.FlagSet` (`ContinueOnError`), `Register(fs)`,
+   `RegisterOutputFlags(fs)`, flags moved before positionals (everything after
+   `--` stays positional), `fs.Parse` (parse error: exit 2),
+   `SetActiveOutputMode(ResolveOutputMode(fs))`, then `Run(fs)`.
 
-## Core Concepts & APIs
-
-### Application & Command Routing (`tui.go`)
-
-- **`ExitCode`**: Type alias for `errs.ExitCode` with constants `ExitCodeSuccess`, `ExitCodeFailure`, and `ExitCodeUsage`.
-- **`Command`**: `{ Name, About, Group, Example, Hidden, Core bool, Register func(*flag.FlagSet), Run func(*flag.FlagSet) errs.ExitCode }`.
-  - Constructed via **`NewCommand(name, about, register, run)`** and configured fluently with **`WithGroup(group)`**, **`WithExample(example)`**, **`WithHidden(hidden)`**, and **`WithCore()`**.
-- **`App`**: Constructed via **`NewApp(name, version string) *App`** and configured with **`WithDescription(desc)`**, **`WithHint(name, suggestion)`**, and **`Command(cmd)`**.
-  - **`Name() string`**: Returns the application name.
-  - **`Run(tokens []string) errs.ExitCode`**: Handles empty args (prints help and returns `ExitCodeUsage`), global `--help`/`-h`/`--all`/`-a`, `help [command]`, `<command> help|--help|-h`, unknown command diagnostics, and flag parsing.
-  - **Flag Reordering**: Before calling `fs.Parse`, `App.Run` reorders flags placed after positional arguments (e.g., `mycli build ./dir --minify`) while respecting `--` end-of-options markers.
-
-### Progressive-Disclosure Help (`help.go`)
-
-When any registered command has `Core: true`, general help (`help` / `--help`) displays a `CORE WORKFLOW` section with full descriptions and examples, followed by `ADVANCED CAPABILITIES` listing remaining commands compactly by group (sorted deterministically: `project`, `inspect`, `build`, `develop`, `ship`, then custom/other). Passing `help --all` or `-a` expands every command in full.
-
-### Typed Environment Configuration (`config.go`)
-
-- **`Env`**: Constructed with **`NewEnv(appName string) *Env`**, normalizing `appName` to `SCREAMING_SNAKE_CASE_` (e.g., `"my-cli"` → `"MY_CLI_"`).
-- **`Prefix() string`**: Returns the resolved prefix.
-- **`GetString(key, def string) string`**, **`GetBool(key string, def bool) (bool, error)`**, and **`GetInt(key string, def int) (int, error)`**: Read `<PREFIX><KEY>` from `os.LookupEnv`, returning `def` when unset/empty and an error on invalid boolean/integer syntax.
-
-### Structured JSON Output (`output.go`)
-
-- **`RenderJSON(v any) ([]byte, error)`** and **`WriteJSON(w io.Writer, v any) error`**: Emit deterministic 2-space-indented JSON to a data stream (`os.Stdout`), keeping machine output separate from stderr diagnostics.
-- **`Result`**: `{ OK bool, Data any, Error string }` with constructors **`ResultOK(data any)`** and **`ResultErr(msg string)`**.
-
-### Typo Suggestions (`suggest.go`)
-
-- **`Suggest(name string, candidates []string) string`**: Returns the first candidate where `name` is a case-insensitive prefix, or otherwise the closest candidate within Levenshtein edit distance `<= 2` (or `""` if none matches). `App.Run` checks `WithHint` overrides first before falling back to `Suggest`.
-
-## Usage Example
+## Command
 
 ```go
-package main
-
-import (
-	"flag"
-	"os"
-
-	tui "github.com/krewire/ui/tui/core"
-)
-
-func main() {
-	env := tui.NewEnv("mycli")
-
-	app := tui.NewApp("mycli", "1.0.0").
-		WithDescription("Example CLI built on tui/core").
-		WithHint("start", "mycli dev  (starts the dev server)").
-		Command(tui.NewCommand("dev", "Start dev server",
-			func(fs *flag.FlagSet) {
-				fs.String("addr", env.GetString("ADDR", ":8080"), "Listen address")
-			},
-			func(fs *flag.FlagSet) tui.ExitCode {
-				addr := fs.Lookup("addr").Value.String()
-				_ = tui.WriteJSON(os.Stdout, tui.ResultOK(map[string]string{"addr": addr}))
-				return tui.ExitCodeSuccess
-			},
-		).WithGroup("develop").WithCore().WithExample("mycli dev --addr :9090"))
-
-	os.Exit(int(app.Run(os.Args[1:])))
+type Command struct {
+	Name, About, Group, Example string
+	Hidden, Core                bool
+	Register                    func(*flag.FlagSet)
+	Run                         func(*flag.FlagSet) errs.ExitCode
 }
 ```
 
-## Verification
+`NewCommand(name, about, register, run)` builds one; `register` may be nil.
+Chainable setters: `WithCore()`, `WithExample(s)`, `WithGroup(g)`,
+`WithHidden(bool)`.
+
+Help layout: when at least one command is `Core`, general help lists core
+commands in full under **CORE WORKFLOW** and the others compactly under
+**ADVANCED CAPABILITIES**, grouped in this order: `project`, `inspect`,
+`build`, `develop`, `ship`, ungrouped commands (shown without a label), then
+other groups in alphabetical order. Hidden commands are omitted.
+
+## Output modes
+
+| Constant | Flag | Meaning |
+|---|---|---|
+| `ModeColored` | `--colored` | Default styled output |
+| `ModePlain` | `--plain` | No ANSI escapes or box borders |
+| `ModeUI` | `--ui` | Full-screen interactive mode |
+| `ModeJSON` | `--json` | Deterministic JSON on stdout |
+| `ModeAgent` | `--agent` | Machine-parseable output for AI agents |
+| `ModeCompact` | `--compact` | Concise, low-noise output |
+
+- `RegisterOutputFlags(fs)` adds the six flags, skipping any already defined.
+- `ResolveOutputMode(fs)` picks the mode; precedence `json > compact > agent >
+  ui > plain > colored`.
+- `SetActiveOutputMode(m)` / `ActiveOutputMode()` store and read the mode for
+  the current invocation (default `ModeColored`).
+
+What each mode renders is up to the command; `core` only resolves it.
+
+## Environment: Env
+
+`NewEnv("greet")` uses the prefix `GREET_` (non-alphanumerics become `_`).
+
+| Method | Behaviour |
+|---|---|
+| `GetString(key, def) string` | Value, or `def` when unset or empty |
+| `GetInt(key, def) (int, error)` | `strconv` parse; error on invalid values |
+| `GetBool(key, def) (bool, error)` | `strconv.ParseBool`; error on invalid values |
+| `Prefix() string` | The resolved prefix |
+
+Intended precedence: flags > environment > defaults.
+
+## JSON results
+
+- `Result{OK bool; Data any; Error string}` with JSON tags `ok`, `data,omitempty`,
+  `error,omitempty`.
+- `ResultOK(data)`, `ResultErr(msg)`.
+- `RenderJSON(v) ([]byte, error)` and `WriteJSON(w, v) error` produce stable,
+  indented JSON (struct field order, sorted map keys).
+
+## Suggestions
+
+`Suggest(name, candidates) string`: the first candidate that `name` is a prefix
+of, otherwise the closest candidate within edit distance 2 (case-insensitive),
+otherwise `""`.
+
+## Exit codes
+
+`ExitCode` aliases `errs.ExitCode` from `pkg.krewire.com/go/core/errors`.
+Constants: `ExitCodeSuccess` (0), `ExitCodeFailure` (1), `ExitCodeUsage` (2).
+
+## Tests
 
 ```bash
-cd https://github.com/krewire/tui/tree/main/core
-gofmt -l .
-go vet ./...
-CGO_ENABLED=0 go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd tui && go test ./core/...
 ```
+
+`core/architecture_test.go` enforces that `term` imports only the standard
+library.

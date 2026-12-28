@@ -1,46 +1,65 @@
-# Krewire TUI — Architecture & Subsystems Design
+# Krewire TUI Architecture
 
-This document details the architectural boundaries, design invariants, and package structure of `github.com/krewire/tui`.
+## Packages
 
-## Subsystem Architecture
+The module `github.com/krewire/ui/tui` (`tui/go.mod`, Go 1.27.3) contains:
 
-The TUI repository is structured into two focused packages:
+| Package | Name | Imports | Role |
+|---|---|---|---|
+| `github.com/krewire/ui/tui` | `tui` | `tui/core`, `tui/term` | Facade: aliases of the most used `core` and `term` names |
+| `github.com/krewire/ui/tui/core` | `tui` | `tui/term`, `pkg.krewire.com/go/core/errors`, standard library | Application model: `App`, `Command`, help, output modes, `Env`, JSON results, `Suggest` |
+| `github.com/krewire/ui/tui/core/prompt` | `prompt` | `tui/term`, standard library | Prompts and formatted output blocks |
+| `github.com/krewire/ui/tui/screen` | `screen` | `tui/term`, standard library | Alternate-screen cell renderer and input decoding |
+| `github.com/krewire/ui/tui/term` | `term` | standard library only | ANSI/TrueColor styling, sanitizing, width, wrapping, capability detection, graphics |
+| `github.com/krewire/ui/tui/showcase` | `showcase` | `tui/core`, `tui/core/prompt`, `tui/term` | Demo application |
 
-```text
-                  github.com/krewire/krew (CLI Toolchain)
-                                    │
-                                    ▼
-                         github.com/krewire/tui
-                  - App & Command Group Routing
-                  - Flag Parsing & Options
-                  - Help Output & Suggestions
-                                    │
-                                    ▼
-                       github.com/krewire/tui/term (Leaf)
-                  - ANSI Escape Sequences & Color Painting
-                  - Terminal Dimensions & Detection
-                  - Word Wrapping & Text Formatting
-                                    │
-                                    ▼
-                         Go Standard Library (os, io, fmt)
+```
+            tui (facade)
+            /        \
+     tui/core ──────► tui/term ◄── tui/screen
+        │   └──► pkg.krewire.com/go/core/errors
+        ▼
+ tui/core/prompt ───► tui/term
 ```
 
-## Package Responsibilities
+`pkg.krewire.com/go/core` comes from a sibling checkout of `krewire/go`
+(`replace pkg.krewire.com/go/core => ../../go/core` in `tui/go.mod`). It
+supplies `errs.ExitCode` and the `ExitCodeSuccess` / `ExitCodeFailure` /
+`ExitCodeUsage` constants that `tui/core` re-exports.
 
-### 1. `github.com/krewire/tui`
-- **Application Builder (`App`)**: Encapsulates application metadata (name, version, description), command routing, and error exit codes.
-- **Command Dispatcher (`Command`)**: Manages command hierarchies, flag sets, aliases, examples, and grouping (`WithGroup`, `WithCore`).
-- **Help Formatter**: Generates human-friendly, ANSI-formatted help listings with command categories and did-you-mean typo suggestions.
+## Responsibilities
 
-### 2. `github.com/krewire/tui/term`
-- **Terminal Primitives (`Terminal`)**: ANSI 16-color, 256-color, and TrueColor escape codes.
-- **Style Modifiers**: Bold, Dim, Italic, Underline, and Invert.
-- **Word Wrapping & Layout**: Bounds checking, word wrapping to terminal width, and line truncation.
-- **Terminal Injection Protection (`Sanitize`)**: Untrusted caller text passed to `Paint` is sanitized by default against CSI, OSC, BEL, and C0/C1 control characters. Callers requiring verbatim escape sequences must explicitly invoke `RawPaint`.
-- **Zero-Dependency Leaf Invariant**: Must never import `github.com/krewire/tui` or any package outside the Go standard library.
+- **`core`**: parses a command line into a registered `Command`, reorders flags
+  that follow positional arguments, prints progressive-disclosure help
+  (core commands in full, the rest grouped by `project`, `inspect`, `build`,
+  `develop`, `ship`, then custom groups), suggests a command for a typo,
+  resolves the output mode from `--colored`, `--plain`, `--ui`, `--json`,
+  `--agent` and `--compact`, reads `<APP>_` environment variables, and writes
+  deterministic JSON.
+- **`prompt`**: everything a command prints or asks: framed banners, notes,
+  status lines, tables, KPI cards, bar charts, progress bars, spinners, and
+  text/password/confirm/select input. Output degrades to plain text when
+  colour is off (`IO.Plain` or an unsupported terminal).
+- **`screen`**: full-screen mode for interactive views: raw input, SGR mouse
+  tracking, double buffering that flushes only changed cells, boxes, text and
+  progress bars.
+- **`term`**: the leaf every other package builds on.
 
-## Architectural Invariants
+## Invariants
 
-1. **Leaf Independence**: `term` must remain an independent, zero-dependency leaf package. This invariant is enforced by `architecture_test.go`.
-2. **Go-First (`CGO_ENABLED=0`)**: The framework must compile cleanly without CGO on all supported OS targets.
-3. **No External Dependencies**: `go.mod` requires zero external third-party dependencies.
+1. `term` imports only the standard library and never `github.com/krewire/ui/tui/...`
+   (`TestArchitectureInvariants` in `tui/core/architecture_test.go`).
+2. Everything compiles with `CGO_ENABLED=0`; raw terminal mode uses
+   `syscall` on Unix (`screen/raw_unix.go`) and is a no-op elsewhere
+   (`screen/raw_other.go`).
+3. No third-party modules: `tui/go.mod` requires only `pkg.krewire.com/go/core`.
+
+## Consumers
+
+- `krewire/krew` uses `tui/core`, `tui/core/prompt`, `tui/screen` and
+  `tui/term` for all of its commands.
+- `krewire/go` (`app`) uses the facade, `tui/core`, `tui/core/prompt`,
+  `tui/screen` and `tui/term`.
+
+Both point `replace github.com/krewire/ui/tui => …/ui/tui` at a sibling
+checkout.

@@ -1,77 +1,113 @@
-# `term` Module Reference
+# `term`: terminal primitives
 
-- **Module Path**: `github.com/krewire/ui/tui/term` (`term/go.mod`)
-- **Package Name**: `package term`
+Import path `github.com/krewire/ui/tui/term`. Leaf package: it imports only the
+standard library, never another `github.com/krewire/ui/tui` package, and
+builds with `CGO_ENABLED=0`.
 
-## Purpose & Domain Responsibility
+## Terminal
 
-`term` is a zero-dependency leaf package providing ANSI 16-color and text-style rendering, terminal capability detection, stdout/stderr stream separation, and defense-in-depth terminal injection sanitization.
+```go
+type Terminal struct {
+	ColorSupported bool
+	Out            io.Writer // data, default os.Stdout
+	Err            io.Writer // diagnostics, default os.Stderr
+}
+```
 
-## Architectural Position
+`NewTerminal()` (stdout) and `NewTerminalFor(f *os.File)` decide
+`ColorSupported` in this order:
 
-- **Layer**: Layer 2 (Leaf Terminal Primitive)
-- **Go-First Invariant**: Compiles cleanly with `CGO_ENABLED=0`
-- **Dependencies**:
-  - Third-party: None
-  - Ecosystem: None (strictly Go standard library: `io`, `os`, `strconv`, `strings`, `unicode/utf8`)
-  - **Leaf Invariant**: Enforced by `tui/core/architecture_test.go`, which fails if `term/` imports `github.com/krewire/ui/tui` or any non-stdlib package.
+1. `NO_COLOR` set and not empty: no colour.
+2. `CLICOLOR_FORCE`, then `FORCE_COLOR`, set to a value other than `""` or `0`:
+   colour.
+3. `TERM=dumb`: no colour.
+4. Otherwise: colour when `f` is a terminal (`IsTerminal`).
 
-## Core Concepts & APIs
+| Method | Description |
+|---|---|
+| `Paint(text, Color, []Style)` | Sanitized text with ANSI codes, plain when colour is off |
+| `RawPaint(text, Color, []Style)` | Same without sanitizing; trusted input only |
+| `PaintRGB(text, r, g, b, []Style)` | 24-bit foreground |
+| `PaintRGBBoth(text, fg, bg RGB, []Style)` | 24-bit foreground and background |
+| `GradientText(text, from, to RGB, styles...)` | Per-rune gradient |
+| `PillBadge(label, fg, bg RGB)` | Solid badge; `[LABEL]` without colour |
+| `Sparkline(values, low, high RGB)` | Unicode sparkline with a gradient |
+| `BrandGreen`, `BrandCyan`, `BrandAccent` | TrueColor `#39D353`, `#00D1C1`, `#FF3B2E` |
+| `DataWriter()` / `DiagWriter()` | `Out` or stdout / `Err` or stderr |
+| `Width()` | Column width of `Out` |
 
-### Colors & Styles
+## Functions
 
-- **`Color`**: ANSI foreground palette constants:
-  - `ColorBlack` (30), `ColorRed` (31), `ColorGreen` (32), `ColorYellow` (33), `ColorBlue` (34), `ColorMagenta` (35), `ColorCyan` (36), `ColorWhite` (37), `ColorDefault` (39).
-- **`Style`**: Text attribute constants:
-  - `StyleBold` (1), `StyleDim` (2), `StyleUnderline` (4).
+| Function | Description |
+|---|---|
+| `Paint`, `RawPaint` | Unconditional ANSI painting (`Paint` sanitizes) |
+| `Sanitize(text)` | Removes CSI, OSC, DCS, APC and PM sequences and C0/C1 controls; keeps `\n` and `\t`; turns `\r\n` into `\n` |
+| `IsTerminal(f)` | Character-device check |
+| `RuneWidth(r)`, `StringWidth(s)` | Display width (0 for controls and combining marks, 2 for wide characters and emoji); `StringWidth` ignores escape sequences |
+| `Truncate(text, width, tail)` | Cuts to `width` columns including `tail` |
+| `Wrap(text, width)` | Word wrap; breaks words longer than `width` |
+| `TerminalWidth(f)` | `COLUMNS`, then `TIOCGWINSZ` (Unix), then 80 |
+| `DetectGraphics(t)` | Best `GraphicsProtocol` |
+| `RenderHalfBlockImage(t, img, maxCols)` | Image as `▀` half blocks (2 pixels per cell) |
+| `RenderKittyImage(img, cols, rows)` | Kitty graphics protocol escape sequence |
 
-### Safe Painting & Terminal Injection Protection
+## Types
 
-- **`Sanitize(text string) string`**: Strips ANSI/VT100 escape sequences (CSI, OSC, DCS, APC, PM, SOS, and 2-byte ESC sequences), C0 control characters (except `\n` and `\t`), DEL (`0x7F`), and C1 control characters (`U+0080`–`U+009F`). Isolated `\r` bytes are removed to prevent cursor-rewind spoofing, while `\r\n` is normalized to `\n` and valid Unicode above `U+009F` is preserved. Uses a zero-allocation fast path when no control bytes are present.
-- **`Paint(text string, color Color, styles []Style) string`**: Sanitizes `text` via `Sanitize` and wraps it with ANSI SGR codes via `RawPaint`.
-- **`RawPaint(text string, color Color, styles []Style) string`**: Trusted-only API that wraps `text` in `\x1b[<codes>m...\x1b[0m` without sanitization.
+- `Color`: `ColorBlack` (30) … `ColorWhite` (37), `ColorDefault` (39),
+  `ColorGray` (90), `ColorBrightRed` … `ColorBrightWhite` (91–97).
+- `Style`: `StyleBold` (1), `StyleDim` (2), `StyleUnderline` (4).
+- `RGB{R, G, B uint8}` with `Lerp(other, t)`.
+- `GraphicsProtocol`: `GraphicsNone`, `GraphicsANSI`, `GraphicsTrueColor`,
+  `GraphicsITerm2`, `GraphicsKitty`. `DetectGraphics` returns `none` without
+  colour; `kitty` for `KITTY_WINDOW_ID`, a `TERM` containing `kitty`, or a
+  `TERM_PROGRAM` containing `ghostty` or `wezterm`; `iterm2` for
+  `TERM_PROGRAM=iTerm.app` or `ITERM_SESSION_ID`; `truecolor` for
+  `COLORTERM=truecolor|24bit` or a `TERM` containing `256color` or
+  `truecolor`; otherwise `ansi`.
+- `BrailleCanvas`: `NewBrailleCanvas(cols, rows)` gives `cols*2` × `rows*4`
+  sub-pixels; `Set`, `Line`, `Arc`, `Lines`, `PixelWidth`, `PixelHeight`.
 
-### Terminal Capability Detection & Streams
-
-- **`Terminal`**: `{ ColorSupported bool, Out io.Writer, Err io.Writer }`.
-- **`IsTerminal(f *os.File) bool`**: Reports whether `f` is a character device (`os.ModeCharDevice`).
-- **`NewTerminal() *Terminal`** and **`NewTerminalFor(f *os.File) *Terminal`**: Detect color support in priority order:
-  1. `NO_COLOR` present and non-empty → `false` (per no-color.org)
-  2. `CLICOLOR_FORCE` or `FORCE_COLOR` present, non-empty, and `!= "0"` → `true`
-  3. `TERM=dumb` → `false`
-  4. Otherwise `IsTerminal(f)`
-- **Stream Accessors**: **`(t *Terminal) DataWriter() io.Writer`** (defaults to `os.Stdout`) and **`(t *Terminal) DiagWriter() io.Writer`** (defaults to `os.Stderr`).
-- **Guarded Painting**: **`(t *Terminal) Paint(text, color, styles)`** emits ANSI codes only when `t != nil && t.ColorSupported`, otherwise returning `Sanitize(text)`. **`(t *Terminal) RawPaint(text, color, styles)`** degrades to raw `text` when color is unsupported.
-
-## Usage Example
+## Example
 
 ```go
 package main
 
 import (
 	"fmt"
-	"os"
 
 	"github.com/krewire/ui/tui/term"
 )
 
 func main() {
-	tm := term.NewTerminalFor(os.Stderr)
+	fmt.Printf("%q\n", term.Sanitize("ok\x1b]0;pwned\x07 done"))
+	fmt.Println(term.StringWidth("日本"), term.Truncate("Krewire terminal", 10, "…"))
+	fmt.Println(term.Wrap("one two three four", 9))
 
-	// Untrusted input is sanitized automatically by Paint
-	badge := tm.Paint("READY", term.ColorGreen, []term.Style{term.StyleBold})
-	msg := tm.Paint("user\x1b[31m-input", term.ColorCyan, nil)
+	t := &term.Terminal{ColorSupported: false}
+	fmt.Println(t.Paint("plain when colour is off", term.ColorGreen, []term.Style{term.StyleBold}))
+	fmt.Println(term.DetectGraphics(t))
 
-	fmt.Fprintf(tm.DiagWriter(), "[%s] %s\n", badge, msg)
+	c := term.NewBrailleCanvas(4, 1)
+	c.Line(0, 0, c.PixelWidth()-1, c.PixelHeight()-1)
+	fmt.Println(c.Lines()[0])
 }
 ```
 
-## Verification
+Output:
+
+```
+"ok done"
+4 Krewire t…
+one two
+three
+four
+plain when colour is off
+none
+⠉⠒⠤⣀
+```
+
+## Tests
 
 ```bash
-cd https://github.com/krewire/ui/tui/tree/main/term
-gofmt -l .
-go vet ./...
-CGO_ENABLED=0 go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd tui && go test ./term/...
 ```
