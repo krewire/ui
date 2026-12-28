@@ -19,5 +19,5 @@
 .simg-figure { margin: 0; }
 .simg-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius, 10px); }
 .simg-link:focus-visible { outline: 2px solid var(--primary, #39D353); outline-offset: 2px; }
-.simg-caption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--fg-muted, #57677d); }
+.simg-caption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--fg-muted, #525B56); }
 </style>

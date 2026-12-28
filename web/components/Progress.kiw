@@ -39,10 +39,10 @@
   border-radius: 999px;
   transition: width 0.25s ease;
 }
-.progress-primary .progress-bar { background: var(--primary, #10b981); }
-.progress-success .progress-bar { background: var(--success, #10b981); }
+.progress-primary .progress-bar { background: var(--primary, #39D353); }
+.progress-success .progress-bar { background: var(--success, #22C55E); }
 .progress-warning .progress-bar { background: var(--warning, #ffb703); }
-.progress-error .progress-bar { background: var(--error, #FF3B2E); }
+.progress-error .progress-bar { background: var(--error, #F43F5E); }
 
 .progress-indeterminate .progress-bar {
   width: 40% !important;
@@ -57,7 +57,7 @@
   font-family: var(--ui-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--muted, #57677d);
+  color: var(--muted, #525B56);
   min-width: 3ch;
   text-align: right;
 }

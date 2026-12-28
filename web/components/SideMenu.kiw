@@ -160,12 +160,12 @@
   transition: all 0.15s ease;
 }
 .toc-link:hover, .toc-sub:hover {
-  background: color-mix(in srgb, var(--secondary, #00D1C1) 10%, transparent);
+  background: color-mix(in srgb, var(--secondary, #FFFFFF) 10%, transparent);
   color: var(--primary);
   text-decoration: none;
 }
 .toc-link.active, .toc-sub.active {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--primary, #39D353) 16%, transparent), color-mix(in srgb, var(--secondary, #00D1C1) 8%, transparent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary, #39D353) 16%, transparent), color-mix(in srgb, var(--secondary, #FFFFFF) 8%, transparent));
   border-left: 2px solid var(--primary);
   color: var(--primary);
   font-weight: 800;

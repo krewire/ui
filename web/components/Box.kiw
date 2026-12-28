@@ -29,7 +29,7 @@
   color: var(--fg, #1c1917);
 }
 .box-primary {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
 }
 .box-card {
@@ -37,7 +37,7 @@
   color: var(--fg, #1c1917);
   border: 1px solid var(--border-subtle, var(--border));
   border-radius: var(--radius, 10px);
-  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(11, 31, 59, 0.05));
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(9, 12, 10, 0.05));
   padding: 1.25rem;
 }
 </style>

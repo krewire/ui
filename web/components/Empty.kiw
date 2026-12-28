@@ -62,7 +62,7 @@
 
 .empty-description {
   font-size: 0.88rem;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   max-width: 24rem;
   line-height: 1.5;
   margin: 0 0 1.5rem 0;
@@ -81,7 +81,7 @@ html.dark .empty-state, [data-theme="dark"] .empty-state, .dark .empty-state {
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.25));
 }
 html.dark .empty-icon-wrap, [data-theme="dark"] .empty-icon-wrap, .dark .empty-icon-wrap {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #101512);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
@@ -89,6 +89,6 @@ html.dark .empty-title, [data-theme="dark"] .empty-title, .dark .empty-title {
   color: var(--fg, #fafaf9);
 }
 html.dark .empty-description, [data-theme="dark"] .empty-description, .dark .empty-description {
-  color: var(--fg-muted, #9ab0ce);
+  color: var(--fg-muted, #93A098);
 }
 </style>

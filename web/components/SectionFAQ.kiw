@@ -31,7 +31,7 @@
 .sfaq-item[hidden] { display: none; }
 .sfaq-question { cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; }
 .sfaq-question:focus-visible { outline: 2px solid var(--primary, #39D353); outline-offset: 2px; }
-.sfaq-answer { padding: 0 1rem 1rem; line-height: 1.6; color: var(--fg-muted, #57677d); }
+.sfaq-answer { padding: 0 1rem 1rem; line-height: 1.6; color: var(--fg-muted, #525B56); }
 </style>
 
 <script>

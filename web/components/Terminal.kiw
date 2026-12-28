@@ -169,17 +169,17 @@ html[data-theme="dark"] .terminal-bar,
   user-select: none;
 }
 .terminal-copy-btn:hover {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
-  border-color: var(--primary, #10b981);
+  border-color: var(--primary, #39D353);
   transform: translateY(-1px);
 }
 .terminal-copy-btn:active {
   transform: translate(0, 0);
 }
 .terminal-copy-btn.copied {
-  background: var(--primary, #10b981) !important;
+  background: var(--primary, #39D353) !important;
   color: var(--primary-content, #1c1917) !important;
-  border-color: var(--primary, #10b981) !important;
+  border-color: var(--primary, #39D353) !important;
 }
 </style>

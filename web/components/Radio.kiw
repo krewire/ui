@@ -58,13 +58,13 @@
   display: none;
 }
 .radio-input:checked + .radio-circle {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
 }
 .radio-input:checked + .radio-circle .radio-dot {
   display: block;
 }
 .radio-input:focus-visible + .radio-circle {
-  outline: 2px solid var(--primary, #10b981);
+  outline: 2px solid var(--primary, #39D353);
   outline-offset: 2px;
 }
 </style>

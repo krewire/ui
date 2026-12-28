@@ -16,9 +16,9 @@
    shows that panel; with scripting off every panel is shown. The script adds
    arrow-key, Home and End navigation with a roving tabindex. */
 .stabs-list { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--border-color, #d6cfc2); margin-bottom: 1rem; }
-.stabs-tab { padding: 0.55rem 1rem; color: var(--fg-muted, #57677d); font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.stabs-tab { padding: 0.55rem 1rem; color: var(--fg-muted, #525B56); font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .stabs-tab:focus-visible { outline: 2px solid var(--primary, #39D353); outline-offset: 2px; }
-.stabs-tab[aria-selected="true"] { color: var(--fg, #0B1F3B); border-bottom-color: var(--primary, #39D353); }
+.stabs-tab[aria-selected="true"] { color: var(--fg, #111613); border-bottom-color: var(--primary, #39D353); }
 .stabs-panel { display: none; }
 .stabs-panel.is-active { display: block; }
 .stabs:has(> .stabs-panel:target) > .stabs-panel { display: none; }

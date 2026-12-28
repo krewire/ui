@@ -48,7 +48,7 @@
   top: 1.5rem;
   bottom: 0;
   width: 2.5px;
-  background: var(--border-subtle, rgba(11, 31, 59, 0.2));
+  background: var(--border-subtle, rgba(9, 12, 10, 0.2));
 }
 .timeline-item:last-child .timeline-line {
   display: none;
@@ -72,15 +72,15 @@
 }
 
 .dot-primary {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
 }
 .dot-secondary {
-  background: var(--secondary, #00D1C1);
+  background: var(--secondary, #FFFFFF);
   color: var(--secondary-content, #1c1917);
 }
 .dot-accent {
-  background: var(--accent, #FF3B2E);
+  background: var(--accent, #15803D);
   color: #ffffff;
 }
 
@@ -113,12 +113,12 @@
   font-size: 0.75rem;
   font-family: var(--ui-font-mono, monospace);
   font-weight: 700;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
 }
 
 .timeline-desc {
   font-size: 0.82rem;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   line-height: 1.5;
 }
 
@@ -141,6 +141,6 @@ html.dark .timeline-title, [data-theme="dark"] .timeline-title, .dark .timeline-
 }
 html.dark .timeline-date, [data-theme="dark"] .timeline-date, .dark .timeline-date,
 html.dark .timeline-desc, [data-theme="dark"] .timeline-desc, .dark .timeline-desc {
-  color: var(--fg-muted, #9ab0ce);
+  color: var(--fg-muted, #93A098);
 }
 </style>

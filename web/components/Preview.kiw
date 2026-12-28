@@ -82,7 +82,7 @@
 .preview-tab.is-active,
 .preview-vp.is-active {
   background: var(--primary, #39D353);
-  color: var(--primary-content, #0B1F3B);
+  color: var(--primary-content, #06130B);
 }
 .preview-title {
   font-size: 0.78rem;

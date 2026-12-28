@@ -12,7 +12,7 @@
 .tooltip {
   position: relative;
   display: inline-block;
-  border-bottom: 2px dotted var(--muted, #57677d);
+  border-bottom: 2px dotted var(--muted, #525B56);
   cursor: help;
 }
 .tooltip::after {
@@ -45,5 +45,5 @@
   opacity: 1;
   visibility: visible;
 }
-.tooltip:focus-visible { outline: 2px solid var(--primary, #10b981); outline-offset: 3px; }
+.tooltip:focus-visible { outline: 2px solid var(--primary, #39D353); outline-offset: 3px; }
 </style>

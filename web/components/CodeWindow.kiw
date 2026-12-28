@@ -124,9 +124,9 @@ html[data-theme="dark"] .code-window-bar,
   flex-shrink: 0;
 }
 .btn-copy-code:hover {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
-  border-color: var(--primary, #10b981);
+  border-color: var(--primary, #39D353);
   transform: translateY(-1px);
 }
 .btn-copy-code:active {
@@ -179,8 +179,8 @@ html[data-theme="dark"] .code-window-bar,
 .code-window .n { color: #FB7185; font-weight: 600; }
 .code-window .p { color: #93A098; user-select: none; }
 .btn-copy-code.copied {
-  background: var(--primary, #10b981) !important;
+  background: var(--primary, #39D353) !important;
   color: var(--primary-content, #1c1917) !important;
-  border-color: var(--primary, #10b981) !important;
+  border-color: var(--primary, #39D353) !important;
 }
 </style>

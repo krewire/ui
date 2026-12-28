@@ -23,9 +23,9 @@
   width: 0;
   height: 0;
 }
-.code-primary { color: var(--primary, #10b981); }
-.code-error { color: var(--error, #FF3B2E); }
-.code-muted { color: var(--muted, #57677d); }
+.code-primary { color: var(--primary, #39D353); }
+.code-error { color: var(--error, #F43F5E); }
+.code-muted { color: var(--muted, #525B56); }
 .code-plain {
   background: transparent;
   border: none;

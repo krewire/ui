@@ -26,10 +26,10 @@
 }
 .badge-muted {
   background: var(--bg-2, #f0ede5);
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
 }
 .badge-primary {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
 }
 .badge-secondary {

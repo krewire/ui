@@ -41,7 +41,7 @@
   gap: 0.25rem;
 }
 .field-required {
-  color: var(--error, #FF3B2E);
+  color: var(--error, #F43F5E);
   font-weight: 900;
 }
 .field-input {
@@ -53,18 +53,18 @@
   border: 1px solid var(--border-glass, var(--border));
   background: var(--surface-glass, var(--surface, #ffffff));
   backdrop-filter: blur(8px);
-  color: var(--fg, #0B1F3B);
+  color: var(--fg, #111613);
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.04));
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 .field-input:focus {
-  border-color: var(--secondary, #00D1C1);
-  box-shadow: 0 0 0 3px rgba(0, 209, 193, 0.18), 0 0 14px rgba(57, 211, 83, 0.12);
+  border-color: var(--secondary, #FFFFFF);
+  box-shadow: 0 0 0 3px rgba(57, 211, 83, 0.18), 0 0 14px rgba(57, 211, 83, 0.12);
 }
 .field-input.has-error {
-  border-color: var(--error, #FF3B2E);
+  border-color: var(--error, #F43F5E);
 }
 .field-input:disabled {
   opacity: 0.6;
@@ -72,11 +72,11 @@
 }
 .field-help {
   font-size: 0.78rem;
-  color: var(--muted, #475569);
+  color: var(--muted, #525B56);
 }
 .field-error {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--error, #FF3B2E);
+  color: var(--error, #F43F5E);
 }
 </style>

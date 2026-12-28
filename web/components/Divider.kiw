@@ -31,7 +31,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--muted, #57677d);
+  color: var(--muted, #525B56);
   background: var(--bg, #fafaf9);
   transform: translateY(-50%);
   margin-left: auto;

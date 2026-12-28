@@ -42,7 +42,7 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 0.85rem;
-  color: var(--fg, #0B1F3B);
+  color: var(--fg, #111613);
   background: var(--surface-glass, var(--surface, #ffffff));
   backdrop-filter: blur(12px);
 }
@@ -52,7 +52,7 @@
   text-transform: uppercase;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   background: color-mix(in srgb, var(--bg-2, #f2ede4) 70%, transparent);
   border-bottom: 1px solid var(--border-glass, var(--border));
   white-space: nowrap;

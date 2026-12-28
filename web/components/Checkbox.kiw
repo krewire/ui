@@ -60,13 +60,13 @@
   display: none;
 }
 .checkbox-input:checked + .checkbox-box {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
 }
 .checkbox-input:checked + .checkbox-box .checkbox-icon {
   display: block;
 }
 .checkbox-input:focus-visible + .checkbox-box {
-  outline: 2px solid var(--primary, #10b981);
+  outline: 2px solid var(--primary, #39D353);
   outline-offset: 2px;
 }
 </style>

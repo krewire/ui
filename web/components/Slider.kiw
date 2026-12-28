@@ -57,7 +57,7 @@
   font-weight: 800;
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
   border: 1px solid var(--border, #1c1917);
 }
@@ -110,7 +110,7 @@ html.dark .slider-label, [data-theme="dark"] .slider-label, .dark .slider-label 
   color: var(--fg, #fafaf9);
 }
 html.dark .slider-input, [data-theme="dark"] .slider-input, .dark .slider-input {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #101512);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
 }
 html.dark .slider-input::-webkit-slider-thumb, [data-theme="dark"] .slider-input::-webkit-slider-thumb, .dark .slider-input::-webkit-slider-thumb {

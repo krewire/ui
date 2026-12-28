@@ -92,7 +92,7 @@
   color: var(--fg, #1c1917);
   border-radius: var(--radius, 10px);
   border: 1px solid var(--border-glass, var(--border));
-  box-shadow: 0 10px 25px -5px rgba(11, 31, 59, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
+  box-shadow: 0 10px 25px -5px rgba(9, 12, 10, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
   padding: 0.35rem;
   display: flex;
   flex-direction: column;
@@ -114,12 +114,12 @@
 }
 .dropdown-item:hover {
   background: var(--bg-2, #f2ede4);
-  color: var(--primary, #10b981);
+  color: var(--primary, #39D353);
 }
 
 .item-error:hover {
-  background: rgba(255, 59, 46, 0.12);
-  color: var(--error, #FF3B2E);
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--error, #F43F5E);
 }
 
 .item-icon {
@@ -138,13 +138,13 @@
   padding: 0.1rem 0.3rem;
   border-radius: 4px;
   background: var(--bg-2, #f2ede4);
-  border: 1px solid var(--border-subtle, rgba(11, 31, 59, 0.2));
-  color: var(--fg-muted, #57677d);
+  border: 1px solid var(--border-subtle, rgba(9, 12, 10, 0.2));
+  color: var(--fg-muted, #525B56);
 }
 
 .dropdown-divider {
   height: 1px;
-  background: var(--border-subtle, rgba(11, 31, 59, 0.15));
+  background: var(--border-subtle, rgba(9, 12, 10, 0.15));
   margin: 0.25rem 0;
 }
 
@@ -158,13 +158,13 @@ html.dark .dropdown-item, [data-theme="dark"] .dropdown-item, .dark .dropdown-it
   color: var(--fg, #fafaf9);
 }
 html.dark .dropdown-item:hover, [data-theme="dark"] .dropdown-item:hover, .dark .dropdown-item:hover {
-  background: var(--bg-2, #112646);
-  color: #10b981;
+  background: var(--bg-2, #101512);
+  color: var(--primary, #39D353);
 }
 html.dark .item-shortcut, [data-theme="dark"] .item-shortcut, .dark .item-shortcut {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #101512);
   border-color: var(--border-subtle, rgba(250, 248, 244, 0.2));
-  color: var(--fg-muted, #9ab0ce);
+  color: var(--fg-muted, #93A098);
 }
 html.dark .dropdown-divider, [data-theme="dark"] .dropdown-divider, .dark .dropdown-divider {
   background: var(--border-subtle, rgba(250, 248, 244, 0.15));

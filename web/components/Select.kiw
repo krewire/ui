@@ -52,6 +52,6 @@
   transform: translateY(-50%);
   pointer-events: none;
   font-size: 0.75rem;
-  color: var(--muted, #57677d);
+  color: var(--muted, #525B56);
 }
 </style>

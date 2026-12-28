@@ -89,7 +89,7 @@
 
 .page-current {
   background: var(--primary, #39D353) !important;
-  color: var(--primary-content, #0B1F3B) !important;
+  color: var(--primary-content, #06130B) !important;
   cursor: default;
   transform: none;
 }
@@ -104,13 +104,13 @@
 .page-ellipsis {
   font-weight: 900;
   padding: 0 0.35rem;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
 }
 
 .page-info {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   padding: 0 0.35rem;
 }
 
@@ -122,14 +122,14 @@
 
 html.dark .page-btn, [data-theme="dark"] .page-btn, .dark .page-btn,
 html.dark .page-number, [data-theme="dark"] .page-number, .dark .page-number {
-  background: var(--surface, #112646);
+  background: var(--surface, #111714);
   color: var(--fg, #fafaf9);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }
 html.dark .page-current, [data-theme="dark"] .page-current, .dark .page-current {
   background: var(--primary, #39D353) !important;
-  color: var(--primary-content, #0B1F3B) !important;
+  color: var(--primary-content, #06130B) !important;
   box-shadow: 0 0 10px rgba(57, 211, 83, 0.35);
 }
 </style>

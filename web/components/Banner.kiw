@@ -98,15 +98,15 @@
 
 /* Variants */
 .banner-primary {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
   color: var(--primary-content, #1c1917);
 }
 .banner-secondary {
-  background: var(--secondary, #00D1C1);
+  background: var(--secondary, #FFFFFF);
   color: var(--secondary-content, #1c1917);
 }
 .banner-accent {
-  background: var(--accent, #FF3B2E);
+  background: var(--accent, #15803D);
   color: #ffffff;
 }
 .banner-muted {
@@ -115,7 +115,7 @@
 }
 
 html.dark .banner-muted, [data-theme="dark"] .banner-muted, .dark .banner-muted {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #101512);
   color: var(--fg, #fafaf9);
   border-bottom-color: var(--border, #fafaf9);
 }

@@ -9,7 +9,7 @@
 
 <style>
 .sframe { padding: 1.5rem; border-radius: var(--radius-lg, 14px); border: 1px solid var(--border-color, #d6cfc2); background: var(--bg, #FAF8F4); }
-.sframe-shadow { box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(11, 31, 59, 0.08)); }
+.sframe-shadow { box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(9, 12, 10, 0.08)); }
 .sframe-plain { border-color: transparent; background: transparent; padding: 0; }
 .sframe > .sec + .sec { margin-top: 1rem; }
 </style>

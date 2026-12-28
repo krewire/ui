@@ -36,6 +36,6 @@
 .list-gap-md > li { margin-bottom: 0.5rem; }
 .list-gap-lg > li { margin-bottom: 1rem; }
 
-.list-muted { color: var(--muted, #57677d); }
-.list-primary > li::marker { color: var(--primary, #10b981); }
+.list-muted { color: var(--muted, #525B56); }
+.list-primary > li::marker { color: var(--primary, #39D353); }
 </style>

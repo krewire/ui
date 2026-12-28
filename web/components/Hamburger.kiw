@@ -96,7 +96,7 @@
 html[data-theme="dark"] .hamburger,
 [data-theme="dark"] .hamburger,
 .dark .hamburger {
-  background: var(--surface, #112646);
+  background: var(--surface, #111714);
   color: var(--fg, #fafaf9);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
@@ -104,7 +104,7 @@ html[data-theme="dark"] .hamburger,
 html[data-theme="dark"] .hamburger:hover,
 [data-theme="dark"] .hamburger:hover,
 .dark .hamburger:hover {
-  background: var(--bg-2, #1c3a63);
+  background: var(--bg-2, #101512);
   border-color: var(--primary, #39D353);
   box-shadow: var(--shadow, 0 2px 8px rgba(0, 0, 0, 0.4));
 }

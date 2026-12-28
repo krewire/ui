@@ -99,7 +99,7 @@
 }
 .btn:hover:not(:disabled):not([aria-disabled="true"]) {
   transform: translate(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1px));
-  box-shadow: var(--shadow-md, 0 6px 16px rgba(11, 31, 59, 0.12));
+  box-shadow: var(--shadow-md, 0 6px 16px rgba(9, 12, 10, 0.12));
 }
 .btn:active:not(:disabled):not([aria-disabled="true"]) {
   transform: translate(0px, 0px);
@@ -120,17 +120,17 @@
 
 /* Variants */
 .btn-primary, a.btn-primary {
-  background: linear-gradient(135deg, var(--primary, #39D353), color-mix(in srgb, var(--primary, #39D353) 65%, var(--secondary, #00D1C1)));
-  color: var(--primary-content, #0B1F3B) !important;
-  border-color: color-mix(in srgb, var(--primary, #39D353) 75%, var(--secondary, #00D1C1));
+  background: linear-gradient(135deg, var(--primary, #39D353), color-mix(in srgb, var(--primary, #39D353) 65%, var(--secondary, #FFFFFF)));
+  color: var(--primary-content, #06130B) !important;
+  border-color: color-mix(in srgb, var(--primary, #39D353) 75%, var(--secondary, #FFFFFF));
   box-shadow: 0 6px 20px rgba(57, 211, 83, 0.25);
 }
 .btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: linear-gradient(135deg, var(--primary-hover, #2ecc50), var(--secondary, #00D1C1));
-  border-color: var(--secondary, #00D1C1);
-  box-shadow: 0 10px 28px rgba(0, 209, 193, 0.32);
-  color: var(--primary-content, #0B1F3B) !important;
+  background: linear-gradient(135deg, var(--primary-hover, #2ecc50), var(--secondary, #FFFFFF));
+  border-color: var(--secondary, #FFFFFF);
+  box-shadow: 0 10px 28px rgba(57, 211, 83, 0.32);
+  color: var(--primary-content, #06130B) !important;
 }
 
 .btn-secondary, a.btn-secondary {
@@ -236,7 +236,7 @@ html[data-theme="dark"] .btn-primary,
 html[data-theme="dark"] a.btn-primary,
 .dark a.btn-primary {
   background: #39D353;
-  color: #0B1F3B !important;
+  color: var(--primary-content, #06130B) !important;
   border-color: #39D353;
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(57, 211, 83, 0.25));
 }
@@ -245,7 +245,7 @@ html[data-theme="dark"] .btn-primary:hover:not(:disabled):not([aria-disabled="tr
 html[data-theme="dark"] a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 .dark a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
   background: #5eed75;
-  color: #0B1F3B !important;
+  color: var(--primary-content, #06130B) !important;
   border-color: #5eed75;
   box-shadow: var(--shadow-md, 0 4px 12px rgba(57, 211, 83, 0.35));
 }

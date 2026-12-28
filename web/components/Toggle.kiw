@@ -87,7 +87,7 @@
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 .toggle-switch-input:checked + .toggle-switch-track {
-  background: var(--primary, #10b981);
+  background: var(--primary, #39D353);
 }
 .toggle-switch-input:checked + .toggle-switch-track .toggle-switch-thumb {
   transform: translateX(1.2rem);
@@ -106,7 +106,7 @@ html[data-theme="dark"] .toggle-switch-label,
 html[data-theme="dark"] .toggle-switch-track,
 [data-theme="dark"] .toggle-switch-track,
 .dark .toggle-switch-track {
-  background: var(--bg-2, #112646);
+  background: var(--bg-2, #101512);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
 }

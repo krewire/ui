@@ -13,5 +13,5 @@
 .squote-text { margin: 0 0 0.75rem; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.5; font-style: italic; }
 .squote-cite { font-weight: 700; }
 .squote-cite cite { font-style: normal; }
-.squote-source { display: block; font-weight: 400; color: var(--fg-muted, #57677d); }
+.squote-source { display: block; font-weight: 400; color: var(--fg-muted, #525B56); }
 </style>

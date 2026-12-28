@@ -62,14 +62,14 @@
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   background: var(--bg-2, #f2ede4);
-  color: var(--fg-muted, #57677d);
-  border: 1px solid var(--border-subtle, rgba(11, 31, 59, 0.2));
+  color: var(--fg-muted, #525B56);
+  border: 1px solid var(--border-subtle, rgba(9, 12, 10, 0.2));
   pointer-events: none;
   line-height: 1;
 }
 
 html.dark .search-field, [data-theme="dark"] .search-field, .dark .search-field {
-  background: var(--surface, #112646);
+  background: var(--surface, #111714);
   color: var(--fg, #fafaf9);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
@@ -79,8 +79,8 @@ html.dark .search-field:focus, [data-theme="dark"] .search-field:focus, .dark .s
   box-shadow: 0 0 0 2px rgba(57, 211, 83, 0.35);
 }
 html.dark .search-kbd, [data-theme="dark"] .search-kbd, .dark .search-kbd {
-  background: var(--bg-2, #112646);
-  color: var(--fg-muted, #9ab0ce);
+  background: var(--bg-2, #101512);
+  color: var(--fg-muted, #93A098);
   border-color: var(--border-subtle, rgba(250, 248, 244, 0.2));
 }
 </style>

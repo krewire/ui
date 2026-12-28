@@ -31,7 +31,7 @@
 .spinner-label {
   margin-left: 0.5rem;
   font-size: 0.85rem;
-  color: var(--muted, #57677d);
+  color: var(--muted, #525B56);
 }
 
 @keyframes spin {

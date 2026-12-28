@@ -57,7 +57,7 @@
 }
 .checklist-input {
   margin-top: 0.2rem;
-  accent-color: var(--primary, #2563eb);
+  accent-color: var(--primary, #39D353);
 }
 .checklist-content {
   display: flex;

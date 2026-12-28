@@ -92,7 +92,7 @@
   color: var(--fg, #1c1917);
   border-radius: var(--radius, 10px);
   border: 1px solid var(--border-glass, var(--border));
-  box-shadow: 0 10px 25px -5px rgba(11, 31, 59, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
+  box-shadow: 0 10px 25px -5px rgba(9, 12, 10, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
   padding: 0.35rem;
   display: flex;
   flex-direction: column;
@@ -113,12 +113,12 @@
 }
 .action-menu-item:hover {
   background: var(--bg-2, #f2ede4);
-  color: var(--primary, #10b981);
+  color: var(--primary, #39D353);
 }
 
 .item-error:hover {
-  background: rgba(255, 59, 46, 0.12);
-  color: var(--error, #FF3B2E);
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--error, #F43F5E);
 }
 
 .item-icon {
@@ -132,7 +132,7 @@
 
 .action-menu-divider {
   height: 1px;
-  background: var(--border-subtle, rgba(11, 31, 59, 0.15));
+  background: var(--border-subtle, rgba(9, 12, 10, 0.15));
   margin: 0.25rem 0;
 }
 
@@ -146,7 +146,7 @@ button.action-menu-item {
 }
 
 html.dark .action-menu-btn, [data-theme="dark"] .action-menu-btn, .dark .action-menu-btn {
-  background: var(--surface, #112646);
+  background: var(--surface, #111714);
   border-color: var(--border-glass, rgba(255, 255, 255, 0.12));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.2));
   color: var(--fg, #fafaf9);
@@ -161,7 +161,7 @@ html.dark .action-menu-item, [data-theme="dark"] .action-menu-item, .dark .actio
   color: var(--fg, #fafaf9);
 }
 html.dark .action-menu-item:hover, [data-theme="dark"] .action-menu-item:hover, .dark .action-menu-item:hover {
-  background: var(--bg-2, #112646);
-  color: #10b981;
+  background: var(--bg-2, #101512);
+  color: var(--primary, #39D353);
 }
 </style>

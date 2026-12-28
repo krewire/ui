@@ -50,7 +50,7 @@
   color: var(--fg, #1c1917);
   border-radius: var(--radius-lg, 14px);
   border: 1px solid var(--border-glass, var(--border));
-  box-shadow: 0 12px 30px -4px rgba(11, 31, 59, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
+  box-shadow: 0 12px 30px -4px rgba(9, 12, 10, 0.12), var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
   box-sizing: border-box;
   overflow: hidden;
   animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,7 +71,7 @@
 .popover-body {
   padding: 0.85rem 1rem;
   font-size: 0.82rem;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   line-height: 1.5;
 }
 
@@ -86,7 +86,7 @@ html.dark .popover-head, [data-theme="dark"] .popover-head, .dark .popover-head 
   border-bottom-color: var(--border-subtle, rgba(250, 248, 244, 0.15));
 }
 html.dark .popover-body, [data-theme="dark"] .popover-body, .dark .popover-body {
-  color: var(--fg-muted, #9ab0ce);
+  color: var(--fg-muted, #93A098);
 }
 
 @keyframes popoverFadeIn {

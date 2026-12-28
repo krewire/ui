@@ -79,8 +79,8 @@
 .callout-info { border-left: 3.5px solid var(--primary, #39D353); }
 .callout-success { border-left: 3.5px solid #22c55e; }
 .callout-warning { border-left: 3.5px solid #f59e0b; }
-.callout-error { border-left: 3.5px solid var(--error, #FF3B2E); }
-.callout-neutral { border-left: 3.5px solid var(--muted, #57677d); }
+.callout-error { border-left: 3.5px solid var(--error, #F43F5E); }
+.callout-neutral { border-left: 3.5px solid var(--muted, #525B56); }
 
 html[data-theme="dark"] .callout,
 [data-theme="dark"] .callout,

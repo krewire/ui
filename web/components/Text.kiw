@@ -22,9 +22,9 @@
 .text-xl { font-size: 1.25rem; }
 
 .text-default { color: var(--fg, #1c1917); }
-.text-muted { color: var(--muted, #57677d); }
-.text-primary { color: var(--primary, #10b981); }
-.text-error { color: var(--error, #FF3B2E); }
+.text-muted { color: var(--muted, #525B56); }
+.text-primary { color: var(--primary, #39D353); }
+.text-error { color: var(--error, #F43F5E); }
 
 .text-normal { font-weight: 400; }
 .text-medium { font-weight: 500; }

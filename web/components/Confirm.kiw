@@ -37,7 +37,7 @@
   width: 100%;
 }
 .confirm::backdrop {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(9, 12, 10, 0.6);
   backdrop-filter: blur(4px);
 }
 .confirm-box {
