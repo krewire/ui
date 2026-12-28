@@ -1,10 +1,3 @@
-// Package tui provides the terminal UI and command-line application model for the
-// Krewire unified framework.
-//
-// It composes the Go standard library's flag and log/slog packages with the
-// ecosystem's term package into a cohesive TUI/CLI application model. The
-// package was formerly named cli; it was renamed to tui to avoid confusion
-// with CLI tool binaries (e.g., krewire/krewire).
 package tui
 
 import (
@@ -106,7 +99,7 @@ func (a *App) WithDescription(desc string) *App {
 
 // WithHint maps a name that is not a command (for example a command from
 // another tool, such as "start") to a suggestion shown instead of the
-// generic "did you mean" match, e.g. "kiw dev  (live dev server)".
+// generic "did you mean" match, e.g. "app dev  (live dev server)".
 func (a *App) WithHint(name, suggestion string) *App {
 	if a.hints == nil {
 		a.hints = map[string]string{}
@@ -132,37 +125,39 @@ func (a *App) HasCommand(name string) bool {
 }
 
 // Run parses tokens, dispatches to the matching command, and returns the
-// resulting exit code. Help is consistent across all forms (subcommand and flag):
+// resulting exit code. tokens exclude the program name. Help is consistent
+// across all forms (subcommand and flag); "app" stands for the binary name:
 //
-//	kiw help                → general help (success)
-//	kiw help --all | -a     → complete command reference (success)
-//	kiw --help | -h         → general help (success) — flag alias
-//	kiw help <command>      → help for <command> (success) — canonical subcommand form
-//	kiw <command> help      → help for <command> (success) — alias, kept for ergonomics
-//	kiw <command> --help    → help for <command> (success) — flag form
-//	kiw <command> -h        → help for <command> (success) — short flag
+//	app help                → general help (success)
+//	app help --all | -a     → complete command reference (success)
+//	app --help | -h         → general help (success) — flag alias
+//	app help <command>      → help for <command> (success) — canonical subcommand form
+//	app <command> help      → help for <command> (success) — alias, kept for ergonomics
+//	app <command> --help    → help for <command> (success) — flag form
+//	app <command> -h        → help for <command> (success) — short flag
 //
 // Both subcommand and flag are supported for every command; they are equivalent
-// and always exit 0 when help is shown. The canonical form is `kiw help <command>`.
+// and always exit 0 when help is shown. The canonical form is `app help <command>`.
+// With no tokens, Run prints general help and returns ExitCodeUsage.
 func (a *App) Run(tokens []string) errs.ExitCode {
 	if len(tokens) == 0 {
 		a.printHelp()
 		return errs.ExitCodeUsage
 	}
 
-	// General help via flag: kiw --help, kiw -h, kiw -help (optionally --all)
+	// General help via flag: app --help, app -h, app -help (optionally --all)
 	if isHelpFlag(tokens[0]) || isAllFlag(tokens[0]) {
 		a.printHelpMode(isAllFlag(tokens[0]) || (len(tokens) > 1 && isAllFlag(tokens[1])))
 		return errs.ExitCodeSuccess
 	}
 
-	// kiw help [command] — canonical subcommand form
+	// app help [command] — canonical subcommand form
 	if tokens[0] == "help" {
 		if len(tokens) == 1 {
 			a.printHelp()
 			return errs.ExitCodeSuccess
 		}
-		// `kiw help --help` → general help; `kiw help --all` → full reference
+		// `app help --help` → general help; `app help --all` → full reference
 		if isHelpFlag(tokens[1]) || isAllFlag(tokens[1]) {
 			a.printHelpMode(isAllFlag(tokens[1]))
 			return errs.ExitCodeSuccess
@@ -186,7 +181,7 @@ func (a *App) Run(tokens []string) errs.ExitCode {
 		return errs.ExitCodeUsage
 	}
 
-	// kiw <command> help | --help | -h  → show command help without running
+	// app <command> help | --help | -h  → show command help without running
 	for _, arg := range rest {
 		if arg == "help" || arg == "--help" || arg == "-h" || arg == "-help" {
 			a.printCommandHelp(cmd)
