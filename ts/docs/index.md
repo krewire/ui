@@ -102,10 +102,12 @@ works with a `data-` prefix (`data-show`, `data-toggle`).
 
 Expressions support property access, calls, literals (strings, numbers,
 arrays, objects), `!`, unary `-`/`+`, `* / %`, `+ -`, comparisons,
-`== != === !==`, `&& || ??`, `?:`, assignment `a = b` and `a.b = c`, and
-statements separated by `;`. Increment and compound assignment (`n++`,
-`n += 1`) are not supported; write `n = n + 1`. `__proto__`, `constructor`
-and `prototype` are blocked.
+`== != === !==`, `&& || ??`, `?:`, assignment `a = b`, `a.b = c` and
+`a[i] = c`, compound assignment `+=` and `-=`, prefix and postfix `++` and
+`--`, and statements separated by `;`. Assigning a key that the `data` object
+did not declare creates it reactively: everything that read the key before
+updates. `__proto__`, `constructor` and `prototype` are blocked. The evaluator
+is a small parser; it never uses `eval` or `new Function`.
 
 Inside a scope: `$el`, `$refs`, `$store`, `$dispatch(name, detail)`,
 `$watch(prop, fn)`, `$nextTick(fn)`; inside handlers also `$event`.

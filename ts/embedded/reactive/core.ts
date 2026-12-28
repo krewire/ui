@@ -4,6 +4,7 @@
   var effectStack = [];
   var pendingFlush = false;
   var queuedEffects = new Set();
+  var depsByTarget = new WeakMap();
 
   function flushEffects() {
     pendingFlush = false;
@@ -39,8 +40,21 @@
   function reactive(obj, onMutate) {
     if (!obj || typeof obj !== 'object') return obj;
     if (obj.__krwProxy) return obj;
-    var deps = new Map();
+    // Dependencies belong to the raw object, so the fresh proxy returned for
+    // a nested object on every read shares them with earlier reads.
+    var deps = depsByTarget.get(obj);
+    if (!deps) { deps = new Map(); depsByTarget.set(obj, deps); }
     var proxy = new Proxy(obj, {
+      has: function (target, key) {
+        // Track "key in scope" checks so a key that is assigned later (and
+        // was not declared in data) still re-runs the effects that read it.
+        if (activeEffect) {
+          var set = deps.get(key);
+          if (!set) { set = new Set(); deps.set(key, set); }
+          set.add(activeEffect);
+        }
+        return Reflect.has(target, key);
+      },
       get: function (target, key, receiver) {
         if (key === '__krwProxy') return true;
         if (key === '__krwRaw') return target;
@@ -139,47 +153,69 @@
       }
       return last;
     }
+    function isBlocked(key) {
+      return key === '__proto__' || key === 'constructor' || key === 'prototype';
+    }
+    // parseRef reads an assignable reference: an identifier followed by
+    // optional .prop / [expr] steps. The last step is not read yet.
+    function parseRef() {
+      var ref = { root: true, parent: null, key: readIdent() };
+      skipWS();
+      while (src[i] === '.' || src[i] === '[') {
+        var cur = getRef(ref);
+        var key;
+        if (src[i] === '.') {
+          i++;
+          skipWS();
+          key = readIdent();
+        } else {
+          i++;
+          key = parseTernary();
+          skipWS();
+          if (src[i] === ']') i++;
+        }
+        ref = { root: false, parent: cur, key: key };
+        skipWS();
+      }
+      return ref;
+    }
+    function getRef(ref) {
+      if (ref.root) return lookup(ref.key);
+      return (ref.parent != null && !isBlocked(ref.key)) ? ref.parent[ref.key] : undefined;
+    }
+    function setRef(ref, val) {
+      if (isBlocked(ref.key)) return;
+      if (ref.root) {
+        ctx[ref.key] = val;
+      } else if (ref.parent && typeof ref.parent === 'object') {
+        ref.parent[ref.key] = val;
+      }
+    }
     function parseAssign() {
       skipWS();
       var save = i;
       if (/[a-zA-Z_$]/.test(src[i] || '')) {
-        var name = readIdent();
-        skipWS();
+        var ref = parseRef();
+        var op = src.slice(i, i + 2);
+        if (op === '++' || op === '--') {
+          i += 2;
+          var old = +getRef(ref);
+          setRef(ref, op === '++' ? old + 1 : old - 1);
+          return old;
+        }
+        if (op === '+=' || op === '-=') {
+          i += 2;
+          var cur = getRef(ref);
+          var rhs = parseAssign();
+          var next = op === '+=' ? cur + rhs : cur - rhs;
+          setRef(ref, next);
+          return next;
+        }
         if (src[i] === '=' && src[i + 1] !== '=') {
           i++;
           var val = parseAssign();
-          if (name !== '__proto__' && name !== 'constructor' && name !== 'prototype') {
-            ctx[name] = val;
-          }
+          setRef(ref, val);
           return val;
-        }
-        var target = lookup(name);
-        if (src[i] === '.' || src[i] === '[') {
-          var key = null;
-          var parent = null;
-          while (src[i] === '.' || src[i] === '[') {
-            if (src[i] === '.') {
-              i++;
-              skipWS();
-              key = readIdent();
-            } else {
-              i++;
-              key = parseTernary();
-              skipWS();
-              if (src[i] === ']') i++;
-            }
-            parent = target;
-            skipWS();
-            if (src[i] === '=' && src[i + 1] !== '=') {
-              i++;
-              var pval = parseAssign();
-              if (parent && typeof parent === 'object' && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') {
-                parent[key] = pval;
-              }
-              return pval;
-            }
-            target = (parent != null && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') ? parent[key] : undefined;
-          }
         }
       }
       i = save;
@@ -272,6 +308,14 @@
     }
     function parseUnary() {
       skipWS();
+      var pre = src.slice(i, i + 2);
+      if ((pre === '++' || pre === '--') && /[a-zA-Z_$]/.test(src[i + 2] || '')) {
+        i += 2;
+        var ref = parseRef();
+        var nv = pre === '++' ? +getRef(ref) + 1 : +getRef(ref) - 1;
+        setRef(ref, nv);
+        return nv;
+      }
       if (src[i] === '!') { i++; return !parseUnary(); }
       if (src[i] === '-') { i++; return -parseUnary(); }
       if (src[i] === '+') { i++; return +parseUnary(); }
