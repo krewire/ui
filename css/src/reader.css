@@ -197,7 +197,6 @@
 .toc-action-btn:hover { background: var(--primary); color: var(--primary-content); border-color: var(--primary); }
 .sidebar-close { display: none; font-size: 16px; font-weight: 800; color: var(--fg); }
 .sidebar-close:hover { background: var(--accent); color: var(--accent-content); border-color: var(--accent); }
-.sidebar-overlay { display: none; }
 
 /* Sidebar Search Filter */
 .sidebar-search-row { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.9rem; }
@@ -668,7 +667,6 @@ details.dropdown-container[open] .dropdown-chevron { transform: rotate(180deg); 
     z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
   }
   html.sidebar-open .sidebar { transform: translateX(0); }
-  html.sidebar-open .sidebar-overlay { display: block; opacity: 1; pointer-events: auto; }
   html.sidebar-open { overflow: hidden; }
 }
 

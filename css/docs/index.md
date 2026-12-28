@@ -23,14 +23,14 @@ All CSS lives in `css/src` and is embedded with `go:embed`:
 | `base.css` | Box sizing, document defaults, `:focus-visible`, scrollbars, `sr-only`, `skip-link`, code blocks |
 | `layout.css` | `container`, `grid-1` … `grid-6`, `hstack`, `vstack`, `section-py*`, `bg-grid`, `bg-dots` |
 | `utilities.css` | About 460 static utility classes |
-| `components.css` | Atomic UI: buttons, badges, cards, alerts, forms, glass helpers, and the semantic blocks below |
+| `components.css` | Atomic UI that is not a semantic block: `border-pop` and `shadow-pop` helpers, glass surfaces (`glass`, `card-glass`, `glass-subtle`, `glass-strong`, `glass-panel`, `glass-emerald`, `glass-pill`), dark-mode card overrides, `section-head`, `icon-box` |
 | `animations.css` | Enter/leave and shadcn-style animation classes |
 | `effects.css` | Pointer-reactive cards and the `preloader` family |
 | `shell.css` | Application shell, auth layout, data table, command palette, log viewer, toasts, status dots |
 | `reader.css` | Documentation, book and course layouts |
 | `resets.css` | Preflight used by the compiler's `@layer base` |
 | `keyframes.css` | Keyframes, enter/leave classes and scroll-reveal rules used by the compiler |
-| `semantic/*.css` | One block per semantic component (`btn`, `badge`, `card`, `alert`, `table`, `form`, `top-bar`, `navbar`, `drawer`, `brand`, `code-inline`, `theme-switch`, `app-shell`) |
+| `semantic/*.css` | One block per semantic component (`btn`, `badge`, `card`, `alert`, `table`, `form`, `top-bar`, `navbar`, `drawer`, `brand`, `code-inline`, `theme-switch`, `app-shell`). A semantic rule lives only here, never also in the files above, so compiled output contains it once |
 
 Token values and the class inventory are documented in
 [the design system](../../web/docs/design-system.md).
@@ -39,9 +39,11 @@ Token values and the class inventory are documented in
 
 ### The full stylesheet
 
-- `CSS string`: `tokens.css` through `reader.css` concatenated in the order of
-  the table above (without `resets.css` and `keyframes.css`), wrapped in
-  `@layer base, components, utilities;` and `@layer components { … }`.
+- `CSS string`: `tokens.css`, `base.css`, `layout.css`, `utilities.css`, every
+  `semantic/*.css` block, then `components.css`, `animations.css`,
+  `effects.css`, `shell.css` and `reader.css` (without `resets.css` and
+  `keyframes.css`), wrapped in `@layer base, components, utilities;` and
+  `@layer components { … }`.
 - `LightTheme`, `DarkTheme ThemeTokens`: palette, neutrals, shadows and radii
   parsed from `tokens.css` at init (`Primary`, `PrimaryHover`,
   `PrimaryContent`, `PrimarySubtle`, `Secondary…`, `Accent…`, `Success`,
@@ -72,7 +74,9 @@ Token values and the class inventory are documented in
 
 `GenerateCSS` writes, in order: the layer order statement, `tokens.css`,
 `@layer base` with `resets.css` (skipped in Tailwind mode), `@layer components`
-with the triggered semantic blocks and the purged component layer,
+in the same order as `CSS` (purged core files up to `utilities.css`, the
+semantic blocks, then the purged rest; a triggered block is emitted whole and
+the rules of untriggered blocks are purged like the rest),
 `@layer utilities` with the resolved utilities (skipped in Tailwind mode),
 `@media` blocks for `sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px and `2xl`
 1536px, and finally `keyframes.css`.

@@ -46,21 +46,53 @@ var semanticAliases = map[string][]string{
 	"app-shell": {"app-main", "app-sidebar", "sidebar-link", "nav-link"},
 }
 
+func semanticMatched(comp SemanticComponent, used map[string]bool) bool {
+	if used[comp.Trigger] || used[strings.ToLower(comp.Name)] {
+		return true
+	}
+	for _, alias := range semanticAliases[comp.Trigger] {
+		if used[alias] {
+			return true
+		}
+	}
+	return false
+}
+
 // RenderSemanticCSS generates the CSS rules for semantic components whose triggers are matched.
 func RenderSemanticCSS(usedTriggers map[string]bool) string {
 	var b strings.Builder
 	for _, comp := range SemanticComponents {
-		matched := usedTriggers[comp.Trigger] || usedTriggers[strings.ToLower(comp.Name)]
-		if !matched {
-			for _, alias := range semanticAliases[comp.Trigger] {
-				if usedTriggers[alias] {
-					matched = true
-					break
-				}
-			}
-		}
-		if matched {
+		if semanticMatched(comp, usedTriggers) {
 			b.WriteString(comp.CSS)
+			b.WriteString("\n\n")
+		}
+	}
+	return b.String()
+}
+
+// allSemanticCSS returns the CSS of every semantic component in catalog order.
+func allSemanticCSS() string {
+	var b strings.Builder
+	for _, comp := range SemanticComponents {
+		b.WriteString(comp.CSS)
+		b.WriteString("\n\n")
+	}
+	return b.String()
+}
+
+// renderSemanticForUsage returns the full CSS of every semantic component whose
+// trigger matches, and, for the other components, only the rules whose class
+// selectors are used, exactly as the rest of the core CSS is purged.
+func renderSemanticForUsage(used map[string]bool) string {
+	var b strings.Builder
+	for _, comp := range SemanticComponents {
+		if semanticMatched(comp, used) {
+			b.WriteString(comp.CSS)
+			b.WriteString("\n\n")
+			continue
+		}
+		if purged := strings.TrimSpace(PurgeCSS(comp.CSS, used)); purged != "" {
+			b.WriteString(purged)
 			b.WriteString("\n\n")
 		}
 	}

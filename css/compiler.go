@@ -98,19 +98,25 @@ func (c *Compiler) GenerateCSS(classes []string) string {
 		}
 	}
 	var compBuf strings.Builder
-	semanticCSS := RenderSemanticCSS(usedMap)
-	if semanticCSS != "" {
-		compBuf.WriteString("/* --- Semantic Components --- */\n")
-		compBuf.WriteString(applyPrefixSelectors(semanticCSS, c.prefix))
-	}
 	if c.includeAll {
-		compBuf.WriteString("\n/* --- Core Krewire Components & Reader Layout --- */\n")
+		compBuf.WriteString("/* --- Core Krewire Components, Semantic Components & Reader Layout --- */\n")
 		compBuf.WriteString(applyPrefixSelectors(baseCSS, c.prefix))
 		compBuf.WriteString("\n")
 	} else {
-		if purgedBase := strings.TrimSpace(PurgeCSS(applyPrefixSelectors(baseCSS, c.prefix), usedMap)); purgedBase != "" {
+		// Same cascade order as baseCSS: core before the semantic block, the
+		// semantic block, then the rest of the core. Each part is purged.
+		if purged := strings.TrimSpace(PurgeCSS(applyPrefixSelectors(coreBeforeSemanticCSS, c.prefix), usedMap)); purged != "" {
+			compBuf.WriteString("/* --- Core Krewire Base & Layout (Purged) --- */\n")
+			compBuf.WriteString(purged)
+			compBuf.WriteString("\n")
+		}
+		if semanticCSS := renderSemanticForUsage(usedMap); semanticCSS != "" {
+			compBuf.WriteString("/* --- Semantic Components --- */\n")
+			compBuf.WriteString(applyPrefixSelectors(semanticCSS, c.prefix))
+		}
+		if purged := strings.TrimSpace(PurgeCSS(applyPrefixSelectors(coreAfterSemanticCSS, c.prefix), usedMap)); purged != "" {
 			compBuf.WriteString("\n/* --- Core Krewire Components (Purged) --- */\n")
-			compBuf.WriteString(purgedBase)
+			compBuf.WriteString(purged)
 			compBuf.WriteString("\n")
 		}
 	}

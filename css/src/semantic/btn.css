@@ -1,30 +1,29 @@
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   --btn-pad-y: 0.5rem;
   --btn-pad-x: 1rem;
   --btn-font: 0.875rem;
   --btn-lh: 1.25;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.5rem;
   padding: var(--btn-pad-y) var(--btn-pad-x);
-  font-family: inherit;
   font-size: var(--btn-font);
+  font-family: inherit;
   font-weight: 600;
-  /* Proportional radius from computed height (2*padY + font*lineHeight) * 0.24. */
   border-radius: var(--btn-radius, clamp(6px, calc((var(--btn-pad-y) * 2 + var(--btn-font) * var(--btn-lh)) * 0.24), 12px));
-  border: 1px solid var(--border-subtle, var(--border));
-  box-shadow: none;
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-sm);
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s var(--ui-ease-standard), box-shadow 0.15s var(--ui-ease-standard), background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   line-height: var(--btn-lh);
   white-space: nowrap;
   box-sizing: border-box;
 }
 .btn:hover:not(:disabled):not([aria-disabled="true"]) {
   transform: translateY(-1px);
-  box-shadow: var(--ui-shadow-sm);
+  box-shadow: var(--ui-shadow);
 }
 .btn:active:not(:disabled):not([aria-disabled="true"]) {
   transform: translateY(0px);
@@ -44,17 +43,17 @@
 
 .btn-primary, button.btn-primary, a.btn-primary {
   background: linear-gradient(135deg, var(--primary, #39D353), color-mix(in srgb, var(--primary, #39D353) 65%, var(--secondary, #15803D)));
-  color: var(--primary-content, #090C0A) !important;
+  color: var(--primary-content, #06130B) !important;
   border-color: color-mix(in srgb, var(--primary, #39D353) 75%, var(--secondary, #15803D));
   box-shadow: 0 6px 20px rgba(57, 211, 83, 0.24);
 }
 .btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-primary:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: linear-gradient(135deg, var(--primary-hover, #2ecc50), var(--secondary, #15803D));
+  background: linear-gradient(135deg, var(--primary-hover, #2FC449), var(--secondary, #15803D));
   border-color: var(--accent, #15803D);
   box-shadow: 0 10px 28px rgba(57, 211, 83, 0.3);
-  color: var(--primary-content, #090C0A) !important;
+  color: var(--primary-content, #06130B) !important;
 }
 
 .btn-secondary, button.btn-secondary, a.btn-secondary {
@@ -208,7 +207,7 @@ a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
 
 .btn-logout {
   background: var(--surface, #ffffff);
-  border: 1px solid var(--border, #e7e5e4);
+  border: 1px solid var(--border, #e2ded4);
   font-weight: 600;
   --btn-pad-y: 0.35rem;
   --btn-font: 0.875rem;
@@ -221,8 +220,8 @@ a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
   transition: all 0.15s ease;
 }
 .btn-logout:hover {
-  background: var(--error, #FF3B2E);
-  border-color: var(--error, #FF3B2E);
+  background: var(--error, #ef4444);
+  border-color: var(--error, #ef4444);
   color: #ffffff;
 }
 
@@ -236,7 +235,7 @@ a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
   --btn-font: 0.95rem;
   padding: var(--btn-pad-y) 1.25rem;
   background-color: var(--primary, #39D353);
-  color: var(--primary-content, #090C0A);
+  color: var(--primary-content, #ffffff);
   font-family: inherit;
   font-size: var(--btn-font);
   font-weight: 600;
@@ -252,7 +251,7 @@ a.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--primary-hover, #2ecc50);
   transform: translateY(-1px);
   box-shadow: var(--ui-shadow);
-  color: var(--primary-content, #090C0A);
+  color: var(--primary-content, #ffffff);
   text-decoration: none;
 }
 .btn-sso:active {

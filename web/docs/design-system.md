@@ -142,7 +142,7 @@ spacing `--ui-tracking-tighter|tight|normal|wide|wider|widest`, and weights
 
 ## 6. Class inventory
 
-### Semantic components (`css/src/semantic/*.css`, also in `components.css`)
+### Semantic components (`css/src/semantic/*.css`)
 
 | Trigger | Classes |
 |---|---|
@@ -160,8 +160,9 @@ spacing `--ui-tracking-tighter|tight|normal|wide|wider|widest`, and weights
 | `app-shell` | `app-shell`, `app-sidebar-wrap`, `app-sidebar`, `app-sidebar-close`, `app-main`, `sidebar-overlay`, `sidebar-heading`, `sidebar-link`, `nav-link` |
 | `top-bar` | `brand-badge`, `brand-icon-box`, `metric-card` |
 
-The "trigger" is the class that makes `styles.Compiler` include the block when
-it purges (`styles.SemanticComponents`).
+The "trigger" is the class that makes `styles.Compiler` include the whole
+block when it purges (`styles.SemanticComponents`); without the trigger, only
+the block's rules whose classes the page uses are kept.
 
 ### Layout (`layout.css`)
 

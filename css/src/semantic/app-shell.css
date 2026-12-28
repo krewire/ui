@@ -18,13 +18,15 @@ html.sidebar-collapsed .app-sidebar-wrap {
 }
 .app-sidebar {
   width: 16.5rem;
-  padding: 1.25rem 1rem;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
   height: 100%;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem;
+  background: var(--surface, var(--bg-2));
+  border-bottom: 1px solid var(--border);
 }
 .sidebar-heading {
   padding: 0 0.5rem;
@@ -78,18 +80,23 @@ html.sidebar-collapsed .app-sidebar-wrap {
   }
   html.sidebar-open .app-sidebar { transform: translateX(0); }
   html.sidebar-open .sidebar-overlay {
-    display: block;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
     z-index: 55;
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
   }
   .app-sidebar-close { display: inline-flex; }
 }
 .app-main {
-  flex: 1 1 auto;
   min-width: 0;
-  padding: 1.75rem 2rem;
+  flex: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.75rem;
   box-sizing: border-box;
 }
 .nav-link {

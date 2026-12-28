@@ -38,17 +38,31 @@ var resetsCSS string
 //go:embed src/keyframes.css
 var keyframesCSS string
 
-// baseCSS concatenates all modular CSS source files in deterministic cascade order.
-var baseCSS = strings.Join([]string{
+// coreBeforeSemanticCSS and coreAfterSemanticCSS are the modular CSS source
+// files around the semantic component block, in cascade order. A semantic
+// component rule lives only in its src/semantic file, never in these files,
+// so compiled output contains it once.
+var coreBeforeSemanticCSS = strings.Join([]string{
 	tokensCSS,
 	baseResetCSS,
 	layoutCSS,
 	utilitiesCSS,
+}, "\n")
+
+var coreAfterSemanticCSS = strings.Join([]string{
 	componentsCSS,
 	animationsCSS,
 	effectsCSS,
 	shellCSS,
 	readerCSS,
+}, "\n")
+
+// baseCSS concatenates all modular CSS source files, including every semantic
+// component, in deterministic cascade order.
+var baseCSS = strings.Join([]string{
+	coreBeforeSemanticCSS,
+	allSemanticCSS(),
+	coreAfterSemanticCSS,
 }, "\n")
 
 // CSS contains the canonical Krewire unified stylesheet bundle wrapped in CSS

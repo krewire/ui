@@ -179,32 +179,8 @@
 /* =========================================================================
    NAVBAR & NAVIGATION BAR UTILITIES
    ========================================================================= */
-.navbar,
-header.navbar {
-  border: none !important;
-  border-top: none !important;
-  border-left: none !important;
-  border-right: none !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: var(--ui-shadow-sm) !important;
-  box-sizing: border-box;
-}
-
-:root[data-theme="dark"] .navbar,
-html[data-theme="dark"] .navbar,
-.dark .navbar {
-  border-bottom: 1px solid var(--border) !important;
-}
-
-.navbar .container {
-  padding-top: 0.875rem !important;
-  padding-bottom: 0.875rem !important;
-}
 
 /* Nav Menu responsive visibility */
-.nav-menu {
-  display: none;
-}
 
 @media (min-width: 768px) {
   .nav-menu,

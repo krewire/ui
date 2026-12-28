@@ -32,7 +32,7 @@ textarea.form-textarea, .field-textarea {
   border-radius: var(--ctrl-radius, clamp(6px, calc((var(--ctrl-pad-y) * 2 + var(--ctrl-font) * var(--ctrl-lh)) * var(--ui-radius-ratio, 0.24)), 12px));
   border: 1px solid var(--border, #e2ded4);
   background: var(--surface, #ffffff);
-  color: var(--fg, #090C0A);
+  color: var(--fg, #1c1917);
   box-shadow: var(--ui-shadow-sm);
   outline: none;
   box-sizing: border-box;
@@ -44,16 +44,16 @@ select.form-select:focus, textarea.form-textarea:focus {
   box-shadow: 0 0 0 3px rgba(57, 211, 83, 0.18), 0 0 14px rgba(57, 211, 83, 0.12);
 }
 .field-input.has-error, input.form-input.has-error {
-  border-color: var(--error, #F43F5E);
+  border-color: var(--error, #ef4444);
 }
 .form-hint, .field-help {
   font-size: 0.78rem;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #78716c);
   margin-top: 0.25rem;
 }
 .form-error, .field-error {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--error, #F43F5E);
+  color: var(--error, #ef4444);
   margin-top: 0.25rem;
 }
