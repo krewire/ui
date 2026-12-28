@@ -381,12 +381,16 @@ func (t *Terminal) BrandGreen(text string, styles ...Style) string {
 	return t.PaintRGB(text, 0x39, 0xD3, 0x53, styles)
 }
 
-// BrandCyan renders text using Krewire's canonical Cyber Teal (#00D1C1) in TrueColor.
+// BrandCyan renders text in the Deep Carbon-Emerald --accent-cyan colour
+// (#22C55E, the dark-mode value) in TrueColor. The name is kept from the
+// previous palette, where this slot was teal.
 func (t *Terminal) BrandCyan(text string, styles ...Style) string {
-	return t.PaintRGB(text, 0x00, 0xD1, 0xC1, styles)
+	return t.PaintRGB(text, 0x22, 0xC5, 0x5E, styles)
 }
 
-// BrandAccent renders text using Krewire's canonical Red (#FF3B2E) in TrueColor.
+// BrandAccent renders text in the Deep Carbon-Emerald --accent colour
+// (#22C55E, the dark-mode value) in TrueColor. Use the error colour, not
+// BrandAccent, for failures; the previous palette's accent was red.
 func (t *Terminal) BrandAccent(text string, styles ...Style) string {
-	return t.PaintRGB(text, 0xFF, 0x3B, 0x2E, styles)
+	return t.PaintRGB(text, 0x22, 0xC5, 0x5E, styles)
 }

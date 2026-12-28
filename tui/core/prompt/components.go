@@ -30,24 +30,34 @@ func (p *IO) Badge(label, variant string) string {
 	return t.PillBadge(label, fg, bg)
 }
 
+// Badge colours follow the Deep Carbon-Emerald tokens in css/src/tokens.css
+// (dark-mode values, since terminals are usually dark).
+var (
+	badgeInk   = term.RGB{R: 0x06, G: 0x13, B: 0x0B} // --primary-content #06130B
+	badgeWarm  = term.RGB{R: 0x1C, G: 0x19, B: 0x17} // --warning-content #1C1917
+	badgeLight = term.RGB{R: 0xF2, G: 0xF5, B: 0xF3} // --fg (dark) #F2F5F3
+	badgeWhite = term.RGB{R: 0xFF, G: 0xFF, B: 0xFF}
+)
+
 func variantRGB(variant string) (term.RGB, term.RGB) {
 	switch strings.ToLower(strings.TrimSpace(variant)) {
 	case "critical", "error", "fail", "failed", "red":
-		return term.RGB{R: 255, G: 255, B: 255}, term.RGB{R: 220, G: 38, B: 38}
+		return badgeWhite, term.RGB{R: 220, G: 38, B: 38}
 	case "high", "orange":
-		return term.RGB{R: 15, G: 23, B: 42}, term.RGB{R: 249, G: 115, B: 22}
+		return badgeWarm, term.RGB{R: 249, G: 115, B: 22}
 	case "medium", "warn", "warning", "yellow":
-		return term.RGB{R: 15, G: 23, B: 42}, term.RGB{R: 250, G: 204, B: 21}
+		return badgeWarm, term.RGB{R: 250, G: 204, B: 21}
 	case "low", "cyan":
-		return term.RGB{R: 11, G: 18, B: 32}, term.RGB{R: 0, G: 209, B: 193}
+		return term.RGB{R: 0x08, G: 0x2F, B: 0x49}, term.RGB{R: 0x38, G: 0xBD, B: 0xF8} // --info-content / --info (dark)
 	case "ok", "pass", "passed", "success", "green":
-		return term.RGB{R: 11, G: 18, B: 32}, term.RGB{R: 57, G: 211, B: 83}
-	case "navy", "blue", "primary":
-		return term.RGB{R: 226, G: 232, B: 240}, term.RGB{R: 30, G: 58, B: 138}
+		return badgeInk, term.RGB{R: 0x39, G: 0xD3, B: 0x53} // --primary #39D353
+	case "accent", "primary",
+		"navy", "blue": // Deprecated: "navy" and "blue" are aliases of "accent".
+		return badgeWhite, term.RGB{R: 0x15, G: 0x80, B: 0x3D} // --accent (light) #15803D
 	case "info", "muted", "dim", "gray":
-		return term.RGB{R: 226, G: 232, B: 240}, term.RGB{R: 71, G: 85, B: 105}
+		return badgeLight, term.RGB{R: 0x52, G: 0x5B, B: 0x56} // --fg-muted (light) #525B56
 	default:
-		return term.RGB{R: 11, G: 18, B: 32}, term.RGB{R: 0, G: 209, B: 193}
+		return term.RGB{R: 0x08, G: 0x2F, B: 0x49}, term.RGB{R: 0x38, G: 0xBD, B: 0xF8}
 	}
 }
 

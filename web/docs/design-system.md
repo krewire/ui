@@ -245,15 +245,13 @@ magnetic buttons (`btn-primary`, `btn-secondary`, `btn-sso`,
 after scrolling, `data-pulse` on clicked buttons, and count-up animation for
 `data-count`. See [the KrewireTS reference](../../ts/docs/index.md).
 
-## 8. Known divergences
+## 8. Other places that carry the palette
 
-The Deep Carbon-Emerald values above are the source of truth in
-`css/src/tokens.css`. These places still carry the previous navy/teal/red
-palette and do not match it yet:
+`css/src/tokens.css` is the source of truth. These copies follow it:
 
-- `web/core` `DefaultLightPalette` / `DefaultDarkPalette` (`#0B1F3B`,
-  `#00D1C1`, `#FF3B2E`) and the colours in `Theme.TailwindConfigScript`.
-- `tui/term` `BrandCyan` (`#00D1C1`) and `BrandAccent` (`#FF3B2E`).
-- Fallback values inside `var(--x, …)` in several component styles.
-- Dark-mode `--pop-border`, `--pop-border-thin`, `--scrollbar-track` and
-  `--scrollbar-thumb` (slate values) and the navy-tinted light shadows.
+- `web/core` `DefaultLightPalette` / `DefaultDarkPalette` and
+  `Theme.TailwindConfigScript` (checked by `web/core/palette_test.go`).
+- `tui/term` `BrandGreen`, `BrandCyan`, `BrandAccent` and the `tui/core/prompt`
+  `Badge` colours, which use the dark-mode values.
+- The `var(--x, …)` fallbacks in `css/src` and in the component styles of
+  `web/components/*.kiw`.

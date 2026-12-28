@@ -52,9 +52,11 @@ prints `label=value`). `IO` does not read the CLI output mode; set
 | `Progress(label, current, total, width)` | Segmented progress bar |
 
 `Badge` variants (case-insensitive): `critical`/`error`/`fail`/`failed`/`red`,
-`high`/`orange`, `medium`/`warn`/`warning`/`yellow`, `low`/`cyan`,
-`ok`/`pass`/`passed`/`success`/`green`, `navy`/`blue`/`primary`,
-`info`/`muted`/`dim`/`gray`. Unknown variants use the cyan style.
+`high`/`orange`, `medium`/`warn`/`warning`/`yellow`, `low`/`cyan` (info sky
+`#38BDF8`), `ok`/`pass`/`passed`/`success`/`green` (`#39D353`),
+`accent`/`primary` (`#15803D`), `info`/`muted`/`dim`/`gray` (`#525B56`).
+`navy` and `blue` are deprecated aliases of `accent`. Unknown variants use the
+`low` style. The colours follow the Deep Carbon-Emerald tokens.
 
 ## Example
 

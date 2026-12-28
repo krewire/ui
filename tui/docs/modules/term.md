@@ -32,7 +32,7 @@ type Terminal struct {
 | `GradientText(text, from, to RGB, styles...)` | Per-rune gradient |
 | `PillBadge(label, fg, bg RGB)` | Solid badge; `[LABEL]` without colour |
 | `Sparkline(values, low, high RGB)` | Unicode sparkline with a gradient |
-| `BrandGreen`, `BrandCyan`, `BrandAccent` | TrueColor `#39D353`, `#00D1C1`, `#FF3B2E` |
+| `BrandGreen`, `BrandCyan`, `BrandAccent` | TrueColor `#39D353` (`--primary`), `#22C55E` (`--accent-cyan`) and `#22C55E` (`--accent`), dark-mode Deep Carbon-Emerald values |
 | `DataWriter()` / `DiagWriter()` | `Out` or stdout / `Err` or stderr |
 | `Width()` | Column width of `Out` |
 

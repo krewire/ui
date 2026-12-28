@@ -47,3 +47,18 @@ func TestGraphicsPrimitives(t *testing.T) {
 		t.Fatalf("unexpected RenderKittyImage: err=%v out=%q", err, kitty)
 	}
 }
+
+func TestBrandColoursUseCurrentPalette(t *testing.T) {
+	tr := &Terminal{Out: &bytes.Buffer{}, ColorSupported: true}
+	for name, got := range map[string]string{
+		"BrandCyan":   tr.BrandCyan("x"),
+		"BrandAccent": tr.BrandAccent("x"),
+	} {
+		if strings.Contains(got, "0;209;193") || strings.Contains(got, "255;59;46") {
+			t.Errorf("%s still renders an old palette colour: %q", name, got)
+		}
+		if !strings.Contains(got, "34;197;94") {
+			t.Errorf("%s should render #22C55E, got %q", name, got)
+		}
+	}
+}
