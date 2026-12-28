@@ -6,7 +6,7 @@
 
 ## Dependencies
 
-- **Dependencies**: Imports `github.com/krewire/ui/web/widget` and the Go standard library (`fmt`, `html/template`, `strings`). `web/core/architecture_test.go` forbids imports of `web/form` and `pkg.krewire.com/go/kiw`.
+- **Dependencies**: Imports `github.com/krewire/ui/web/widget` and the Go standard library (`fmt`, `html/template`, `strings`). `web/core/architecture_test.go` forbids imports of the `web` facade, `web/core`, `web/form` and `pkg.krewire.com/go/kiw`.
 - **Dependents**: Consumed by `core` (`App.Panel` and `App.Dashboard`).
 
 ## Core Concepts & APIs

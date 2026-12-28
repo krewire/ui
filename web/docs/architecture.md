@@ -92,8 +92,9 @@ Enforced by tests that run under `go test`:
 
 | Test | Rule |
 |---|---|
-| `TestArchitecture_SubsystemLayering` (`web/core/architecture_test.go`) | `web/node`, `web/widget` and `web/form` import no `github.com/krewire/ui/...` package; `web/panel` does not import `web/form` or `pkg.krewire.com/go/kiw`; `web/dsl` does not import `web/form` or `web/panel` |
-| `TestArchitecture_EcosystemIsolation` (same file) | Nothing under `web/` imports `github.com/krewire/krew`, `github.com/krewire/services` or `github.com/krewire/dash` |
+| `TestArchitecture_SubsystemLayering` (`web/core/architecture_test.go`) | `web/node`, `web/widget`, `web/form`, `web/pages`, `web/editors` and `web/components` import no other `github.com/krewire/ui/...` package; `web/panel` does not import the `web` facade, `web/core`, `web/form` or `pkg.krewire.com/go/kiw`; `web/dsl` does not import the facade, `web/core`, `web/form` or `web/panel`; `web/core` does not import the facade. A package directory listed in the rules must exist |
+| `TestArchitecture_StandardLibraryModules` (same file) | The `css` and `ts` modules import only the standard library |
+| `TestArchitecture_EcosystemIsolation` (same file) | Nothing under `web/` imports `github.com/krewire/krew`, `dash`, `cloud`, `auth`, `note` or `course` |
 | `TestModuleHasNoExternalDependencies` (`web/components/contract_test.go`) | `web` imports only the standard library, `github.com/krewire/ui/...` and `pkg.krewire.com/go/kiw` |
 | `TestArchitectureInvariants` (`tui/core/architecture_test.go`) | `tui/term` imports only the standard library |
 

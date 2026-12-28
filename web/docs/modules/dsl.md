@@ -6,7 +6,8 @@ working. New code should import `pkg.krewire.com/go/kiw` directly (or use the
 [`ui` facade](ui.md)).
 
 `dsl` imports only `pkg.krewire.com/go/kiw`. `web/core/architecture_test.go`
-forbids it from importing `web/form` or `web/panel`.
+forbids it from importing the `web` facade, `web/core`, `web/form` or
+`web/panel`.
 
 ## API (`dsl/kiw.go`)
 
