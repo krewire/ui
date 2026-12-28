@@ -219,7 +219,7 @@
   backdrop-filter: blur(8px);
 }
 .command-backdrop[hidden],
-.command-backdrophidden {
+.command-backdrop.hidden {
   display: none !important;
 }
 .command-dialog {

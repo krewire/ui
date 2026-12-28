@@ -158,3 +158,16 @@ func TestAlertErrorUsesErrorToken(t *testing.T) {
 		t.Errorf(".alert-error should be coloured with --error: %s", rule)
 	}
 }
+
+func TestCommandBackdropHiddenSelector(t *testing.T) {
+	if strings.Contains(styles.CSS, "command-backdrophidden") {
+		t.Error("typo selector .command-backdrophidden is still present")
+	}
+	if !strings.Contains(styles.CSS, ".command-backdrop.hidden") {
+		t.Error("expected .command-backdrop.hidden, the class the command-palette behavior toggles")
+	}
+	prefixed := styles.CompileClasses([]string{"kui-command-backdrop"}, styles.WithPrefix("kui-"))
+	if !strings.Contains(prefixed, ".kui-command-backdrop[hidden]") {
+		t.Error("expected .kui-command-backdrop[hidden] with the kui- prefix")
+	}
+}
