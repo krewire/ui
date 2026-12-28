@@ -116,6 +116,7 @@ func ResolveUtilityWithPrefix(rawClass, scopePrefix string) (*Rule, bool) {
 	pseudo := ""
 	isDark := false
 	isGroupHover := false
+	attrVariant := ""
 
 	// Check variant prefixes (e.g. sm:hover:kui-bg-primary, md:kui-flex, group-hover:kui-text-primary)
 	for {
@@ -158,6 +159,9 @@ func ResolveUtilityWithPrefix(rawClass, scopePrefix string) (*Rule, bool) {
 		} else if strings.HasPrefix(class, "dark:") {
 			isDark = true
 			class = strings.TrimPrefix(class, "dark:")
+		} else if attr, rest, ok := splitAttrVariant(class); ok {
+			attrVariant = attr
+			class = rest
 		} else {
 			break
 		}
@@ -172,7 +176,7 @@ func ResolveUtilityWithPrefix(rawClass, scopePrefix string) (*Rule, bool) {
 		return nil, false
 	}
 
-	escapedSelector := escapeSelector(rawClass)
+	escapedSelector := escapeSelector(rawClass) + attrVariant
 	if pseudo != "" {
 		escapedSelector = escapedSelector + pseudo
 	}
@@ -209,6 +213,7 @@ func escapeSelector(cls string) string {
 	res = strings.ReplaceAll(res, "]", `\]`)
 	res = strings.ReplaceAll(res, "#", `\#`)
 	res = strings.ReplaceAll(res, "%", `\%`)
+	res = strings.ReplaceAll(res, "=", `\=`)
 	return res
 }
 

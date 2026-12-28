@@ -76,7 +76,7 @@ func cleanCandidate(cls string) string {
 	}
 	// Validate characters: must be valid CSS class character sequence
 	for _, r := range cls {
-		if !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' && r != '_' && r != ':' && r != '/' && r != '.' && r != '[' && r != ']' && r != '%' && r != '#' {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' && r != '_' && r != ':' && r != '/' && r != '.' && r != '[' && r != ']' && r != '%' && r != '#' && r != '=' {
 			return ""
 		}
 	}

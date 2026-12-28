@@ -179,16 +179,12 @@ func ResolveJITUtility(cls, prefix string) (*Rule, bool) {
 			pseudo = ":active"
 		case v == "disabled":
 			pseudo = ":disabled"
-		case strings.HasPrefix(v, "data-[") && strings.HasSuffix(v, "]"):
-			attrVariant = "[" + v[len("data-["):len(v)-1] + "]"
-		case v == "aria-expanded":
-			attrVariant = `[aria-expanded="true"]`
-		case v == "aria-selected":
-			attrVariant = `[aria-selected="true"]`
-		case v == "aria-disabled":
-			attrVariant = `[aria-disabled="true"]`
 		default:
-			return nil, false
+			attr, ok := attrVariantSelector(v)
+			if !ok {
+				return nil, false
+			}
+			attrVariant = attr
 		}
 		core = rest
 	}
@@ -217,6 +213,43 @@ func ResolveJITUtility(cls, prefix string) (*Rule, bool) {
 		Declaration: decl,
 		Media:       media,
 	}, true
+}
+
+// attrVariantSelector maps an attribute variant to its attribute selector:
+// data-[state=open] becomes [data-state=open] and aria-expanded becomes
+// [aria-expanded="true"].
+func attrVariantSelector(v string) (string, bool) {
+	switch {
+	case strings.HasPrefix(v, "data-[") && strings.HasSuffix(v, "]") && len(v) > len("data-[]"):
+		return "[data-" + v[len("data-["):len(v)-1] + "]", true
+	case v == "aria-expanded":
+		return `[aria-expanded="true"]`, true
+	case v == "aria-selected":
+		return `[aria-selected="true"]`, true
+	case v == "aria-disabled":
+		return `[aria-disabled="true"]`, true
+	}
+	return "", false
+}
+
+// splitAttrVariant splits a leading data-[…]: or aria-*: variant off class.
+func splitAttrVariant(class string) (attr, rest string, ok bool) {
+	end := strings.IndexByte(class, ':')
+	if strings.HasPrefix(class, "data-[") {
+		close := strings.Index(class, "]:")
+		if close < 0 {
+			return "", class, false
+		}
+		end = close + 1
+	}
+	if end <= 0 {
+		return "", class, false
+	}
+	attr, ok = attrVariantSelector(class[:end])
+	if !ok {
+		return "", class, false
+	}
+	return attr, class[end+1:], true
 }
 
 func resolveOpacityDecl(core string) string {

@@ -94,10 +94,12 @@ the rules of untriggered blocks are purged like the rest),
   `ResolveJITUtility(class, prefix)` return a `*Rule` (`Selector`,
   `Declaration`, `Media`, `Prefix`). Responsive (`sm:` … `2xl:`), state
   (`hover:`, `group-hover:`, `focus:`, `focus-visible:`, `focus-within:`,
-  `active:`, `disabled:`) and `dark:` prefixes are supported; the JIT resolver
-  adds colour opacity (`bg-primary/20`), arbitrary values (`w-[320px]`,
-  `grid-cols-[240px_1fr]`, `bg-[#123456]`) and `aria-expanded:`,
-  `aria-selected:`, `aria-disabled:` and `data-[…]:` variants for those.
+  `active:`, `disabled:`), `dark:` and attribute prefixes are supported; the
+  attribute prefixes `aria-expanded:`, `aria-selected:`, `aria-disabled:` and
+  `data-[…]:` work with every utility (`data-[state=open]:block` matches
+  `[data-state=open]`). The JIT resolver adds colour opacity
+  (`bg-primary/20`) and arbitrary values (`w-[320px]`,
+  `grid-cols-[240px_1fr]`, `bg-[#123456]`).
 - `GenerateStaticUtilities() string`: a fixed set of layout, spacing and
   typography utilities for precompiled bundles.
 - `SemanticComponents []SemanticComponent` (`Name`, `Trigger`, `CSS`) and

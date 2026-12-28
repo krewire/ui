@@ -186,9 +186,10 @@ sizing (`w-*`, `h-*`, `size-*`, `max-w-*`, `min-*`), colour
 `lg:`, `xl:`, `2xl:`; state prefixes `hover:`, `group-hover:`, `focus:`,
 `focus-visible:`, `focus-within:`, `active:`, `disabled:`, `dark:`;
 arbitrary values (`w-[320px]`, `bg-[#123456]`, `grid-cols-[240px_1fr]`);
-colour opacity (`bg-primary/20`, `text-fg/60`); and, for opacity and
-arbitrary-value utilities only, `aria-expanded:`, `aria-selected:`,
-`aria-disabled:` and `data-[…]:` variants (`aria-expanded:bg-primary/20`).
+colour opacity (`bg-primary/20`, `text-fg/60`); and the attribute variants
+`aria-expanded:`, `aria-selected:`, `aria-disabled:` and `data-[…]:` on any
+utility (`aria-expanded:rotate-180`, `data-[state=open]:block`, which
+compiles to `.data-\[state\=open\]\:block[data-state=open]`).
 
 ### Application shell and widgets (`shell.css`)
 
