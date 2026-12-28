@@ -119,7 +119,7 @@ Inside a scope: `$el`, `$refs`, `$store`, `$dispatch(name, detail)`,
 | `animate:enter="classes"`, `animate:leave="classes"` | Classes applied during the transition (default `enter` / `leave`), with `animate:enter.from` / `.to` (default `enter-from` / `enter-to`, same for `leave`) |
 | `animate:enter.duration`, `animate:leave.duration`, `animate:duration` | Milliseconds (default 260) |
 | `animate:enter.delay`, `animate:leave.delay`, `animate:delay` | Milliseconds (default 0) |
-| `animate:onscroll="fade-in"`, `animate:reveal="…"` (or `data-reveal`, `data-onscroll`) | Reveal when the element enters the viewport; values `fade-in`, `zoom-in`, `slide-left`, `slide-right` |
+| `animate:onscroll="fade-in"`, `animate:reveal="…"` (or `reveal`, `data-reveal`, `data-onscroll`) | Reveal when the element enters the viewport; values `fade-in`, `zoom-in`, `slide-left`, `slide-right`. A bare `onscroll` attribute stays the native inline event handler; with a prefix, `kui-onscroll` also works |
 | `animate:threshold`, `animate:once="false"` | Intersection threshold (default 0.08); replay on every entry |
 | `animate:repeat="3"` (or `true`, `infinite`, `loop`, `always`) | Replay the reveal; `animate:repeat.delay` / `animate:repeat.interval` set the pause (default 1200 ms) |
 

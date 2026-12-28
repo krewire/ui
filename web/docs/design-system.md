@@ -224,9 +224,11 @@ Pointer-reactive `card`, `metric-card` and `stat-card` surfaces and the
   `pop-out`, `zoom-in-95`, `zoom-out-95`, `slide-in-from-top|bottom|left|right`,
   `slide-out-to-top|bottom|left|right`.
 - Scroll reveal: elements with `animate:onscroll`, `animate:reveal`,
-  `animate:repeat`, `data-reveal` or `data-onscroll` start hidden once the
-  runtime adds `html.reveal-ready`, and show with `reveal-in`. Values
-  `fade-in`, `zoom-in`, `slide-left` and `slide-right` pick the motion.
+  `animate:repeat`, `reveal`, `data-reveal` or `data-onscroll` start hidden
+  once the runtime adds `html.reveal-ready`, and show with `reveal-in`. Values
+  `fade-in`, `zoom-in`, `slide-left` and `slide-right` pick the motion. A bare
+  `onscroll` attribute is the native inline event handler and is not a reveal
+  alias.
 - Keyframes: `fade-in`, `fade-out`, `pop-in`, `pop-out`, `zoom-in`, `zoom-out`,
   `slide-in-*`, `slide-out-*`, `accordion-down`, `accordion-up`, `pulse`, `spin`.
 

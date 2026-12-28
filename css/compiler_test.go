@@ -176,3 +176,20 @@ func TestCompiler_CompletedUtilities(t *testing.T) {
 		}
 	}
 }
+
+func TestAnimations_NoBareOnscrollSelector(t *testing.T) {
+	for name, out := range map[string]string{
+		"default":  styles.CompileClasses([]string{"card"}),
+		"prefixed": styles.CompileClasses([]string{"card"}, styles.WithPrefix("kui-")),
+	} {
+		if strings.Contains(out, "[onscroll") || strings.Contains(out, "[kui-onscroll") {
+			t.Errorf("%s: a bare onscroll selector would hide elements with a native onscroll handler", name)
+		}
+	}
+	if !strings.Contains(styles.CompileClasses(nil), "[data-onscroll]") {
+		t.Error("expected the data-onscroll reveal selector")
+	}
+	if !strings.Contains(styles.CompileClasses(nil, styles.WithPrefix("kui-")), "[data-kui-onscroll]") {
+		t.Error("expected the prefixed data-kui-onscroll reveal selector")
+	}
+}

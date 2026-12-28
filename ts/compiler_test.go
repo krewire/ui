@@ -186,3 +186,30 @@ func TestScanDir_IncludesTypeScriptFiles(t *testing.T) {
 		t.Errorf("did not expect tokens from .json files, got %q", joined)
 	}
 }
+
+func TestReveal_BareOnscrollIsANativeHandler(t *testing.T) {
+	native := ts.Compile(`<div class="log" onscroll="handleScroll()">…</div>`)
+	if strings.Contains(native, "behaviors.reveal") {
+		t.Error("a native onscroll handler should not pull in the reveal behavior")
+	}
+
+	out := ts.Runtime()
+	if strings.Contains(out, "[data-' + P + 'onscroll], [' + P + 'onscroll]'") {
+		t.Error("the reveal selector should not match a bare onscroll attribute")
+	}
+	for _, want := range []string{"[data-' + P + 'onscroll]", "(P ? ', [' + P + 'onscroll]' : '')", "[' + P + 'reveal]"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in the reveal selector", want)
+		}
+	}
+
+	for _, src := range []string{`<p data-onscroll="fade-in">x</p>`, `<p reveal="zoom-in">x</p>`, `<p data-kui-onscroll="fade-in">x</p>`} {
+		opts := []ts.Option{}
+		if strings.Contains(src, "kui-") {
+			opts = append(opts, ts.WithPrefix("kui-"))
+		}
+		if !strings.Contains(ts.Compile(src, opts...), "behaviors.reveal") {
+			t.Errorf("expected the reveal behavior for %s", src)
+		}
+	}
+}

@@ -220,6 +220,7 @@ func (c *Compiler) renderAnimations() string {
 	css := applyPrefixSelectors(keyframesCSS, c.prefix)
 	if c.prefix != "" {
 		css = strings.ReplaceAll(css, "[data-reveal", "[data-"+c.prefix+"reveal")
+		css = strings.ReplaceAll(css, "[data-onscroll", "[data-"+c.prefix+"onscroll")
 		css = strings.ReplaceAll(css, "[reveal", "["+c.prefix+"reveal")
 	}
 	return css

@@ -1,5 +1,7 @@
   behaviors.reveal = function (scope) {
-    var selector = '[animate\\:onscroll], [animate\\:reveal], [animate\\:repeat], [data-' + P + 'reveal], [' + P + 'reveal], [data-' + P + 'onscroll], [' + P + 'onscroll]';
+    // A bare onscroll attribute is the native inline event handler, so the
+    // onscroll alias is only read as data-onscroll or with a prefix.
+    var selector = '[animate\\:onscroll], [animate\\:reveal], [animate\\:repeat], [data-' + P + 'reveal], [' + P + 'reveal], [data-' + P + 'onscroll]' + (P ? ', [' + P + 'onscroll]' : '');
     var items = qsa(scope, selector);
     if (!items.length) return;
     if (root.document && root.document.documentElement) {
