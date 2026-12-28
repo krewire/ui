@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"pkg.krewire.com/go/core/errors"
 	"github.com/krewire/ui/tui/term"
+	"pkg.krewire.com/go/core/errors"
 )
 
 func disclosureApp(buf *bytes.Buffer) *App {

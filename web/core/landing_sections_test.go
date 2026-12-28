@@ -15,8 +15,8 @@ import (
 	"unicode"
 
 	"github.com/krewire/ui/web/components"
-	"pkg.krewire.com/go/kiw"
 	"github.com/krewire/ui/web/widget"
+	"pkg.krewire.com/go/kiw"
 )
 
 func landingComponents(t *testing.T) []string {

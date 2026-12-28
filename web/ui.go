@@ -3,9 +3,9 @@
 package ui
 
 import (
-	"pkg.krewire.com/go/kiw"
 	"github.com/krewire/ui/css"
 	"github.com/krewire/ui/ts"
+	"pkg.krewire.com/go/kiw"
 )
 
 // .kiw template parser & diagnostics.

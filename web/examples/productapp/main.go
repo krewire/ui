@@ -33,8 +33,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/krewire/ui/web/components"
 	"github.com/krewire/ui/css"
+	"github.com/krewire/ui/web/components"
 )
 
 //go:embed site
