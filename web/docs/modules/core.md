@@ -62,10 +62,10 @@ import ui "github.com/krewire/ui/web/core"
   `Error`, each with a `…Content` companion; `CSSVars(defaults Palette)`.
   Empty fields fall back to `DefaultLightPalette` / `DefaultDarkPalette`.
 
-These Go palettes still use the previous navy/teal/red values (for example
-`Primary #39D353` on `Base1 #0B1F3B` in dark mode, `Accent #FF3B2E`) and differ
-from the Deep Carbon-Emerald tokens in `css/src/tokens.css`; see
-[design-system.md](../design-system.md#8-known-divergences).
+The default palettes mirror the Deep Carbon-Emerald tokens in
+`css/src/tokens.css` (`Base1` = `--bg`, `Base2` = `--bg-2`, `Base3` = `--bg-3`,
+`Ghost` and `Neutral` = `--bg-2`); `palette_test.go` checks that they stay in
+step.
 
 ### Component registry (`registry.go`, `components.go`, `components_css.go`)
 

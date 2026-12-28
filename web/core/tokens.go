@@ -12,9 +12,9 @@ const (
 	borderToken     = "1px solid var(--ui-border)"
 	borderThinToken = "1px solid var(--ui-border-subtle, var(--ui-border))"
 	// shadowToken, shadowSmallToken, and shadowMediumToken are soft elevation shadows.
-	shadowToken       = "0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05)"
-	shadowSmallToken  = "0 1px 2px 0 rgba(11, 31, 59, 0.05)"
-	shadowMediumToken = "0 4px 6px -1px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.04)"
+	shadowToken       = "0 1px 3px 0 rgba(9, 12, 10, 0.08), 0 1px 2px -1px rgba(9, 12, 10, 0.05)"
+	shadowSmallToken  = "0 1px 2px 0 rgba(9, 12, 10, 0.05)"
+	shadowMediumToken = "0 4px 6px -1px rgba(9, 12, 10, 0.08), 0 2px 4px -2px rgba(9, 12, 10, 0.04)"
 	// fontSansToken and fontMonoToken are the default font stacks.
 	fontSansToken = "Inter, system-ui, -apple-system, sans-serif"
 	fontMonoToken = "ui-monospace, SFMono-Regular, Menlo, monospace"

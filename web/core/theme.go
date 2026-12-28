@@ -107,12 +107,12 @@ func (t Theme) TailwindConfigScript() template.HTML {
       extend: {
         colors: {
           primary: 'var(--ui-primary, #39D353)',
-          'primary-content': 'var(--ui-primary-content, #0B1F3B)',
-          secondary: 'var(--ui-secondary, #00D1C1)',
-          'secondary-content': 'var(--ui-secondary-content, #0B1F3B)',
-          accent: 'var(--ui-accent, #FF3B2E)',
-          surface: 'var(--ui-surface, #f0ede5)',
-          muted: 'var(--ui-muted, #475569)',
+          'primary-content': 'var(--ui-primary-content, #06130B)',
+          secondary: 'var(--ui-secondary, #FFFFFF)',
+          'secondary-content': 'var(--ui-secondary-content, #111613)',
+          accent: 'var(--ui-accent, #15803D)',
+          surface: 'var(--ui-surface, #F6F8F7)',
+          muted: 'var(--ui-muted, #525B56)',
         }
       }
     }
