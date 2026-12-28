@@ -26,8 +26,8 @@
   ],
   "folding": {
     "markers": {
-      "start": "^\\s*(\\{#(if|each)\\b|<(?!/)[A-Za-z][^>]*[^/]>\\s*$|<!--)",
-      "end": "^\\s*(\\{/(if|each)\\}|</[A-Za-z]|-->)"
+      "start": "^\\s*(\\{#snippet\\b|<(?!/|else\\b|(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)\\b)[A-Za-z][^>]*[^/]>\\s*$|<!--(?!.*-->))",
+      "end": "^\\s*(\\{/snippet\\}|</[A-Za-z]|-->)"
     }
   },
   "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\s`~!@#%^&*()=+\\[{\\]}\\\\|;:'\",.<>/?]+)"
