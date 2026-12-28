@@ -253,7 +253,6 @@ palette and do not match it yet:
 - `web/core` `DefaultLightPalette` / `DefaultDarkPalette` (`#0B1F3B`,
   `#00D1C1`, `#FF3B2E`) and the colours in `Theme.TailwindConfigScript`.
 - `tui/term` `BrandCyan` (`#00D1C1`) and `BrandAccent` (`#FF3B2E`).
-- Fallback values inside `var(--x, …)` in several component styles, and
-  `.alert-error`, which is coloured with `--accent` (green in this theme).
+- Fallback values inside `var(--x, …)` in several component styles.
 - Dark-mode `--pop-border`, `--pop-border-thin`, `--scrollbar-track` and
   `--scrollbar-thumb` (slate values) and the navy-tinted light shadows.

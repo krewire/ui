@@ -65,12 +65,12 @@
   color: var(--fg, #1c1917);
 }
 .alert-error, .alert-danger {
-  border-left-color: var(--accent, #FF3B2E);
-  background-color: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.25);
-  color: #991b1b;
+  border-left-color: var(--error, #F43F5E);
+  background-color: color-mix(in srgb, var(--error, #F43F5E) 8%, transparent);
+  border-color: color-mix(in srgb, var(--error, #F43F5E) 26%, transparent);
+  color: var(--error, #F43F5E);
   box-shadow: var(--ui-shadow-sm);
 }
 .alert-error .alert-icon, .alert-danger .alert-icon {
-  color: #ef4444;
+  color: var(--error, #F43F5E);
 }

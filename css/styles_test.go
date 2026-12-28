@@ -143,3 +143,18 @@ func TestComponentBorderRadiusTokensAreUnified(t *testing.T) {
 		}
 	}
 }
+
+func TestAlertErrorUsesErrorToken(t *testing.T) {
+	out := styles.CompileClasses([]string{"alert", "alert-error"})
+	start := strings.Index(out, ".alert-error, .alert-danger {")
+	if start < 0 {
+		t.Fatal("expected the .alert-error rule")
+	}
+	rule := out[start : start+strings.Index(out[start:], "}")]
+	if strings.Contains(rule, "--accent") {
+		t.Errorf(".alert-error must not use the accent (green) token: %s", rule)
+	}
+	if !strings.Contains(rule, "color: var(--error") {
+		t.Errorf(".alert-error should be coloured with --error: %s", rule)
+	}
+}
