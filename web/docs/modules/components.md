@@ -1,40 +1,88 @@
 # `components` (`github.com/krewire/ui/web/components`)
 
-## Purpose & Design Role
+The Krewire UI component catalog: 108 single-file `.kiw` components embedded
+with `go:embed`, their metadata, starter packs, and a standalone renderer
+for `html/template`. It imports the standard library and
+`pkg.krewire.com/go/kiw`.
 
-`components` ships the canonical Krewire UI (kui) catalog of reusable `.kiw` single-file components as an embeddable Go module. Rather than forcing applications to copy-paste template files into their repository, `components` embeds all `*.kiw` component sources; their catalog metadata lives in `metadata.go`.
+## Catalog
 
-Downstream consumers—including `core` (`ui.ComponentsFS`), static-site generators (`web/ssg`), and the `krew` CLI (`krew ui vendor` / `krew add ui:<pack>`)—read component sources and dependency metadata directly from this package.
+| Category | Components |
+|---|---|
+| Atoms (15) | Avatar, Badge, Brand, Button, Code, CopyButton, Divider, Heading, Kbd, Link, Preloader, Progress, Spinner, StatusDot, Text |
+| Data Display (17) | Accordion, Card, CodeWindow, DataTable, DescriptionList, Ecosystem, Empty, Footer, List, LogViewer, Preview, Skeleton, Stat, Table, Tag, Terminal, Timeline |
+| Document (1) | Head |
+| Feedback (6) | Alert, Banner, Callout, ErrorState, Toast, Toaster |
+| Forms (14) | ButtonGroup, Checkbox, Checklist, Dropzone, Form, Input, OTPInput, PasswordInput, Radio, SearchInput, Select, Slider, Textarea, Toggle |
+| Layout (13) | AppShell, AuthCard, AuthLayout, Box, Container, Flex, Grid, HStack, PageHeader, Section, SplitPane, Stack, VStack |
+| Navigation (13) | Breadcrumb, BreadcrumbItem, Hamburger, LangSwitch, NavMenu, Navbar, Pagination, SideMenu, Sidebar, Tabs, ThemeSwitch, Wizard, WizardStep |
+| Overlays (10) | ActionMenu, Collapse, CommandPalette, Confirm, Dialog, Drawer, Dropdown, Modal, Popover, Tooltip |
+| Sections (19) | SectionButtons, SectionCarousel, SectionColumns, SectionCurtain, SectionDivider, SectionFAQ, SectionFeatureList, SectionFrame, SectionGroup, SectionImageList, SectionNav, SectionOrderForm, SectionQuote, SectionSpacer, SectionTabs, SectionTemplate, SectionTestimonials, SectionText, SectionTextImage |
 
-## Architectural Position
+Starter packs (`Packs()`):
 
-- **Layer**: Layer 2 (Modular Domain Libraries & Design System).
-- **Distribution Model**: Model C package distribution (`go:embed *.kiw`).
-- **Dependencies**: Go standard library only (`embed`, `encoding/json`, `fmt`, `sort`, `strings`). Zero external `require` directives in `components/go.mod`.
-- **Dependents**: `github.com/krewire/ui/core` re-exports `components.FS` as `ui.ComponentsFS`; `web/ssg` loads built-in `.kiw` tags from it.
+| Pack | Components |
+|---|---|
+| `base` | Container, Button, Card, Input |
+| `dashboard` | Table, Stat, Sidebar, Modal |
+| `landing` | the 19 `Section*` components |
+| `minimal` | Button, Card, Input |
 
-## Core Concepts & APIs
+Components with an inline `<script>`: SectionCarousel, SectionFAQ,
+SectionTabs. `krew ui info <Name>` (or `Lookup`) prints the props, defaults
+and preview of any component.
 
-### Embedded Filesystem & Registry
-- `FS` (`embed.FS`): Embeds every `*.kiw` file at the filesystem root.
-- `metadata.go`: Authored component metadata (category, description, preview) plus derived facts.
-- `Registry` (`map[string]ComponentMeta`): Package-level map initialized at startup from `components.json` (panics via `mustRegistry()` if the embedded manifest is malformed).
-- `Version() string`: Returns the component catalog format version (`"0.2.0"`).
+## API
 
-### Discovery & Lookup
-- `List() []string`: Returns a sorted slice of all component names in `Registry`.
-- `Get(name string) ([]byte, error)`: Reads raw `.kiw` template source for `name` (accepts `"Button"` or `"Button.kiw"`). Wraps `fs.ErrNotExist` when missing.
-- `Lookup(name string) (ComponentMeta, bool)`: Case-insensitive lookup (`"button"`, `"Button"`, `"Button.kiw"`) returning the `ComponentMeta` entry.
+### Files and metadata
 
-### Manifest, Packs & Dependency Resolution
-- `ComponentMeta`: Describes a single component (`Name`, `Category`, `Description`, `File`, `Props`, `Defaults`, `Dependencies`, `Styles`, `Script`, `Preview`). `Props`, `Defaults`, `Dependencies`, `Styles`, and `Script` are derived from the `.kiw` markup by `go generate ./components` (`internal/manifestgen`).
-- `Pack`: A curated starter bundle (`Name`, `Description`, `Components`) installed via `krew add ui:<name>`.
-- `Manifest`: Root decoded structure (`Schema`, `Version`, `Packs`, `Components`).
-- `LoadManifest() (*Manifest, error)`: Decodes `components.json` with `DisallowUnknownFields()` enabled.
-- `Packs() []Pack`: Returns all starter packs sorted by name.
-- `Resolve(refs ...string) ([]string, error)`: Expands component names and `"pack:<name>"` references into a sorted, deduplicated list of components including all transitive `Dependencies`.
+- `FS embed.FS`: every `*.kiw` file at the root of the FS.
+- `Get(name string) ([]byte, error)`: raw source for `"Button"` or
+  `"Button.kiw"`; the error wraps `fs.ErrNotExist`.
+- `List() []string`: sorted component names.
+- `Registry map[string]ComponentMeta`: built at init from `metadata.go`.
+- `Lookup(name string) (ComponentMeta, bool)`: case-insensitive (`"button"`,
+  `"Button"`, `"Button.kiw"`).
+- `ComponentMeta`: `Name`, `Category`, `Description`, `File`, `Props`,
+  `Defaults`, `Dependencies`, `Styles`, `Script`, `Preview`.
+- `Manifest` (`Schema`, `Version`, `Package PackageMeta`, `Packs`,
+  `Components`) and `LoadManifest() (*Manifest, error)`.
+- `PackageMeta`: `Name` (`@krewire/ui`), `Version`, `Description`, `Author`,
+  `License`, `Main`, `Styles`, `Dependencies`.
+- `Version() string`: catalog format version, `"0.2.0"`.
+- `ManifestFile = "components.json"`: kept for older tooling; there is no
+  `components.json` file, the catalog lives in `metadata.go`.
 
-## Realistic Usage Examples
+### Packs and dependency resolution
+
+- `Pack` (`Name`, `Description`, `Components`) and `Packs() []Pack`, sorted by
+  name.
+- `Resolve(refs ...string) ([]string, error)`: expands component names and
+  `"pack:<name>"` references into a sorted set including transitive
+  `Dependencies`.
+
+### Rendering
+
+- `NewRenderer(extra template.FuncMap) (*Renderer, error)`: parses every
+  component with `kiw.ParseKiw` and compiles it into one template set.
+  Helpers: `class` (`ClassHelper`), `component`, `dict`, `not`, `safeHTML`,
+  `raw`, `asset`, `assetLinks` (returns ""), `basePath`, `baseURL`, plus
+  `extra`.
+- `(*Renderer).Parse(name, body)`, `ParseLayoutPage(name, layoutBody, pageBody)`
+  (the page is defined as template `"content"`), `Funcs()`, and `Style(name)`
+  (the component's CSS).
+- `ClassHelper(args ...any) string`: the `class` helper; joins a base class,
+  `base-<value or default>` modifiers and trailing tokens.
+
+### Landing sections
+
+- `LandingCSS string`: shared stylesheet for the `landing` pack (page width,
+  font, spacing, background, width and `visibleOn`). Include it once per page
+  that uses a `Section*` component.
+- `LandingBreakpoint = 768`: the width at which `visibleOn="desktop"` shows
+  and `visibleOn="mobile"` hides (classes `vis-desktop` / `vis-mobile`).
+
+## Example
 
 ```go
 package main
@@ -47,38 +95,47 @@ import (
 )
 
 func main() {
-	// List all available components
-	names := components.List()
-	fmt.Printf("Catalog contains %d components\n", len(names))
+	fmt.Println(len(components.List()), components.Version())
 
-	// Case-insensitive metadata lookup
 	if meta, ok := components.Lookup("button"); ok {
-		fmt.Printf("%s (%s): props=%v\n", meta.Name, meta.Category, meta.Props)
+		fmt.Println(meta.Name, meta.Category, meta.Defaults)
 	}
 
-	// Resolve a starter pack plus an extra component with transitive deps
-	toInstall, err := components.Resolve("pack:landing", "Modal")
+	set, err := components.Resolve("pack:dashboard", "Modal")
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println("Resolved set:", toInstall)
-
-	// Read raw .kiw source
-	src, err := components.Get("Button")
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(string(src[:min(len(src), 80)]))
+	fmt.Println(set)
 }
 ```
 
-## Verification
+Output:
 
-Run from `https://github.com/krewire/ui/tree/main/components` (or repository root via `go.work`):
+```text
+108 0.2.0
+Button Atoms map[size:md variant:primary]
+[Modal SideMenu Sidebar Stat Table]
+```
+
+## Maintaining the catalog
+
+- Add `<Name>.kiw` and an entry in `metadata.go` with name, category,
+  description and preview. `TestManifestInSync` fails until the derived
+  fields (`Props`, `Defaults`, `Dependencies`, `Styles`, `Script`) match what
+  `internal/analyze` derives from the markup; copy the values from the test
+  output.
+- `go generate ./components` runs `internal/manifestgen`, which still reads
+  and writes `components.json` and fails because that file no longer exists.
+
+## Tests
 
 ```bash
-gofmt -l .
-go vet ./...
-go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd web
+go test ./components/...
 ```
+
+`contract_test.go` (registry and FS agree, allowed template helpers, nested
+components are registered, no external imports), `manifest_test.go`
+(derived metadata, schema, packs, `Resolve`), `conformance_test.go`
+(accessibility and adversarial input), `render_test.go`, `landing_test.go`
+and `components_test.go`.

@@ -1,108 +1,256 @@
-# Krewire UI Design System Specification
+# Krewire UI Design System
 
-The **Krewire UI Design System (`kui`)** is a universal, zero-dependency, accessible UI and Frontend Design System designed for **any web application, static site, documentation portal, SaaS dashboard, auth flow, or marketing landing page** — inside and beyond the [Krewire](https://krewire.com) ecosystem.
+The visual language shared by the `.kiw` components, KrewireCSS and the
+prebuilt `dist/krewire.css`. Every value below is read from
+`css/src/tokens.css` (or the file named next to it); the Go API exposes the
+same values as `styles.LightTheme` and `styles.DarkTheme`, which are parsed
+from that stylesheet at init.
 
-> **Single Source of Truth**: This document (`ui/docs/design-system.md`) is the canonical specification for Krewire UI visual design, tokens, classes, interactive physics, and `.kiw` component ergonomics.
+## 1. Principles
 
----
+1. **Tokens first.** Brand colour, radius, surfaces and motion are CSS custom
+   properties on `:root`. Override them on `:root` or on any container instead
+   of copying the stylesheet.
+2. **Classes over custom CSS.** Components and pages are assembled from
+   semantic classes (`btn`, `card`, `badge`, `alert`, …) and utilities
+   (`flex`, `gap-4`, `text-muted`, …).
+3. **Prefix-free by default.** Class names and runtime attributes have no
+   prefix (`styles.DefaultPrefix == ""`, `ts.DefaultPrefix == ""`). Pass
+   `styles.WithPrefix("kui-")` and `ts.WithPrefix("kui-")` to emit
+   `kui-btn`, `data-kui-toggle` and so on.
+4. **Cascade layers.** Output is ordered `@layer base, components, utilities;`
+   so Tailwind CSS (or your own utilities) override components without
+   `!important`. `styles.WithTailwindCompat(true)` emits only tokens and
+   components, leaving `base` and `utilities` to Tailwind.
+5. **One theme, two modes.** Light values live on `:root`; dark values on
+   `[data-theme="dark"]`, `html.dark` and `.dark`.
 
-## 1. Design Philosophy
+## 2. Colour: Deep Carbon-Emerald
 
-1. **Universal UI & Frontend Framework First**:
-   Developers and teams must be able to assemble complete interfaces out of the box using canonical `kui-*` utilities, semantic classes, and composable `.kiw` components (`<Navbar>`, `<AppShell>`, `<Card>`, `<Button>`, `<Input>`, `<Table>`, `<Modal>`, `<Alert>`, `<Tabs>`, etc.) without writing custom stylesheets or inventing app-local prefixes (such as `kc-*`, `auth-*`, `console-*`).
+Carbon neutrals with an emerald brand colour; the light theme is pure white
+and near-black ink, the dark theme is deep carbon.
 
-2. **Customizable by Tokens, Never Duplicated by Copies**:
-   Override visual identity (brand colors, corner radii, surface contrast, glow intensity) via `:root` / container CSS custom properties (`--primary`, `--secondary`, `--bg`, `--fg`, `--ui-radius*`). Never fork or copy `krewire.css` or `krewire.js` into consumer apps or documentation engines (`go/web/docs`).
+### Surfaces and text
 
-3. **Own Your Components (Copy-and-Own Model + Embedded Catalog)**:
-   Use built-in `.kiw` components directly through `krew` / `github.com/krewire/ui/web/components` or eject them into `components/` (`components/.kui-lock.json`) when domain customization is needed.
-
-4. **TypeScript-Authored Interactive Runtime, Zero App Toolchain Overhead**:
-   Interactive behaviors (`data-kui-*`) and visual micro-physics are authored in TypeScript in `ts/ui/runtime` (`@krewire/ui-runtime`) and embedded/tree-shaken by **KrewireTS** (`github.com/krewire/ui/ts`). Downstream Go builds compile `.ts` inputs directly to `.js` during `krew build` under `CGO_ENABLED=0` with zero Node.js requirement in production.
-
-5. **Futuristic Glassmorphic HUD Aesthetic (Single Default Theme)**:
-   Futuristic luminosity, subtle HUD grid backdrops, frosted glass surfaces (`backdrop-filter: blur(...)`), cyber-teal framing borders, and interactive pointer physics apply directly to the canonical design system across light and dark modes — never fragmented into separate "theme variant" classes.
-
----
-
-## 2. Canonical Color System & Surface Hierarchy
-
-All variants preserve Krewire's canonical 5-color identity across both Dark HUD and Light surfaces:
-
-| Role | CSS Custom Property | Value (Light) | Value (Dark) |
-|---|---|---|---|
-| **Primary (Signal Green)** | `--primary` | `#39D353` | `#39D353` |
-| Primary Content Ink | `--primary-content` | `#0B1F3B` | `#0B1F3B` |
-| Primary Hover | `--primary-hover` | `#2ecc50` | `#5eed75` |
-| Primary Glow | `--kui-glow-primary` | `0 0 22px rgba(57, 211, 83, 0.24)` | `0 0 26px rgba(57, 211, 83, 0.34)` |
-| **Secondary (Cyber Teal)** | `--secondary` | `#00D1C1` | `#00D1C1` |
-| Secondary Content Ink | `--secondary-content` | `#0B1F3B` | `#0B1F3B` |
-| Secondary Glow | `--kui-glow-secondary` | `0 0 24px rgba(0, 209, 193, 0.20)` | `0 0 26px rgba(0, 209, 193, 0.28)` |
-| **Accent / Error (Krewire Red)** | `--accent` / `--error` | `#FF3B2E` | `#FF5C52` |
-| Warning | `--warning` | `#f59e0b` | `#fbbf24` |
-| Success | `--success` | `#39D353` | `#39D353` |
-| Info | `--info` | `#00D1C1` | `#00D1C1` |
-| **Surface Base 1** | `--bg` | `#FAF8F4` | `#0B1F3B` |
-| **Surface Base 2** | `--bg-2` | `#F6F8F7` | `#101512` |
-| **Surface Base 3** | `--bg-3` | `#E8E2D5` | `#112646` |
-| **Glass Surface** | `--surface-glass` | `rgba(255, 255, 255, 0.78)` | `rgba(11, 31, 59, 0.72)` |
-| **Foreground Text** | `--fg` | `#0B1F3B` | `#FAF8F4` |
-| **Muted Text** | `--fg-muted` | `#57677d` | `#9ab0ce` |
-
----
-
-## 3. Typography & Spacing Scale
-
-- **Sans**: `Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
-- **Display**: `Outfit, Inter, system-ui, sans-serif`
-- **Mono**: `'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
-
-| Text Token | Size | Recommended Use |
+| Token | Light | Dark |
 |---|---|---|
-| `--ui-text-2xs` | `0.625rem` (`10px`) | Badges, tags, micro-labels |
-| `--ui-text-xs` | `0.6875rem` (`11px`) | Inline code, hints, metadata |
-| `--ui-text-sm` | `0.8125rem` (`13px`) | Table cells, compact UI, captions |
-| `--ui-text-base` | `0.90625rem` (`14.5px`) | Body copy, form inputs |
-| `--ui-text-lg` | `1.0625rem` (`17px`) | Card titles, subheadings |
-| `--ui-text-xl` .. `5xl` | `1.25rem` .. `3rem` | Section headings and display heroes |
+| `--bg` | `#FFFFFF` | `#090C0A` |
+| `--bg-2` | `#F6F8F7` | `#101512` |
+| `--bg-3` | `#ECEFEE` | `#171E1A` |
+| `--bg-subtle` | `rgba(17, 22, 19, 0.035)` | `rgba(242, 245, 243, 0.04)` |
+| `--surface` | `#FFFFFF` | `#111714` |
+| `--surface-muted` | `#F6F8F7` | `#171E1A` |
+| `--fg` | `#111613` | `#F2F5F3` |
+| `--fg-muted` | `#525B56` | `#93A098` |
+| `--fg-subtle` | `#78827C` | `#647169` |
+| `--border` | `#E2E7E4` | `#202924` |
+| `--border-subtle` | `#EDF1EE` | `#161D19` |
+| `--border-focus` | `#39D353` | `#39D353` |
 
-- **Spacing Grid**: 4px/8px progression (`--ui-space-1: 4px` through `--ui-space-16: 64px`).
-- **Corner Radii** (aligned across `go/ui/styles/compiler.go`, `krewire.css`, and `tokens.go`):
-  - `--ui-radius-xs: 4px`
-  - `--ui-radius-sm: 6px`
-  - `--ui-radius: 10px`
-  - `--ui-radius-md: 12px`
-  - `--ui-radius-lg: 14px`
-  - `--ui-radius-round: 9999px`
+### Brand and semantic colours
 
----
+| Token | Light | Dark |
+|---|---|---|
+| `--primary` | `#39D353` | `#39D353` |
+| `--primary-content` | `#06130B` | `#06130B` |
+| `--primary-hover` | `#2FC449` | `#4CE066` |
+| `--primary-active` | `#26A93E` | `#39D353` |
+| `--primary-subtle` | `rgba(57, 211, 83, 0.12)` | `rgba(57, 211, 83, 0.16)` |
+| `--secondary` | `#FFFFFF` | `#121915` |
+| `--secondary-content` | `#111613` | `#F2F5F3` |
+| `--secondary-hover` | `#ECFDF0` | `#18261E` |
+| `--accent` | `#15803D` | `#22C55E` |
+| `--accent-content` | `#FFFFFF` | `#06130B` |
+| `--accent-hover` | `#166534` | `#16A34A` |
+| `--success` / `--success-content` | `#22C55E` / `#052E16` | `#39D353` / `#06130B` |
+| `--info` / `--info-content` | `#0EA5E9` / `#FFFFFF` | `#38BDF8` / `#082F49` |
+| `--warning` / `--warning-content` | `#F59E0B` / `#1C1917` | `#FBBF24` / `#1C1917` |
+| `--error` / `--error-content` | `#F43F5E` / `#FFFFFF` | `#FB7185` / `#1F0A10` |
 
-## 4. Class Naming, Prefix Standard & Unified Stylesheets
+### Glass surfaces
 
-- **Prefix-Free Default & Optional `kui-*` Namespace**: Canonical classes default to **prefix-free** (`styles.prefix: ""` in `krewire.yaml` — `btn`, `btn-primary`, `card`, `badge`, `app-shell-v2`, `flex`, `p-4`) across **101 `.kiw` components** (including `AppShell`, `PageHeader`, `AuthLayout`, `AuthCard`, `OTPInput`, `PasswordInput`, `CommandPalette`, `SplitPane`, `DataTable`, `DescriptionList`, `LogViewer`, `StatusDot`, `ErrorState`, `Toaster`, `Dropzone`, `CopyButton`). Projects needing extra isolation may opt into `styles.prefix: "kui-"`.
-- **Native CSS Cascade Layers & Tailwind CSS Compatibility**: `go/ui/styles` wraps emitted CSS in `@layer base, components, utilities;` so Tailwind CSS v3/v4 utilities override Krewire components cleanly without `!important`. Setting `styles.tailwind: "auto"` (default) enables `styles.WithTailwindCompat(true)` when `styles.DetectTailwind(dir)` detects `tailwind.config.*` or `@import "tailwindcss"`, emitting design tokens and `@layer components` only.
-- **Modular SRP Architecture (`go/ui/styles/`)**: Separated into focused single-responsibility files: `styles.go` (bundle assembly), `compiler.go` (JIT orchestration), `tailwind.go` (`DetectTailwind`), `generator.go` (base utility resolution), `generator_extended.go` (arbitrary `[...]` values & extended utilities), `prefix.go` (`pairKuiSelectors`), and `framework.css` (universal component rules).
-- **Modular SRP Architecture (`go/ui/ts/`)**: Go-First TypeScript transpiler split into `transpile_lex.go` (lexer & template literal scanning), `transpile.go` (parser & type stripping), and `transpile_emit.go` (import, enum, var-list, and parameter emission), alongside `behaviors.go` (runtime behaviors).
-- **Extended & Arbitrary Utilities**: Supports arbitrary bracket values (`text-[11px]`, `min-h-[44px]`, `bg-[#0B1F3B]`, `grid-cols-[240px_1fr]`), gradients, `line-clamp-*`, `sr-only`, `tabular-nums`, `group-hover:*`, and `dark:*-dark` tokens.
-- **Unified Asset Bundle**:
-  - `assets/krewire.css` (generated from `go/ui/styles`, the single unified stylesheet containing base tokens, HUD resets, semantic components, JIT utilities, reader/docs layouts, and framework shell styles).
-  - `assets/krewire.js` (generated from `go/ui/ts` + `@krewire/ui-runtime` FX/reader/`toast`/`command-palette`/`password-toggle` behaviors + compiled project `.ts` scripts).
-- Both standalone SSG sites, Go web apps, and `book`/`docs` sites consume the exact same `krewire.css` + `krewire.js` assets.
+| Token | Light | Dark |
+|---|---|---|
+| `--surface-glass` | `rgba(255, 255, 255, 0.72)` | `rgba(16, 21, 18, 0.68)` |
+| `--surface-glass-strong` | `rgba(255, 255, 255, 0.86)` | `rgba(16, 21, 18, 0.84)` |
+| `--surface-glass-subtle` | `rgba(246, 248, 247, 0.56)` | `rgba(16, 21, 18, 0.46)` |
+| `--border-glass` | `rgba(17, 22, 19, 0.08)` | `rgba(242, 245, 243, 0.10)` |
+| `--glass-blur` / `-sm` / `-lg` | `16px` / `10px` / `24px` | `18px` / `12px` / `28px` |
 
----
+### Aliases
 
-## 5. Interactive HUD Visual Physics (`@krewire/ui-runtime`)
+The stylesheet also defines aliases so older markup and other naming schemes
+resolve to the same values: `--ui-bg`, `--ui-fg`, `--ui-primary`, … (`--ui-*`
+for each colour above), `--base-1` … `--base-3` and their `-content`,
+`--neutral`, `--ghost`, `--text`, `--text-muted`, and the brand palette names
+`--accent-green`, `--accent-cyan`, `--accent-red`, `--accent-yellow`,
+`--accent-purple` (green shades, rose, amber, darker green in this theme).
 
-- **Pointer Spotlight & 3D Micro-Tilt**: Cards track bounded pointer coordinates (`--mx`, `--my`) and micro-tilt (`--rx`, `--ry`, capped cleanly by `computeCardPointerMetrics`) with subtle cyan/emerald rim luminescence on `:hover`.
-- **Magnetic Actions & Tactile Pulse**: Primary/secondary action buttons compute subtle magnetic vector offsets (`--mag-x`, `--mag-y`), sheen sweep highlights, and click pulse rings (`data-kui-pulse="1"`).
-- **Scroll-Aware Frosted Headers**: Headers transition seamlessly (`data-kui-scrolled="true"`) when scrolled past 12px.
-- **Telemetry Count-Up**: Metrics tagged with `data-kui-count` animate smoothly via `easeOutCubic` on intersection.
-- **Reader & Docs Enhancements**: Built-in `behaviors.reader` provides collapsible sidebar TOCs, `/` search filtering, code-block copy buttons, reading progress bars, learning streaks, and "On This Page" scrollspy without inline `<script>` tags.
+## 3. Typography
 
----
+| Token | Value |
+|---|---|
+| `--ui-font-sans` | `'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif` |
+| `--ui-font-display` | `'Outfit', 'Inter', system-ui, sans-serif` |
+| `--ui-font-mono` | `'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` |
 
-## 6. Accessibility & Motion Discipline
+| Size token | Value |
+|---|---|
+| `--ui-text-2xs` | `0.625rem` (10px) |
+| `--ui-text-xs` | `0.6875rem` (11px) |
+| `--ui-text-sm` | `0.8125rem` (13px) |
+| `--ui-text-base` | `0.90625rem` (14.5px) |
+| `--ui-text-md` | `1rem` (16px) |
+| `--ui-text-lg` | `1.0625rem` (17px) |
+| `--ui-text-xl` … `--ui-text-5xl` | `1.25rem`, `1.5rem`, `1.875rem`, `2.25rem`, `3rem` |
 
-- **Focus Visibility**: All interactive controls preserve crisp `:focus-visible` outlines (`outline: 2px solid var(--primary); outline-offset: 2px`).
-- **Keyboard Operability**: Dialogs/Modals/Drawers close on `Escape`; reader search focuses with `/`; buttons, checkboxes, radios, tabs, and accordions carry semantic roles and ARIA state (`aria-expanded`, `aria-selected`, `aria-pressed`).
-- **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` disables ambient transforms/transitions, and `initVisualEffects()` skips pointer tilt/magnetic loops and count-up timers automatically.
+Line height `--ui-leading-none|tight|snug|normal|relaxed|loose`, letter
+spacing `--ui-tracking-tighter|tight|normal|wide|wider|widest`, and weights
+`--ui-font-normal|medium|semibold|bold|extrabold|black` (400 to 900).
+
+## 4. Spacing, layout and shape
+
+- Spacing on a 4px grid: `--ui-space-0`, `-1` (4px), `-1-5`, `-2`, `-2-5`,
+  `-3`, `-3-5`, `-4` (16px), `-5`, `-6`, `-8`, `-10`, `-12`, `-14`, `-16`,
+  `-20`, `-24` (96px).
+- Page width `--ui-max-width: 82.5rem`; gutters
+  `--ui-container-px-sm|md|lg|xl|2xl` (1rem to 3rem); section padding
+  `--ui-section-py-sm|md|lg|xl` (2.25rem to 5.5rem).
+- Radius: `--ui-radius-xs: 4px`, `--ui-radius-sm: 6px`, `--ui-radius: 8px`,
+  `--ui-radius-md: 10px`, `--ui-radius-lg: 12px`, `--ui-radius-xl: 16px`,
+  `--ui-radius-round: 9999px` (short aliases `--radius-*`). Buttons derive
+  their radius from their height with `--ui-radius-ratio: 0.24`.
+- Elevation: `--shadow-sm`, `--shadow`, `--shadow-md`, `--shadow-lg`,
+  `--shadow-xl` (and `--ui-shadow-*`), redefined for dark mode.
+
+## 5. Motion, focus and stacking
+
+- Durations `--ui-duration-fast: 120ms`, `--ui-duration-normal: 180ms`,
+  `--ui-duration-slow: 280ms`; easing `--ui-ease-default`
+  (`cubic-bezier(0.16, 1, 0.3, 1)`) and `--ui-ease-standard`.
+- Focus ring `--ui-focus-ring: 2px solid var(--primary)` with
+  `--ui-focus-ring-offset: 2px`, applied through `:focus-visible`
+  (`css/src/base.css`).
+- `prefers-reduced-motion: reduce` disables transitions and reveal motion
+  (`animations.css`, `effects.css`, `keyframes.css`, `resets.css`), and the
+  runtime shows enter/leave and reveal targets without transitions, skips
+  count-up animation, and drops card tilt, magnetic offsets and click pulses.
+- Z-index scale `--ui-z-hide` (-1) … `--ui-z-dropdown` (1000),
+  `--ui-z-sticky`, `--ui-z-drawer-backdrop`, `--ui-z-drawer`,
+  `--ui-z-modal-backdrop`, `--ui-z-modal`, `--ui-z-popover`,
+  `--ui-z-tooltip`, `--ui-z-toast` (1600).
+
+## 6. Class inventory
+
+### Semantic components (`css/src/semantic/*.css`, also in `components.css`)
+
+| Trigger | Classes |
+|---|---|
+| `btn` | `btn`; sizes `btn-xs`, `btn-sm`, `btn-md`, `btn-lg`, `btn-xl`; variants `btn-primary`, `btn-secondary`, `btn-accent`, `btn-info`, `btn-success`, `btn-warning`, `btn-error` (alias `btn-danger`), `btn-neutral`, `btn-muted`, `btn-outline`, `btn-ghost`, `btn-disabled`; special `btn-sso`, `btn-logout` |
+| `badge` | `badge`, `badge-dot`; `badge-primary`, `badge-secondary`, `badge-accent`, `badge-success`, `badge-info`, `badge-warning`, `badge-error`, `badge-neutral`, `badge-muted`; colour names `badge-green`, `badge-cyan`, `badge-red`, `badge-yellow`, `badge-purple`, `badge-gray` |
+| `card` | `card`, `card-head`, `card-header`, `card-titles`, `card-title`, `card-subtitle`, `card-badge`, `card-body`, `card-clickable`, `card-featured` |
+| `alert` | `alert`, `alert-icon`, `alert-content`, `alert-title`, `alert-message`, `alert-close`; `alert-info`, `alert-success`, `alert-warning`, `alert-error` |
+| `form` | `form-group`, `field-input`, `field-required`, `form-hint`, `form-error` |
+| `table` | `table-wrapper` |
+| `navbar` | `navbar`, `navbar-brand-slot`, `navbar-actions`, `navbar-hamburger`, `navbar-github`, `nav-menu` |
+| `drawer` | `drawer`, `drawer-backdrop`, `drawer-panel`, `drawer-head`, `drawer-title`, `drawer-close`, `drawer-body`, `mobile-nav-items` |
+| `brand` | `brand`, `brand-icon`, `brand-name` |
+| `code-inline` | `code-inline` |
+| `theme-switch` | `theme-switch` |
+| `app-shell` | `app-shell`, `app-sidebar-wrap`, `app-sidebar`, `app-sidebar-close`, `app-main`, `sidebar-overlay`, `sidebar-heading`, `sidebar-link`, `nav-link` |
+| `top-bar` | `brand-badge`, `brand-icon-box`, `metric-card` |
+
+The "trigger" is the class that makes `styles.Compiler` include the block when
+it purges (`styles.SemanticComponents`).
+
+### Layout (`layout.css`)
+
+`container`, `container-fluid`, `flex`, `flex-col`, `flex-wrap`, `flex-1`,
+`grid`, `grid-1` … `grid-6`, `hstack`, `vstack`, `items-start|center|end`,
+`justify-start|center|end|between`, `section-py`, `section-py-sm`,
+`section-py-lg`, `bg-grid`, `bg-dots`, `hidden`, `block`, `inline-block`,
+`inline-flex`, `shrink-0`.
+
+### Utilities (`utilities.css` and the JIT generator)
+
+About 460 static utilities: spacing (`p-*`, `px-*`, `m-*`, `gap-*`, …),
+sizing (`w-*`, `h-*`, `size-*`, `max-w-*`, `min-*`), colour
+(`bg-bg`, `bg-surface`, `bg-primary`, `bg-glass`, `text-fg`, `text-muted`,
+`text-primary`, `border-border`, `border-primary`, …), type (`text-xs` …
+`text-5xl`, `font-*`, `tracking-*`, `leading-*`), effects (`rounded-*`,
+`shadow-*`, `ring-*`, `opacity-*`, `backdrop-blur-*`) and position
+(`absolute`, `relative`, `sticky`, `inset-*`, `z-*`).
+
+`styles.Compiler` resolves more on demand: responsive prefixes `sm:`, `md:`,
+`lg:`, `xl:`, `2xl:`; state prefixes `hover:`, `group-hover:`, `focus:`,
+`focus-visible:`, `focus-within:`, `active:`, `disabled:`, `dark:`;
+arbitrary values (`w-[320px]`, `bg-[#123456]`, `grid-cols-[240px_1fr]`);
+colour opacity (`bg-primary/20`, `text-fg/60`); and, for opacity and
+arbitrary-value utilities only, `aria-expanded:`, `aria-selected:`,
+`aria-disabled:` and `data-[…]:` variants (`aria-expanded:bg-primary/20`).
+
+### Application shell and widgets (`shell.css`)
+
+`app-shell-v2`, `app-topbar`, `app-body`, `app-body-sidebar`, `app-sidebar-nav`,
+`app-sidebar-section`, `app-sidebar-link`, `app-content`, `page-header`
+(`-title`, `-subtitle`, `-actions`), `auth-layout`, `auth-card`, `split-pane`,
+`scroll-area`, `data-table`, `data-table-wrap`, `dl`, `log-viewer`,
+`status-dot` (`-info`, `-warning`, `-error`, `-muted`), `error-state`,
+`dropzone`, `otp-group`, `otp-digit`, `password-wrap`, `password-toggle`,
+`copy-btn`, `command-backdrop`, `command-dialog`, `command-input`,
+`command-list`, `command-item`, `toaster`, `toast-item` (`-info`, `-success`,
+`-warning`, `-error`), `metric-grid`, `hero`, `eyebrow`, `footer`,
+`footer-inner`.
+
+### Reader and learning layouts (`reader.css`)
+
+Documentation and course pages: `layout`, `chapter`, `crumbs`, `toc-*`,
+`code-block-wrapper`, `code-copy-btn`, `chapter-card` (`-head`, `-num`,
+`-title`, `-desc`, `-list`), `learning-guide` (`-head`, `-body`, `-meta`),
+`learning-progress` (`-head`, `-title`, `-stats`, `-bar`, `-fill`, `-resume`),
+`learning-chapter-footer`, `learning-complete-btn`.
+
+### Effects (`effects.css`)
+
+Pointer-reactive `card`, `metric-card` and `stat-card` surfaces and the
+`preloader` family (`preloader-core`, `-ring`, `-orbit`, `-bar`,
+`-bar-fill`, `-pct`, `-status`, …).
+
+### Motion classes (`keyframes.css`, `animations.css`)
+
+- Enter/leave: `enter`, `enter-from`, `enter-to`, `leave`, `leave-from`,
+  `leave-to` (used by `animate:enter` / `animate:leave`).
+- shadcn-style: `animate-in`, `animate-out`, `fade-in`, `fade-out`, `pop-in`,
+  `pop-out`, `zoom-in-95`, `zoom-out-95`, `slide-in-from-top|bottom|left|right`,
+  `slide-out-to-top|bottom|left|right`.
+- Scroll reveal: elements with `animate:onscroll`, `animate:reveal`,
+  `animate:repeat`, `data-reveal` or `data-onscroll` start hidden once the
+  runtime adds `html.reveal-ready`, and show with `reveal-in`. Values
+  `fade-in`, `zoom-in`, `slide-left` and `slide-right` pick the motion.
+- Keyframes: `fade-in`, `fade-out`, `pop-in`, `pop-out`, `zoom-in`, `zoom-out`,
+  `slide-in-*`, `slide-out-*`, `accordion-down`, `accordion-up`, `pulse`, `spin`.
+
+## 7. Runtime hooks
+
+KrewireTS reads `data-*` and `animate:*` attributes and sets a few
+custom properties for visual effects: `--mx`/`--my` and `--rx`/`--ry` on
+pointer-tracked surfaces (`card`, `metric-card`, `stat`, `stat-card`,
+`chapter-card`, `learning-guide`, `glow-card`, `[data-fx="spotlight"]`), `--mag-x`/`--mag-y` and `--btn-mx`/`--btn-my` on
+magnetic buttons (`btn-primary`, `btn-secondary`, `btn-sso`,
+`[data-fx="magnetic"]`), `data-scrolled="true"` on `header.navbar` / `header.top-bar`
+after scrolling, `data-pulse` on clicked buttons, and count-up animation for
+`data-count`. See [the KrewireTS reference](../../ts/docs/index.md).
+
+## 8. Known divergences
+
+The Deep Carbon-Emerald values above are the source of truth in
+`css/src/tokens.css`. These places still carry the previous navy/teal/red
+palette and do not match it yet:
+
+- `web/core` `DefaultLightPalette` / `DefaultDarkPalette` (`#0B1F3B`,
+  `#00D1C1`, `#FF3B2E`) and the colours in `Theme.TailwindConfigScript`.
+- `tui/term` `BrandCyan` (`#00D1C1`) and `BrandAccent` (`#FF3B2E`).
+- Fallback values inside `var(--x, …)` in several component styles, and
+  `.alert-error`, which is coloured with `--accent` (green in this theme).
+- Dark-mode `--pop-border`, `--pop-border-thin`, `--scrollbar-track` and
+  `--scrollbar-thumb` (slate values) and the navy-tinted light shadows.

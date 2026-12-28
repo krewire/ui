@@ -1,4 +1,4 @@
-# `node` (`github.com/krewire/ui/node`)
+# `node` (`github.com/krewire/ui/web/node`)
 
 ## Purpose & Design Role
 
@@ -6,11 +6,9 @@
 
 Security and composability are built into the core primitives: text nodes are HTML-escaped by default, attribute keys are sanitized, URL attributes (`href`, `src`, `action`, `formaction`, `poster`, `data`) are validated through `SafeURL` to block `javascript:` / `vbscript:` / `data:` injection, and `context.Context` carries cancellation checks and named `SlotMap` overrides down the tree.
 
-## Architectural Position
+## Dependencies
 
-- **Layer**: Layer 2 (Modular Domain Libraries & Design System).
-- **Distribution Model**: Model C leaf package.
-- **Dependencies**: Go standard library only (`bytes`, `context`, `fmt`, `html/template`, `io`, `sort`, `strings`, `sync`, `unicode`). Enforced as a strict leaf module by `core/architecture_test.go`.
+- **Dependencies**: Go standard library only (`bytes`, `context`, `fmt`, `html/template`, `io`, `sort`, `strings`, `sync`). `web/core/architecture_test.go` forbids imports of any `github.com/krewire/ui/...` package.
 - **Dependents**: `core` (`RegisterNode` bridges `node.Node` into `ui.Registry`).
 
 ## Core Concepts & APIs
@@ -37,7 +35,7 @@ Security and composability are built into the core primitives: text nodes are HT
 
 ### Named Slots & Go ↔ `.kiw` Interop (`slot.go`, `dsl_adapter.go`)
 - `SlotMap` (`map[string]Node`), `Slot(name string, fallback ...Node) Node`, `WithSlots(child Node, slots SlotMap) Node`, `ContextWithSlots`, `SlotsFromContext`: Context-propagated named slot outlets with fallback content.
-- `Kiw(name string, props map[string]any, children ...Node) Node`: Embeds a `.kiw` component inside a Go `Node` tree, resolved via `RegisterKiwComponent` or `SetKiwFallbackResolver` (falling back gracefully to a `data-kui-component` placeholder if unregistered).
+- `Kiw(name string, props map[string]any, children ...Node) Node`: Embeds a `.kiw` component inside a Go `Node` tree, resolved via `RegisterKiwComponent` or `SetKiwFallbackResolver` (when neither resolves it, it renders a placeholder element with `class="component-unresolved"`, `data-component="<name>"` and one `data-prop-<key>` attribute per prop). `Dynamic(name, fallbackName string, props map[string]any, children ...Node) Node` picks the component at runtime and uses `fallbackName` when `name` is empty. `web/core`'s `Registry.BridgeToNode()` registers every registry component here.
 
 ## Realistic Usage Examples
 
@@ -49,7 +47,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/ui/node"
+	"github.com/krewire/ui/web/node"
 )
 
 func main() {
@@ -73,13 +71,9 @@ func main() {
 }
 ```
 
-## Verification
-
-Run from `https://github.com/krewire/ui/tree/main/node`:
+## Tests
 
 ```bash
-gofmt -l .
-go vet ./...
-go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd web
+go test ./node/...
 ```

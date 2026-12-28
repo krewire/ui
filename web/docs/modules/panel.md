@@ -1,14 +1,12 @@
-# `panel` (`github.com/krewire/ui/panel`)
+# `panel` (`github.com/krewire/ui/web/panel`)
 
 ## Purpose & Design Role
 
 `panel` provides higher-level administrative UI containers—`Panel`, `Stat`, and `Dashboard`—built on top of `widget.Widget`. It is designed for operational consoles, developer dashboards, and admin views that need structured cards with header actions, KPI metric tiles with trend indicators, and responsive multi-column dashboard layouts.
 
-## Architectural Position
+## Dependencies
 
-- **Layer**: Layer 2 (Modular Domain Libraries & Design System).
-- **Distribution Model**: Model C package distribution.
-- **Dependencies**: Imports `github.com/krewire/ui/widget` and the Go standard library (`fmt`, `html/template`, `strings`). Enforced by `core/architecture_test.go` to never import `core`, `form`, or `kiw`.
+- **Dependencies**: Imports `github.com/krewire/ui/web/widget` and the Go standard library (`fmt`, `html/template`, `strings`). `web/core/architecture_test.go` forbids imports of `web/form` and `pkg.krewire.com/go/kiw`.
 - **Dependents**: Consumed by `core` (`App.Panel` and `App.Dashboard`).
 
 ## Core Concepts & APIs
@@ -41,8 +39,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/krewire/ui/panel"
-	"github.com/krewire/ui/widget"
+	"github.com/krewire/ui/web/panel"
+	"github.com/krewire/ui/web/widget"
 )
 
 func main() {
@@ -63,13 +61,9 @@ func main() {
 }
 ```
 
-## Verification
-
-Run from `https://github.com/krewire/ui/tree/main/panel`:
+## Tests
 
 ```bash
-gofmt -l .
-go vet ./...
-go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd web
+go test ./panel/...
 ```

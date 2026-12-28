@@ -1,32 +1,30 @@
-# `dsl` (`github.com/krewire/ui/dsl`)
+# `dsl` (`github.com/krewire/ui/web/dsl`)
 
-## Purpose & Design Role
+`dsl` is the historical import path of the `.kiw` parser. The parser lives in
+`pkg.krewire.com/go/kiw`; this package forwards to it so existing imports keep
+working. New code should import `pkg.krewire.com/go/kiw` directly (or use the
+[`ui` facade](ui.md)).
 
-`dsl` is a thin, backward-compatible forwarding alias for [`pkg.krewire.com/go/kiw`](kiw.md). Historically, the `.kiw` template parser lived in `dsl`; when static-site generation (`web/ssg`) and lower-level packages needed to parse `.kiw` files without introducing an import cycle with higher-level tooling, the canonical implementation moved to `pkg.krewire.com/go/kiw`.
+`dsl` imports only `pkg.krewire.com/go/kiw`. `web/core/architecture_test.go`
+forbids it from importing `web/form` or `web/panel`.
 
-`dsl` preserves existing import paths via Go type aliases and wrapper functions while directing all new code to import `pkg.krewire.com/go/kiw` directly. The directory also contains `kiw.ts`, a TypeScript reference helper for JS/TS consumers.
+## API (`dsl/kiw.go`)
 
-## Architectural Position
+| Name | Forwards to |
+|---|---|
+| `type KiwModule` | `kiw.KiwModule` (frontmatter, desugared body, styles, scripts, markdown, component calls, imports, exports, props, defaults, slots) |
+| `type StyleBlock` | `kiw.StyleBlock` (`Lang`, `Scoped`, `Content`) |
+| `type ScriptBlock` | `kiw.ScriptBlock` (`Lang`, `Hydrate`, `Server`, `Compute`, `Content`) |
+| `type ComponentCall` | `kiw.ComponentCall` |
+| `DesugarTemplate(src string) (string, error)` | `kiw.DesugarTemplate` |
+| `ParseKiw(src string) (*KiwModule, error)` | `kiw.ParseKiw` |
+| `ParseKiwFile(path string) (*KiwModule, error)` | `kiw.ParseKiwFile` |
 
-- **Layer**: Layer 2 (Modular Domain Libraries & Design System).
-- **Distribution Model**: Model C package distribution.
-- **Dependencies**: Imports only `pkg.krewire.com/go/kiw` (verified by `core/architecture_test.go`, which forbids `dsl` from importing `core`, `form`, or `panel`).
+The directory also holds `kiw.ts`, a TypeScript port of the parser
+(`parseKiw`, `parseKiwFile`, `desugarTemplate`) for JavaScript tooling. It is
+not compiled or tested by the Go module.
 
-## Core Concepts & APIs
-
-All exported symbols in `dsl/kiw.go` are direct aliases or pass-through wrappers to `kiw`:
-
-- `type KiwModule = kiw.KiwModule` — Parsed representation of a `.kiw` file (frontmatter, body, styles, scripts, markdown, components, imports, exports, props, defaults, slots).
-- `type StyleBlock = kiw.StyleBlock` — Extracted `<style>` block with `Lang`, `Scoped`, and `Content`.
-- `type ScriptBlock = kiw.ScriptBlock` — Extracted `<script>` block with `Lang`, `Hydrate`, `Server`, `Compute`, and `Content`.
-- `type ComponentCall = kiw.ComponentCall` — Recorded component invocation (`Name`, `Hydrate`, `Framework`, `Props`, `Raw`).
-- `DesugarTemplate(src string) (string, error)` — Translates `.kiw` syntax (`{#if}`, `{#each}`, `<Component />`, `{prop}`) into Go `html/template` syntax.
-- `ParseKiw(src string) (*KiwModule, error)` — Parses `.kiw` source into a `*KiwModule`.
-- `ParseKiwFile(path string) (*KiwModule, error)` — Reads and parses a `.kiw` file from disk.
-
-## Realistic Usage Examples
-
-For new code, prefer importing `pkg.krewire.com/go/kiw` directly. Existing callers using `dsl` continue to work identically:
+## Example
 
 ```go
 package main
@@ -35,7 +33,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/ui/dsl"
+	"github.com/krewire/ui/web/dsl"
 )
 
 func main() {
@@ -44,17 +42,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("Title: %v, Components: %v\n", mod.Frontmatter["title"], mod.ComponentNames)
+	fmt.Println(mod.Frontmatter["title"], mod.ComponentNames)
 }
 ```
 
-## Verification
+Output:
 
-Run from `https://github.com/krewire/ui/tree/main/dsl`:
-
-```bash
-gofmt -l .
-go vet ./...
-go test -v ./...
-CGO_ENABLED=0 go build ./...
+```text
+Welcome [Card]
 ```
+
+Test: `cd web && go test ./dsl/...`.

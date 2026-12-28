@@ -1,33 +1,43 @@
-# Krewire UI (`github.com/krewire/ui`) — Module Reference
+# `web` Package Reference
 
-Krewire UI is a polyglot `.kiw` UI runtime & showcase (`github.com/krewire/ui`) consuming `github.com/krewire/ui/web/*` and `@krewire/ui*`, organized around **Model C package distribution** ([ADR-003](https://github.com/krewire/internal)) and the **7-Layer Polyglot Pyramid Architecture** ([ADR-001](https://github.com/krewire/internal)).
+All packages below belong to the Go module `github.com/krewire/ui/web`
+(`web/go.mod`), which requires `github.com/krewire/ui/css`,
+`github.com/krewire/ui/ts` and `pkg.krewire.com/go/kiw`.
 
-Nine of the ten modules are self-contained leaf or near-leaf packages with minimal dependencies, while `core` (`package ui`) serves as the ergonomic composition facade.
+| Package | Import path | Name | Purpose |
+|---|---|---|---|
+| [`ui`](ui.md) | `github.com/krewire/ui/web` | `ui` | Facade: `ParseKiw`, `DesugarTemplate`, `Diagnostic`; `NewStyleCompiler`, `CompileCSS`, `PurgeCSS`; `NewTSCompiler`, `CompileTS`, `TranspileTS` |
+| [`components`](components.md) | `github.com/krewire/ui/web/components` | `components` | 108 embedded `.kiw` components, catalog metadata, starter packs, `Renderer` |
+| [`pages`](pages.md) | `github.com/krewire/ui/web/pages` | `pages` | System pages 401, 403, 404, 419, 429, 500, 503, redirect |
+| [`core`](core.md) | `github.com/krewire/ui/web/core` | `ui` | `App` HTTP builder, `Layout`, `Theme`, `Palette`, component `Registry`, built-in Go components |
+| [`node`](node.md) | `github.com/krewire/ui/web/node` | `node` | Streaming `Node` tree, `SafeURL`, slots, layout and UI primitives, `Kiw()` / `Dynamic()` |
+| [`widget`](widget.md) | `github.com/krewire/ui/web/widget` | `widget` | Fluent `Widget` builders and HTML sanitizing |
+| [`form`](form.md) | `github.com/krewire/ui/web/form` | `form` | `Form` builder, request binding, validation |
+| [`panel`](panel.md) | `github.com/krewire/ui/web/panel` | `panel` | `Panel`, `Stat`, `Dashboard` |
+| [`dsl`](dsl.md) | `github.com/krewire/ui/web/dsl` | `dsl` | Type aliases and wrappers of `pkg.krewire.com/go/kiw` |
+| [`editors`](editors.md) | `github.com/krewire/ui/web/editors` | `editors` | Test-only package guarding `web/editors/vscode` |
+| `showcase` | `github.com/krewire/ui/web/showcase` | `showcase` | `RenderBanner(title string) string`, a demo card built with `web/node` |
+| `productapp` | `github.com/krewire/ui/web/examples/productapp` | `main` | Example product consuming `components` and `css` (`go run ./examples/productapp -addr :8080`) |
 
-## Module Catalog
+## Dependencies between packages
 
-### Core & Composition
-- [`core`](core.md) (`github.com/krewire/ui/core`, package `ui`) — Umbrella facade providing `App`, `Layout`, `Theme`, `Palette`, `Registry`, declarative `LayoutFromConfig`, and CSS helpers.
+```
+web (ui) ──► css, ts, pkg.krewire.com/go/kiw
+components ──► pkg.krewire.com/go/kiw
+dsl ──► pkg.krewire.com/go/kiw
+core ──► components, form, node, panel, widget
+panel ──► widget
+showcase ──► node
+node, widget, form, pages ──► standard library only
+```
 
-### Template Engine & Component Catalog
-- [`components`](components.md) (`github.com/krewire/ui/web/components`) — Embedded catalog of 66+ clean, modern `.kiw` single-file components (`FS`, `Registry`, `Resolve`, starter `Packs`).
-- [`kiw`](kiw.md) (`pkg.krewire.com/go/kiw`) — Canonical `.kiw` parser, Svelte-style template desugarer (`{#if}`, `{#each}`, `{#snippet}`, `<slot>`), linter, diagnostic explainer, and `.kpkg` packager.
-- [`dsl`](dsl.md) (`github.com/krewire/ui/dsl`) — Backward-compatible forwarding alias for `pkg.krewire.com/go/kiw`.
-- [`editors`](editors.md) (`github.com/krewire/ui/editors`) — TextMate grammar (`text.html.kiw`), VS Code extension manifest, language configuration, and grammar validation tests.
+The rules are enforced by `web/core/architecture_test.go` and
+`web/components/contract_test.go`; see
+[architecture.md](../architecture.md#3-layering-invariants).
 
-### Programmatic Go UI Primitives
-- [`node`](node.md) (`github.com/krewire/ui/node`) — Streaming `Node` render tree (`io.Writer` + `template.HTML`), `Element`, `SafeURL` XSS guard, named `Slot` context propagation, layout primitives, and Go ↔ `.kiw` `Kiw()` adapter.
-- [`widget`](widget.md) (`github.com/krewire/ui/widget`) — Fluent, builder-style `Widget` primitives (`Button`, `Badge`, `Card`, `Alert`, `Modal`, `Table`, `Grid`, `Stack`, `Heading`, `Text`, `Divider`) with `SafeURL` sanitization.
-- [`form`](form.md) (`github.com/krewire/ui/form`) — Programmatic `Form` builder with `http.Request` binding, field-level validators, and accessible HTML rendering (`TextField`, `NumberField`, `SelectField`, `TextareaField`, `CheckboxField`).
-- [`panel`](panel.md) (`github.com/krewire/ui/panel`) — Higher-level administrative `Panel`, KPI `Stat`, and `Dashboard` widgets built on `widget.Widget`.
+## Testing
 
-### Design System & Tokens
-- [`styles`](styles.md) (`github.com/krewire/ui/css`) — Embedded canonical clean, modern stylesheet (`krewire.css` via `styles.CSS`) with `--ui-*` CSS custom properties, typography/spacing scales, dark mode, and layout utilities.
-
-## Dependency & Layering Rules
-
-Enforced by `core/architecture_test.go`:
-1. **Strict Leaf Packages**: `node`, `widget`, `form`, `styles`, and `kiw` must never import `github.com/krewire/ui` or any sibling `ui/*` module.
-2. **Scoped Intermediate Packages**: `panel` imports only `widget` (never `core`, `form`, or `kiw`); `dsl` imports only `kiw`.
-3. **Ecosystem Isolation**: No module in `ui` may import Layer 3+ repositories (`krewire`, `krew`, `cloud`, `auth`, `dash`).
-4. **Go-First (`CGO_ENABLED=0`)**: Every module compiles with the Go standard library only.
+```bash
+cd web
+go test ./...
+```

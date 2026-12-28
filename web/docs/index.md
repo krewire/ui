@@ -1,32 +1,42 @@
-# Krewire UI — Developer & Contributor Documentation
+# Krewire UI for the Web
 
-Welcome to the internal engineering documentation for **`github.com/krewire/ui`**, the Code Garden / Modern `.kiw` design system, component catalog, and layout engine for the Krewire digital SDLC ecosystem.
+Documentation for the `web` module (`github.com/krewire/ui/web`) and the
+design system it shares with KrewireCSS and KrewireTS.
 
-## Documentation Index
+## Guides
 
-- [Architecture & Modular Subsystems](architecture.md): 7-Layer pyramid integration, Model C package distribution, subsystem boundaries (`node`, `widget`, `form`, `styles`, `panel`, `kiw`), and layering invariants.
-- [Design System & Tokens](design-system.md): canonical specification for Krewire UI's futuristic HUD tokens, typography scales, spacing grids, `kui-*` classes, interactive FX runtime, and accessibility standards.
-- [Getting Started](getting-started.md): Installation, package-based imports, vendoring components (`krew ui vendor`), layouts, and page integration.
-- [Module Reference](modules/index.md): Technical reference for `github.com/krewire/ui/web/*` and `@krewire/ui*` consumed by `github.com/krewire/ui`.
-- [Contributing Guide](../../../CONTRIBUTING.md): Quality gates, adding components, tests, and contribution standards.
+- [Getting Started](getting-started.md): workspace checkout, consuming the
+  modules with `replace` directives, rendering `.kiw` components in a Go
+  server, the `App` builder, and `krew ui`.
+- [Architecture](architecture.md): modules and packages, layering tests, the
+  `.kiw` component contract, renderer requirements, and how Dash, krew and
+  `krewire/go` consume Krewire UI.
+- [Design System](design-system.md): the Deep Carbon-Emerald palette,
+  typography, spacing, motion, and the class inventory.
 
-## Module Reference
+## Package reference
 
-- [Modules Overview](modules/index.md): Architecture, dependency rules, and module catalog.
-- [`core`](modules/core.md) (`github.com/krewire/ui/web/core`): Public facade, `App` builder, `Layout`, `Theme`, `Palette`, and `Registry`.
-- [`components`](modules/components.md) (`github.com/krewire/ui/web/components`): Embedded `.kiw` component catalog (`FS`, `Registry`, `Resolve`, starter `Packs`).
-- [`kiw`](modules/kiw.md) (`pkg.krewire.com/go/kiw`): `.kiw` parser, template desugarer, linter, diagnostic explainer, and `.kpkg` packager.
-- [`dsl`](modules/dsl.md) (`github.com/krewire/ui/web/dsl`): Backward-compatible forwarding alias for `pkg.krewire.com/go/kiw`.
-- [`editors`](modules/editors.md) (`github.com/krewire/ui/web/editors`): TextMate grammar (`text.html.kiw`) and VS Code extension support.
-- [`node`](modules/node.md) (`github.com/krewire/ui/web/node`): Streaming `Node` render tree, `SafeURL`, named `Slot`s, layout primitives, and `Kiw()` adapter.
-- [`widget`](modules/widget.md) (`github.com/krewire/ui/web/widget`): Fluent HTML `Widget` builders (`Button`, `Badge`, `Card`, `Alert`, `Modal`, `Table`, `Grid`, `Stack`).
-- [`form`](modules/form.md) (`github.com/krewire/ui/web/form`): Programmatic `Form` builder, `http.Request` binding, validation, and accessible field rendering.
-- [`panel`](modules/panel.md) (`github.com/krewire/ui/web/panel`): Administrative `Panel`, KPI `Stat`, and `Dashboard` widgets.
-- [`styles`](modules/styles.md) (`github.com/krewire/ui/css`): Embedded canonical clean, modern stylesheet (`styles.CSS`).
+- [Overview](modules/index.md)
+- [`ui`](modules/ui.md) (`github.com/krewire/ui/web`): facade re-exporting the
+  `.kiw` parser, the CSS compiler and the TypeScript compiler.
+- [`components`](modules/components.md): the embedded `.kiw` catalog,
+  `Registry`, `Resolve`, starter packs and the standalone `Renderer`.
+- [`pages`](modules/pages.md): built-in, overridable status pages.
+- [`core`](modules/core.md) (package `ui`): `App` builder, `Layout`, `Theme`,
+  `Palette`, `Registry`.
+- [`node`](modules/node.md): streaming node tree, layout primitives, slots,
+  `.kiw` interop.
+- [`widget`](modules/widget.md): fluent HTML widgets.
+- [`form`](modules/form.md): form builder with binding and validation.
+- [`panel`](modules/panel.md): `Panel`, `Stat` and `Dashboard`.
+- [`dsl`](modules/dsl.md): aliases of `pkg.krewire.com/go/kiw`.
+- [`editors`](modules/editors.md): `.kiw` TextMate grammar and VS Code
+  extension.
 
-## Core Features
+## Related modules
 
-- **Go-First & .kiw Templates**: 100% CGO-free, standalone runtime with Tailwind CSS.
-- **Model C Package Distribution**: Distributed as importable Go packages (`github.com/krewire/ui/web/components`, `github.com/krewire/ui/css`) and TypeScript packages (`@krewire/ui`, `@krewire/ui-styles`, `@krewire/ui-runtime`) with an optional vendor/eject escape hatch.
-- **Accessible & Semantic**: Native HTML primitives, ARIA attributes, keyboard navigation, and high-contrast color tokens.
-- **Acyclic Leaf Subsystems**: `node`, `widget`, `form`, `styles`, and `kiw` are isolated leaf packages verified by `architecture_test.go`.
+- [KrewireCSS](../../css/docs/index.md) (`github.com/krewire/ui/css`)
+- [KrewireTS](../../ts/docs/index.md) (`github.com/krewire/ui/ts`)
+- [Terminal UI](../../tui/docs/index.md) (`github.com/krewire/ui/tui`)
+- The `.kiw` language: `pkg.krewire.com/go/kiw`, documented in
+  [`krewire/go`](https://github.com/krewire/go/blob/main/docs/modules/kiw.md)

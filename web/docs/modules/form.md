@@ -1,4 +1,4 @@
-# `form` (`github.com/krewire/ui/form`)
+# `form` (`github.com/krewire/ui/web/form`)
 
 ## Purpose & Design Role
 
@@ -6,11 +6,9 @@
 
 All rendered labels, field names, placeholders, values, and validation messages are escaped via `html/template.HTMLEscapeString`, and every `<label for="field-<name>">` is paired with a matching `id="field-<name>"` on its control for accessibility.
 
-## Architectural Position
+## Dependencies
 
-- **Layer**: Layer 2 (Modular Domain Libraries & Design System).
-- **Distribution Model**: Model C leaf package.
-- **Dependencies**: Go standard library only (`fmt`, `html/template`, `net/http`, `net/mail`, `net/url`, `strconv`, `strings`). Enforced as a strict leaf module by `core/architecture_test.go`.
+- **Dependencies**: Go standard library only (`fmt`, `html/template`, `net/http`, `net/mail`, `net/url`, `strconv`, `strings`). `web/core/architecture_test.go` forbids imports of any `github.com/krewire/ui/...` package.
 - **Dependents**: Consumed by `core` (`App.Form`).
 
 ## Core Concepts & APIs
@@ -44,7 +42,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/krewire/ui/form"
+	"github.com/krewire/ui/web/form"
 )
 
 func main() {
@@ -75,13 +73,9 @@ func main() {
 }
 ```
 
-## Verification
-
-Run from `https://github.com/krewire/ui/tree/main/form`:
+## Tests
 
 ```bash
-gofmt -l .
-go vet ./...
-go test -v ./...
-CGO_ENABLED=0 go build ./...
+cd web
+go test ./form/...
 ```
