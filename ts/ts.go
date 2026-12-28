@@ -7,8 +7,6 @@ import (
 	"strings"
 )
 
-//go:generate sh -c "rm -rf embedded && mkdir -p embedded/effects embedded/reactive/directives embedded/behaviors && cp ../../../ts/ui/src/runtime.ts embedded/runtime.ts && cp ../../../ts/ui/src/effects.ts embedded/effects.ts && cp ../../../ts/ui/src/effects/*.ts embedded/effects/ && cp ../../../ts/ui/browser/reactive/core.ts embedded/reactive/core.ts && cp ../../../ts/ui/browser/reactive/directives/*.ts embedded/reactive/directives/ && cp ../../../ts/ui/browser/behaviors/*.ts embedded/behaviors/"
-
 //go:embed embedded/runtime.ts
 var embeddedTSRuntime string
 

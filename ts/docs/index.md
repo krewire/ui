@@ -173,16 +173,23 @@ on `header.navbar` / `header.top-bar`; count-up for `data-count` (with
 
 ## Updating the embedded sources
 
-The files in `ts/embedded` are copies from the `krewire/ts` repository.
-`ts/sync.sh` copies them from `$KREWIRE_TS_DIR` (default
-`../../../ts/ui` relative to `ts/`) and rewrites `.source`:
+The files in `ts/embedded` started as copies of `ui/` in the `krewire/ts`
+repository and now carry changes that are not upstream yet (prefix-free
+defaults, the expression evaluator, fx inlining). `go generate` in `ts/` runs
+`ts/sync.sh`, which copies them again from `$KREWIRE_TS_DIR` (default
+`../../ts/ui`, that is `krewire/ts` cloned next to `krewire/ui`) and rewrites
+`.source`:
 
 ```bash
-KREWIRE_TS_DIR=/path/to/krewire/ts/ui sh ts/sync.sh
+cd ts
+go generate .                                       # ../../ts/ui
+KREWIRE_TS_DIR=/path/to/krewire/ts/ui go generate . # any checkout
+git diff -- embedded                                # review before committing
 ```
 
-Do not run `go generate` in `ts/`: the `//go:generate` line in `ts.go`
-deletes `embedded/` before copying from a hard-coded `../../../ts/ui`.
+The script checks every source file first and copies into a staging
+directory; `embedded/` is replaced only when that succeeds. Review the diff,
+because a sync overwrites the local changes listed above.
 
 ## Tests
 
