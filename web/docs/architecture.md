@@ -171,15 +171,14 @@ Two renderers implement this today:
 
 | Renderer | Where | Notes |
 |---|---|---|
-| `components.Renderer` | `web/components/render.go` | Standalone; `assetLinks` returns an empty string; `Style(name)` returns a component's CSS unscoped |
+| `components.Renderer` | `web/components/render.go` | Standalone; `assetLinks` returns an empty string; `Style(name)` returns a component's CSS unscoped; inline scripts are emitted after the component's markup and returned by `Script(name)` |
 | Site builder | `pkg.krewire.com/go/web/server/ssg` (`load.go`, `load_items.go`) | Loads the built-in catalog, then `.krewire/pkg` and `krw_modules` packages, then the project's `components/`; a later component with the same name replaces an earlier one; component styles are scoped by `data-component` |
 
 ### 4.6 Known gaps
 
 - `pkg.krewire.com/go/kiw` moves inline `<script>` blocks out of the body into
-  `KiwModule.Scripts`, and `components.Renderer` keeps only the body and the
-  styles. The inline scripts of `SectionCarousel`, `SectionFAQ` and
-  `SectionTabs` are therefore not emitted by `components.Renderer`.
+  `KiwModule.Scripts`; a renderer has to emit them again (`components.Renderer`
+  appends them after the component's markup).
 - The `Defaults` of a component are applied only by `components.Renderer`;
   other renderers rely on `kiw.KiwModule.Defaults`.
 

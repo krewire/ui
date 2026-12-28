@@ -179,3 +179,53 @@ line 2</Terminal>`
 		}
 	}
 }
+
+func TestRenderer_EmitsComponentScripts(t *testing.T) {
+	r, err := components.NewRenderer(nil)
+	if err != nil {
+		t.Fatalf("NewRenderer: %v", err)
+	}
+	for _, name := range []string{"SectionCarousel", "SectionFAQ", "SectionTabs"} {
+		script := r.Script(name)
+		if !strings.Contains(script, `data-component="`+name+`"`) {
+			t.Fatalf("Script(%q) = %q, want the component's inline script", name, script)
+		}
+		mod, err := kiw.ParseKiw(`<` + name + ` title="T" />`)
+		if err != nil {
+			t.Fatalf("ParseKiw: %v", err)
+		}
+		tmpl, err := r.Parse(name, mod.Body)
+		if err != nil {
+			t.Fatalf("Parse %s: %v", name, err)
+		}
+		var buf bytes.Buffer
+		if err := tmpl.Execute(&buf, nil); err != nil {
+			t.Fatalf("Execute %s: %v", name, err)
+		}
+		out := buf.String()
+		markup := strings.Index(out, `data-component="`+name+`"`)
+		tag := strings.Index(out, "<script>")
+		// html/template drops JavaScript comments, so compare the code that
+		// finds the component roots instead of the whole script.
+		if tag < 0 || !strings.Contains(out, `document.querySelectorAll('[data-component="`+name+`"]')`) {
+			t.Errorf("%s: rendered output lacks its inline script:\n%s", name, out)
+		} else if markup < 0 || markup > tag {
+			t.Errorf("%s: the script must follow the component markup", name)
+		}
+	}
+	if r.Script("Button") != "" {
+		t.Error("Button has no inline script")
+	}
+	mod, _ := kiw.ParseKiw(`<Button>Save</Button>`)
+	tmpl, err := r.Parse("button", mod.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	if err := tmpl.Execute(&buf, nil); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(buf.String(), "<script") {
+		t.Errorf("Button should render without a script: %s", buf.String())
+	}
+}

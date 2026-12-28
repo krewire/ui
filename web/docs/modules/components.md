@@ -70,8 +70,10 @@ and preview of any component.
   `raw`, `asset`, `assetLinks` (returns ""), `basePath`, `baseURL`, plus
   `extra`.
 - `(*Renderer).Parse(name, body)`, `ParseLayoutPage(name, layoutBody, pageBody)`
-  (the page is defined as template `"content"`), `Funcs()`, and `Style(name)`
-  (the component's CSS).
+  (the page is defined as template `"content"`), `Funcs()`, `Style(name)`
+  (the component's CSS, which the renderer does not emit) and `Script(name)`
+  (the component's inline JavaScript, which the renderer emits right after the
+  component's markup).
 - `ClassHelper(args ...any) string`: the `class` helper; joins a base class,
   `base-<value or default>` modifiers and trailing tokens.
 

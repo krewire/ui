@@ -14,16 +14,18 @@ import (
 // Renderer compiles and renders the embedded Krewire UI .kiw component catalog
 // inside standard html/template pages without requiring a full static-site engine.
 type Renderer struct {
-	set    *template.Template
-	funcs  template.FuncMap
-	styles map[string]string
+	set     *template.Template
+	funcs   template.FuncMap
+	styles  map[string]string
+	scripts map[string]string
 }
 
 // NewRenderer compiles all built-in .kiw components from FS and merges any
 // caller-provided template functions into the resulting FuncMap.
 func NewRenderer(extra template.FuncMap) (*Renderer, error) {
 	r := &Renderer{
-		styles: make(map[string]string, len(Registry)),
+		styles:  make(map[string]string, len(Registry)),
+		scripts: make(map[string]string),
 	}
 	funcs := template.FuncMap{
 		"safeHTML": func(v any) template.HTML { return template.HTML(fmt.Sprint(v)) },
@@ -67,7 +69,16 @@ func NewRenderer(extra template.FuncMap) (*Renderer, error) {
 			return nil, fmt.Errorf("components: parse %s: %w", filename, err)
 		}
 		name := strings.TrimSuffix(filename, ".kiw")
-		if _, err := r.set.New(name).Parse(mod.Body); err != nil {
+		body := mod.Body
+		// kiw.ParseKiw moves inline <script> blocks out of the body. Put them
+		// back after the markup so the rendered component keeps its
+		// progressive enhancement. The built-in scripts are idempotent, so a
+		// page that renders the component twice is safe.
+		if script := joinScripts(mod.Scripts); script != "" {
+			r.scripts[name] = script
+			body = strings.TrimRight(body, "\n") + "\n<script>\n" + script + "\n</script>\n"
+		}
+		if _, err := r.set.New(name).Parse(body); err != nil {
 			return nil, fmt.Errorf("components: compile %s: %w", name, err)
 		}
 		if len(mod.Styles) > 0 {
@@ -107,6 +118,23 @@ func (r *Renderer) ParseLayoutPage(name, layoutBody, pageBody string) (*template
 // Style returns the embedded CSS for the named component, if any.
 func (r *Renderer) Style(name string) string {
 	return r.styles[strings.TrimSuffix(name, ".kiw")]
+}
+
+// Script returns the inline JavaScript of the named component, if any. The
+// renderer already emits it after the component's markup; Script is for
+// callers that also need it elsewhere, for example to compute a CSP hash.
+func (r *Renderer) Script(name string) string {
+	return r.scripts[strings.TrimSuffix(name, ".kiw")]
+}
+
+func joinScripts(scripts []string) string {
+	var parts []string
+	for _, s := range scripts {
+		if s = strings.TrimSpace(s); s != "" {
+			parts = append(parts, s)
+		}
+	}
+	return strings.Join(parts, "\n")
 }
 
 func (r *Renderer) renderComponent(name string, data ...any) (template.HTML, error) {

@@ -163,10 +163,13 @@ Notes:
   `{{template "content" .}}`.
 - Component defaults (for example `variant: primary`, `size: md` on `Button`)
   come from `components.Registry` and are applied when a prop is missing.
-- The renderer keeps each component's markup and `<style>`, not its inline
-  `<script>`. `SectionCarousel`, `SectionFAQ` and `SectionTabs` ship inline
-  scripts; see [architecture.md](architecture.md#known-gaps).
-- `styles.CSS` is the whole stylesheet (about 130 KB). For a tree-shaken one,
+- The renderer emits each component's markup and, right after it, the
+  component's inline `<script>` (`SectionCarousel`, `SectionFAQ` and
+  `SectionTabs` have one; the scripts are idempotent). The `<style>` blocks are
+  not emitted: get them with `Style(name)`. Under a strict Content Security
+  Policy, allow the inline scripts with a hash of `Script(name)` or avoid
+  those three components.
+- `styles.CSS` is the whole stylesheet (about 140 KB). For a tree-shaken one,
   scan your templates instead: `styles.CompileDir("./site")` and
   `ts.CompileDir("./site")`. Both are described in
   [the KrewireCSS reference](../../css/docs/index.md) and
