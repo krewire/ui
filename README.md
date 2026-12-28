@@ -1,24 +1,30 @@
 # Krewire UI
 
-Framework-agnostic UI system for **Web**, **CSS**, **Reactivity**, and **Terminal** applications — built on top of the view renderer and `.kiw` DSL provided by Krewire Libraries (`pkg.krewire.com/go/kiw`), and usable with or without `.kiw` templates.
+Framework-agnostic UI system for the Web (`.kiw` components or plain HTML),
+KrewireCSS, a CSP-safe reactive runtime, and terminal UIs in Go.
 
-## Modules
+The repository is a Go workspace (`go.work`) of four modules plus a prebuilt
+npm package:
 
-| Directory | Go Module | Description |
+| Directory | Go module (package) | What it provides |
 |---|---|---|
-| `web/` | `github.com/krewire/ui/web` | 107 reusable `.kiw` components, standalone `components.NewRenderer` for `html/template`, forms, widgets, and layouts |
-| `css/` | `github.com/krewire/ui/css` | **KrewireCSS** design tokens, light/dark semantic palette, utilities, JIT compiler, and purger |
-| `ts/` | `github.com/krewire/ui/ts` | **KrewireTS** zero-dependency, CSP-safe reactive runtime (`data`, `init`, `show`, `text`, `html`, `model`, `bind:*`/`:*`, `on:*`/`@*`, `if`, `for`, `animate:*`), built-in UI behaviors, and TypeScript transpiler |
-| `tui/` | `github.com/krewire/ui/tui` | Pure-Go Elm-architecture Terminal UI toolkit (`Box`, `Table`, `List`, `Spinner`, `Prompt`, themes, layouts) |
-| `dist/` | — | Prebuilt standalone `krewire.css` and `krewire.js` for plain HTML or any non-Go framework |
+| [`web/`](web/docs/index.md) | `github.com/krewire/ui/web` (`ui`) | 108 embedded `.kiw` components with a standalone `html/template` renderer (`web/components`), built-in status pages (`web/pages`), programmatic Go UI (`web/core`, `web/node`, `web/widget`, `web/form`, `web/panel`) and the `.kiw` TextMate grammar (`web/editors`) |
+| [`css/`](css/docs/index.md) | `github.com/krewire/ui/css` (`styles`) | KrewireCSS: design tokens, the Deep Carbon-Emerald light/dark palette, semantic component classes, utilities, a JIT compiler and a purger |
+| [`ts/`](ts/docs/index.md) | `github.com/krewire/ui/ts` (`ts`) | KrewireTS: a zero-dependency, CSP-safe reactive runtime (directives, UI behaviors, `animate:*` motion) that is tree-shaken per page, plus a TypeScript-to-JavaScript transpiler |
+| [`tui/`](tui/docs/index.md) | `github.com/krewire/ui/tui` (`tui`) | Terminal UI: CLI app model (`tui/core`), prompts and output blocks (`tui/core/prompt`), a full-screen cell renderer (`tui/screen`) and ANSI/TrueColor primitives (`tui/term`) |
+| `dist/` | none | Prebuilt `krewire.css` and `krewire.js` for plain HTML or any non-Go stack, published as the npm package `@krewire/ui` (`package.json`) |
 
-## Use Outside `.kiw` (Any Stack)
+`web` depends on `pkg.krewire.com/go/kiw` (the `.kiw` parser) and `tui`
+depends on `pkg.krewire.com/go/core`; both are resolved from a sibling
+checkout of [`krewire/go`](https://github.com/krewire/go). `css` and `ts`
+use only the standard library.
 
-### Install with npm or bun (Krewire Package Registry)
+## Plain HTML, PHP, Python, React, Vue, Svelte, Astro
 
-Add the scoped registry to your `.npmrc` (or pass `--registry`):
+### npm or bun (Krewire Package Registry)
 
 ```ini
+# .npmrc
 @krewire:registry=https://pkg.krewire.com/ts/
 ```
 
@@ -28,16 +34,14 @@ npm install @krewire/ui
 bun add @krewire/ui
 ```
 
-Then import the CSS and CSP-safe reactive runtime in your app:
-
 ```js
-import "@krewire/ui/krewire.css";
-import "@krewire/ui/krewire.js";
+import "@krewire/ui/krewire.css"; // also exported as "@krewire/ui/css"
+import "@krewire/ui/krewire.js";  // also exported as "@krewire/ui/js" and "@krewire/ui"
 ```
 
-### Direct HTML / CDN Bundle
+### Script and stylesheet tags
 
-Include the standalone bundles directly in plain HTML, PHP/Blade, Livewire, Python/Jinja, Rust/Askama, React, Vue, Svelte, or Astro:
+Copy `dist/` into your static files and include it:
 
 ```html
 <!doctype html>
@@ -49,9 +53,10 @@ Include the standalone bundles directly in plain HTML, PHP/Blade, Livewire, Pyth
   </head>
   <body class="bg-bg text-fg p-6">
     <div class="card p-6" data="{ count: 0, open: true }">
-      <button class="btn btn-primary btn-sm" @click="count++">
+      <button class="btn btn-primary btn-sm" @click="count = count + 1">
         Clicked <span text="count">0</span> times
       </button>
+      <button class="btn btn-ghost btn-sm" @click="open = !open">Toggle</button>
       <div
         show="open"
         animate:enter="enter"
@@ -60,41 +65,71 @@ Include the standalone bundles directly in plain HTML, PHP/Blade, Livewire, Pyth
         animate:leave.duration="200"
         class="alert alert-info mt-4"
       >
-        Zero build step · CSP-safe (no eval / new Function)
+        No build step. No eval or new Function.
       </div>
     </div>
   </body>
 </html>
 ```
 
-## Use with Standard Go `html/template`
+The runtime registers `window.KrewireUI` and binds every element on load and
+on DOM mutation. The directives (`data`, `show`, `text`, `html`, `model`,
+`bind:*`/`:*`, `on:*`/`@*`, `if`, `for`, `effect`, `init`, `ref`, `cloak`), the
+behavior attributes and `animate:*` are documented in
+[`ts/docs/index.md`](ts/docs/index.md).
 
-```go
-import (
-    "pkg.krewire.com/go/kiw"
-    "github.com/krewire/ui/web/components"
-)
+## Go
 
-renderer, err := components.NewRenderer(extraFuncs)
-mod, err := kiw.ParseKiw(templateSource)
-tmpl, err := renderer.Parse("page", mod.Body)
+Clone this repository next to `krewire/go` and build the workspace:
+
+```bash
+git clone https://github.com/krewire/go
+git clone https://github.com/krewire/ui
+cd ui
+go build ./css/... ./ts/... ./tui/... ./web/...
 ```
 
-## Semantic Color Palette
+Render `.kiw` components inside a standard `html/template` page:
 
-Harmonized with Krewire emerald (`#39D353`):
+```go
+renderer, err := components.NewRenderer(nil)              // github.com/krewire/ui/web/components
+mod, err := kiw.ParseKiw(`<Button variant="primary">Save</Button>`) // pkg.krewire.com/go/kiw
+tmpl, err := renderer.Parse("page", mod.Body)
+err = tmpl.Execute(os.Stdout, nil)
+```
 
-| Token | Light | Dark | Content (Light / Dark) |
+Serve KrewireCSS and KrewireTS from Go, tree-shaken to what a directory uses:
+
+```go
+css, err := styles.CompileDir("./site") // github.com/krewire/ui/css
+js, err := ts.CompileDir("./site")      // github.com/krewire/ui/ts
+```
+
+See [web/docs/getting-started.md](web/docs/getting-started.md) for complete,
+tested programs and the `replace` directives a consuming module needs.
+
+## Semantic colours (Deep Carbon-Emerald)
+
+| Token | Light | Dark | `-content` (light / dark) |
 |---|---|---|---|
+| `--primary` | `#39D353` | `#39D353` | `#06130B` / `#06130B` |
+| `--accent` | `#15803D` | `#22C55E` | `#FFFFFF` / `#06130B` |
 | `--success` | `#22C55E` | `#39D353` | `#052E16` / `#06130B` |
 | `--info` | `#0EA5E9` | `#38BDF8` | `#FFFFFF` / `#082F49` |
 | `--warning` | `#F59E0B` | `#FBBF24` | `#1C1917` / `#1C1917` |
 | `--error` | `#F43F5E` | `#FB7185` | `#FFFFFF` / `#1F0A10` |
+| `--bg` / `--fg` | `#FFFFFF` / `#111613` | `#090C0A` / `#F2F5F3` | |
+
+The full token set is in [web/docs/design-system.md](web/docs/design-system.md).
 
 ## Documentation
 
-Full docs and live playground: [ui.krewire.com](https://ui.krewire.com/) (`/web/`, `/css/`, `/tui/`).
+- Web: [web/docs/index.md](web/docs/index.md)
+- KrewireCSS: [css/docs/index.md](css/docs/index.md)
+- KrewireTS: [ts/docs/index.md](ts/docs/index.md)
+- Terminal UI: [tui/docs/index.md](tui/docs/index.md)
+- Live docs and playground: [ui.krewire.com](https://ui.krewire.com/)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
