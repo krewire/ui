@@ -186,7 +186,10 @@ Two renderers implement this today:
 ## 5. How the ecosystem consumes Krewire UI
 
 Every consumer lives next to `ui/` and points `replace` directives at it. The
-versions in `require` (`v0.1.0`) are placeholders; the repository has no tags.
+versions in `require` (`v0.1.0`) are placeholders; the repository has no tags
+yet. The planned per-module tag scheme (`css/vX.Y.Z`, `ts/vX.Y.Z`,
+`tui/vX.Y.Z`, `web/vX.Y.Z`) and release order are in the
+[README](../../README.md#versioning-and-releases).
 
 | Consumer | `replace` targets | Packages used |
 |---|---|---|
@@ -230,7 +233,7 @@ components (`web/examples/productapp/site/components/ServerCard.kiw`).
 | Catalog format | `0.2.0` | `components.Version()` |
 | npm package | `@krewire/ui` `0.2.0` | `package.json` |
 | Runtime API | `KrewireUI.version === '1.1.0'` | `ts/compiler.go` |
-| Release tags | none yet | `git tag` |
+| Release tags | none yet; scheme `<module>/vX.Y.Z` (README) | `git tag` |
 
 Adding components, props, variants, classes or tokens is non-breaking.
 Renaming or removing any item of the public surface in section 5 is breaking.

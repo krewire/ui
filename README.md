@@ -122,6 +122,36 @@ tested programs and the `replace` directives a consuming module needs.
 
 The full token set is in [web/docs/design-system.md](web/docs/design-system.md).
 
+## Versioning and releases
+
+Each Go module is versioned on its own with a tag prefixed by its directory,
+as the Go toolchain expects for modules in subdirectories:
+
+| Module | Tag | Example |
+|---|---|---|
+| `github.com/krewire/ui/css` | `css/vX.Y.Z` | `css/v0.1.0` |
+| `github.com/krewire/ui/ts` | `ts/vX.Y.Z` | `ts/v0.1.0` |
+| `github.com/krewire/ui/tui` | `tui/vX.Y.Z` | `tui/v0.1.0` |
+| `github.com/krewire/ui/web` | `web/vX.Y.Z` | `web/v0.1.0` |
+
+A consumer then writes `go get github.com/krewire/ui/web@v0.1.0`; the prefix
+is part of the tag, not of the version. The npm package `@krewire/ui`
+(`dist/`) follows the `version` in `package.json`.
+
+Release order matters because `web` requires `css` and `ts`, and `web` and
+`tui` require modules from `krewire/go` (`pkg.krewire.com/go/kiw`,
+`pkg.krewire.com/go/core`):
+
+1. Make sure the required `krewire/go` modules have tags.
+2. Tag `css/vX.Y.Z` and `ts/vX.Y.Z`.
+3. Set those versions in the `require` block of `web/go.mod`, then tag
+   `web/vX.Y.Z`. Tag `tui/vX.Y.Z` the same way.
+
+The `replace` directives in each `go.mod` only apply inside this repository,
+so released modules resolve their dependencies from the tags. No tags exist
+yet: the `v0.1.0` versions in `require` are placeholders, and consumers use
+`replace` directives to a sibling checkout until the first release.
+
 ## Documentation
 
 - Web: [web/docs/index.md](web/docs/index.md)
