@@ -34,7 +34,7 @@ from (`cd38c5b`).
 |---|---|
 | `Runtime(opts ...Option) string` | The full runtime: every directive, every behavior and the visual effects. `dist/krewire.js` is built with `ts.Runtime()` |
 | `Compile(src string, opts ...Option) string` | A runtime containing only what `src` references |
-| `CompileDir(dir string, opts ...Option) (string, error)` | The same for every `.html`, `.kiw`, `.tmpl`, `.gohtml`, `.md`, `.go`, `.js`, `.jsx`, `.tsx`, `.vue` and `.svelte` file under `dir` (skipping `.git`, `node_modules`, `vendor`) |
+| `CompileDir(dir string, opts ...Option) (string, error)` | The same for every `.html`, `.kiw`, `.tmpl`, `.gohtml`, `.md`, `.go`, `.js`, `.jsx`, `.ts`, `.tsx`, `.vue` and `.svelte` file under `dir` (skipping `.git`, `node_modules`, `vendor`) |
 | `CompileTokens(tokens []string, opts ...Option) string` | A runtime for an explicit token list (`"data"`, `"toggle"`, `"modal"`, …) |
 | `NewCompiler(opts ...Option) *Compiler` | `GenerateJS(tokens)`, `CompileSource(src)`, `CompileDir(root)` |
 | `WithPrefix(prefix string) Option` | Attribute prefix; default `DefaultPrefix == ""`. With `"kui-"`, attributes become `kui-show`, `data-kui-toggle`, … and `window.kui` aliases `window.KrewireUI` |

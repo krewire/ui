@@ -1,6 +1,8 @@
 package ts_test
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -155,5 +157,32 @@ func TestCompiler_TreeShakenFxIncludesVisualEffects(t *testing.T) {
 	plain := ts.CompileTokens([]string{"data", "show"})
 	if strings.Contains(plain, "initVisualEffects(") {
 		t.Error("a build without fx should not include initVisualEffects")
+	}
+}
+
+func TestScanDir_IncludesTypeScriptFiles(t *testing.T) {
+	dir := t.TempDir()
+	files := map[string]string{
+		"app.ts":    `el.setAttribute("data-modal-open", "signup");`,
+		"view.tsx":  `export const V = () => <div data-toaster></div>;`,
+		"skip.json": `{"x": "data-drawer"}`,
+	}
+	for name, body := range files {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tokens, err := ts.ScanDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	joined := " " + strings.Join(tokens, " ") + " "
+	for _, want := range []string{" modal-open ", " toaster "} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("expected token %q from .ts/.tsx files, got %q", want, joined)
+		}
+	}
+	if strings.Contains(joined, " drawer ") {
+		t.Errorf("did not expect tokens from .json files, got %q", joined)
 	}
 }

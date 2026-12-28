@@ -91,7 +91,7 @@ func ScanDir(root string) ([]string, error) {
 		}
 		ext := strings.ToLower(filepath.Ext(path))
 		switch ext {
-		case ".html", ".kiw", ".tmpl", ".gohtml", ".md", ".go", ".js", ".jsx", ".tsx", ".vue", ".svelte":
+		case ".html", ".kiw", ".tmpl", ".gohtml", ".md", ".go", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte":
 		default:
 			return nil
 		}
