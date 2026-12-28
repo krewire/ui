@@ -12,7 +12,7 @@ npm package:
 | [`css/`](css/docs/index.md) | `github.com/krewire/ui/css` (`styles`) | KrewireCSS: design tokens, the Deep Carbon-Emerald light/dark palette, semantic component classes, utilities, a JIT compiler and a purger |
 | [`ts/`](ts/docs/index.md) | `github.com/krewire/ui/ts` (`ts`) | KrewireTS: a zero-dependency, CSP-safe reactive runtime (directives, UI behaviors, `animate:*` motion) that is tree-shaken per page, plus a TypeScript-to-JavaScript transpiler |
 | [`tui/`](tui/docs/index.md) | `github.com/krewire/ui/tui` (`tui`) | Terminal UI: CLI app model (`tui/core`), prompts and output blocks (`tui/core/prompt`), a full-screen cell renderer (`tui/screen`) and ANSI/TrueColor primitives (`tui/term`) |
-| `dist/` | none | Prebuilt `krewire.css` and `krewire.js` for plain HTML or any non-Go stack, published as the npm package `@krewire/ui` (`package.json`) |
+| `dist/` | none | Prebuilt `krewire.css` and `krewire.js` for plain HTML or any non-Go stack, published as the npm package `@krewire/ui` (`package.json`). Regenerate with `cd web && go generate .` |
 
 `web` depends on `pkg.krewire.com/go/kiw` (the `.kiw` parser) and `tui`
 depends on `pkg.krewire.com/go/core`; both are resolved from a sibling

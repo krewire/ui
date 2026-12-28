@@ -32,7 +32,7 @@ from (`cd38c5b`).
 
 | Function | Result |
 |---|---|
-| `Runtime(opts ...Option) string` | The full runtime: every directive, every behavior and the visual effects. `dist/krewire.js` is built with `ts.Runtime()` |
+| `Runtime(opts ...Option) string` | The full runtime: every directive, every behavior and the visual effects. `dist/krewire.js` is built with `ts.Runtime()` (regenerate with `go generate .` in `web/`) |
 | `Compile(src string, opts ...Option) string` | A runtime containing only what `src` references |
 | `CompileDir(dir string, opts ...Option) (string, error)` | The same for every `.html`, `.kiw`, `.tmpl`, `.gohtml`, `.md`, `.go`, `.js`, `.jsx`, `.ts`, `.tsx`, `.vue` and `.svelte` file under `dir` (skipping `.git`, `node_modules`, `vendor`) |
 | `CompileTokens(tokens []string, opts ...Option) string` | A runtime for an explicit token list (`"data"`, `"toggle"`, `"modal"`, …) |

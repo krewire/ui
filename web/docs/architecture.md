@@ -57,13 +57,14 @@ path under `github.com/krewire/ui/`:
 | | `github.com/krewire/ui/web/examples/productapp` | `main` | `css`, `web/components` |
 | `tui` | `github.com/krewire/ui/tui` | `tui` | `tui/core`, `tui/term` |
 | | `github.com/krewire/ui/tui/core` | `tui` | `tui/term`, `pkg.krewire.com/go/core/errors` |
-| | `github.com/krewire/ui/tui/core/prompt` | `prompt` | `tui/term` |
+| | `github.com/krewire/ui/tui/core/prompt` | `prompt` | `tui/core`, `tui/term` |
 | | `github.com/krewire/ui/tui/screen` | `screen` | `tui/term` |
 | | `github.com/krewire/ui/tui/showcase` | `showcase` | `tui/core`, `tui/core/prompt`, `tui/term` |
 | | `github.com/krewire/ui/tui/term` | `term` | none |
 
 `web/components/internal/analyze` and `web/components/internal/manifestgen`
-are internal helpers of the catalog.
+are internal helpers of the catalog. `web/internal/distgen` (`main`, imports
+`css` and `ts`) regenerates `dist/` and runs from `go generate .` in `web/`.
 
 Dependencies on `krewire/go` are resolved through `replace` directives to a
 sibling checkout: `web/go.mod` has `pkg.krewire.com/go/kiw => ../../go/kiw` and

@@ -152,8 +152,16 @@ scanned classes:
 styles.NewCompiler(styles.WithAllSemantic(true)).GenerateCSS(nil)
 ```
 
-The repository has no script that regenerates `dist/`; regenerate and commit
-it whenever `css/src` changes. The `krew` CLI uses the same compiler, with the
+Regenerate `dist/krewire.css` and `dist/krewire.js` after changing `css/src`
+or `ts/embedded`, and commit the result:
+
+```bash
+cd web
+go generate .            # runs go run ./internal/distgen
+```
+
+`go run ./internal/distgen -check` (from `web/`) only reports stale files, and
+`TestDistIsCurrent` in `web/internal/distgen` fails while `dist/` is stale. The `krew` CLI uses the same compiler, with the
 project's scanned classes, to write `assets/krewire.css`.
 
 ## Tests

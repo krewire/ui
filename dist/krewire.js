@@ -18,6 +18,7 @@
   var effectStack = [];
   var pendingFlush = false;
   var queuedEffects = new Set();
+  var depsByTarget = new WeakMap();
 
   function flushEffects() {
     pendingFlush = false;
@@ -53,8 +54,21 @@
   function reactive(obj, onMutate) {
     if (!obj || typeof obj !== 'object') return obj;
     if (obj.__krwProxy) return obj;
-    var deps = new Map();
+    // Dependencies belong to the raw object, so the fresh proxy returned for
+    // a nested object on every read shares them with earlier reads.
+    var deps = depsByTarget.get(obj);
+    if (!deps) { deps = new Map(); depsByTarget.set(obj, deps); }
     var proxy = new Proxy(obj, {
+      has: function (target, key) {
+        // Track "key in scope" checks so a key that is assigned later (and
+        // was not declared in data) still re-runs the effects that read it.
+        if (activeEffect) {
+          var set = deps.get(key);
+          if (!set) { set = new Set(); deps.set(key, set); }
+          set.add(activeEffect);
+        }
+        return Reflect.has(target, key);
+      },
       get: function (target, key, receiver) {
         if (key === '__krwProxy') return true;
         if (key === '__krwRaw') return target;
@@ -153,47 +167,69 @@
       }
       return last;
     }
+    function isBlocked(key) {
+      return key === '__proto__' || key === 'constructor' || key === 'prototype';
+    }
+    // parseRef reads an assignable reference: an identifier followed by
+    // optional .prop / [expr] steps. The last step is not read yet.
+    function parseRef() {
+      var ref = { root: true, parent: null, key: readIdent() };
+      skipWS();
+      while (src[i] === '.' || src[i] === '[') {
+        var cur = getRef(ref);
+        var key;
+        if (src[i] === '.') {
+          i++;
+          skipWS();
+          key = readIdent();
+        } else {
+          i++;
+          key = parseTernary();
+          skipWS();
+          if (src[i] === ']') i++;
+        }
+        ref = { root: false, parent: cur, key: key };
+        skipWS();
+      }
+      return ref;
+    }
+    function getRef(ref) {
+      if (ref.root) return lookup(ref.key);
+      return (ref.parent != null && !isBlocked(ref.key)) ? ref.parent[ref.key] : undefined;
+    }
+    function setRef(ref, val) {
+      if (isBlocked(ref.key)) return;
+      if (ref.root) {
+        ctx[ref.key] = val;
+      } else if (ref.parent && typeof ref.parent === 'object') {
+        ref.parent[ref.key] = val;
+      }
+    }
     function parseAssign() {
       skipWS();
       var save = i;
       if (/[a-zA-Z_$]/.test(src[i] || '')) {
-        var name = readIdent();
-        skipWS();
+        var ref = parseRef();
+        var op = src.slice(i, i + 2);
+        if (op === '++' || op === '--') {
+          i += 2;
+          var old = +getRef(ref);
+          setRef(ref, op === '++' ? old + 1 : old - 1);
+          return old;
+        }
+        if (op === '+=' || op === '-=') {
+          i += 2;
+          var cur = getRef(ref);
+          var rhs = parseAssign();
+          var next = op === '+=' ? cur + rhs : cur - rhs;
+          setRef(ref, next);
+          return next;
+        }
         if (src[i] === '=' && src[i + 1] !== '=') {
           i++;
           var val = parseAssign();
-          if (name !== '__proto__' && name !== 'constructor' && name !== 'prototype') {
-            ctx[name] = val;
-          }
+          setRef(ref, val);
           return val;
-        }
-        var target = lookup(name);
-        if (src[i] === '.' || src[i] === '[') {
-          var key = null;
-          var parent = null;
-          while (src[i] === '.' || src[i] === '[') {
-            if (src[i] === '.') {
-              i++;
-              skipWS();
-              key = readIdent();
-            } else {
-              i++;
-              key = parseTernary();
-              skipWS();
-              if (src[i] === ']') i++;
-            }
-            parent = target;
-            skipWS();
-            if (src[i] === '=' && src[i + 1] !== '=') {
-              i++;
-              var pval = parseAssign();
-              if (parent && typeof parent === 'object' && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') {
-                parent[key] = pval;
-              }
-              return pval;
-            }
-            target = (parent != null && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') ? parent[key] : undefined;
-          }
         }
       }
       i = save;
@@ -286,6 +322,14 @@
     }
     function parseUnary() {
       skipWS();
+      var pre = src.slice(i, i + 2);
+      if ((pre === '++' || pre === '--') && /[a-zA-Z_$]/.test(src[i + 2] || '')) {
+        i += 2;
+        var ref = parseRef();
+        var nv = pre === '++' ? +getRef(ref) + 1 : +getRef(ref) - 1;
+        setRef(ref, nv);
+        return nv;
+      }
       if (src[i] === '!') { i++; return !parseUnary(); }
       if (src[i] === '-') { i++; return -parseUnary(); }
       if (src[i] === '+') { i++; return +parseUnary(); }
@@ -1273,7 +1317,9 @@
 
   /* --- behavior: reveal --- */
   behaviors.reveal = function (scope) {
-    var selector = '[animate\\:onscroll], [animate\\:reveal], [data-' + P + 'reveal], [' + P + 'reveal], [data-' + P + 'onscroll], [' + P + 'onscroll]';
+    // A bare onscroll attribute is the native inline event handler, so the
+    // onscroll alias is only read as data-onscroll or with a prefix.
+    var selector = '[animate\\:onscroll], [animate\\:reveal], [animate\\:repeat], [data-' + P + 'reveal], [' + P + 'reveal], [data-' + P + 'onscroll]' + (P ? ', [' + P + 'onscroll]' : '');
     var items = qsa(scope, selector);
     if (!items.length) return;
     if (root.document && root.document.documentElement) {
@@ -1287,14 +1333,31 @@
         el.getAttribute('data-' + P + name) ||
         el.getAttribute(P + name) || '';
     }
+    function parsePositiveMs(raw, fallback) {
+      if (raw === '' || raw === null || raw === undefined) return fallback;
+      var n = Number(raw);
+      return (!isNaN(n) && n >= 0) ? n : fallback;
+    }
+    function parseRepeat(el) {
+      var names = ['animate:repeat', 'data-' + P + 'repeat', P + 'repeat'];
+      for (var i = 0; i < names.length; i++) {
+        if (!el.hasAttribute(names[i])) continue;
+        var raw = String(el.getAttribute(names[i]) || '').trim().toLowerCase();
+        if (raw === 'false' || raw === '0' || raw === 'none') return 0;
+        if (raw === '' || raw === 'true' || raw === 'infinite' || raw === 'loop' || raw === 'always') return Infinity;
+        var n = Number(raw);
+        return (!isNaN(n) && n > 0) ? Math.floor(n) : 0;
+      }
+      return 0;
+    }
     function dispatch(el, name) {
       if (typeof root.CustomEvent === 'function') {
         el.dispatchEvent(new root.CustomEvent(name, { bubbles: false, detail: { el: el } }));
       }
     }
     function showEl(el) {
-      var delay = Number(readAttr(el, 'delay') || 0);
-      var duration = Number(readAttr(el, 'duration') || 0);
+      var delay = parsePositiveMs(readAttr(el, 'delay'), 0);
+      var duration = parsePositiveMs(readAttr(el, 'duration'), 0);
       if (delay > 0 && !reduced) el.style.transitionDelay = delay + 'ms';
       if (duration > 0 && !reduced) el.style.transitionDuration = duration + 'ms';
       el.classList.remove(P + 'reveal-out');
@@ -1309,6 +1372,57 @@
       el.setAttribute('data-state', 'left');
       dispatch(el, 'leave');
     }
+    function startRepeat(el, limit) {
+      if (reduced || limit <= 1 || el.__krwRepeatTimer) return;
+      var delay = parsePositiveMs(readAttr(el, 'delay'), 0);
+      var duration = parsePositiveMs(readAttr(el, 'duration'), 550) || 550;
+      var rawPause = el.getAttribute('animate:repeat.delay') ||
+        el.getAttribute('animate:repeat.interval') ||
+        readAttr(el, 'repeat.delay') ||
+        readAttr(el, 'interval') || '';
+      var pause = parsePositiveMs(rawPause, delay > 0 ? delay : 1200);
+      var resetMs = Math.min(Math.max(duration, 280), 650);
+      var count = 1;
+      function scheduleNext(waitMs) {
+        el.__krwRepeatTimer = root.setTimeout(function () {
+          if (!el.isConnected) {
+            el.__krwRepeatTimer = null;
+            return;
+          }
+          if (count >= limit) {
+            el.__krwRepeatTimer = null;
+            return;
+          }
+          el.style.transitionDuration = resetMs + 'ms';
+          hideEl(el);
+          el.__krwRepeatTimer = root.setTimeout(function () {
+            if (!el.isConnected) {
+              el.__krwRepeatTimer = null;
+              return;
+            }
+            el.style.transitionDelay = '0ms';
+            el.style.transitionDuration = duration + 'ms';
+            void el.offsetWidth;
+            el.classList.remove(P + 'reveal-out');
+            el.classList.add(P + 'reveal-in');
+            el.setAttribute('data-state', 'entered');
+            dispatch(el, 'enter');
+            count += 1;
+            if (count < limit) {
+              scheduleNext(duration + pause);
+            } else {
+              el.__krwRepeatTimer = null;
+            }
+          }, resetMs);
+        }, waitMs);
+      }
+      scheduleNext(delay + duration + pause);
+    }
+    function activateEl(el) {
+      showEl(el);
+      var repeatLimit = parseRepeat(el);
+      if (repeatLimit > 1) startRepeat(el, repeatLimit);
+    }
     if (reduced || !('IntersectionObserver' in root)) {
       items.forEach(showEl);
       return;
@@ -1322,9 +1436,13 @@
             var el = entry.target;
             var once = (readAttr(el, 'once') || 'true') !== 'false';
             if (entry.isIntersecting) {
-              showEl(el);
+              activateEl(el);
               if (once) root.__krwRevealObsMap[key].unobserve(el);
             } else if (!once && el.getAttribute('data-state') === 'entered') {
+              if (el.__krwRepeatTimer) {
+                root.clearTimeout(el.__krwRepeatTimer);
+                el.__krwRepeatTimer = null;
+              }
               hideEl(el);
             }
           });
@@ -1337,11 +1455,12 @@
       var rawThreshold = readAttr(el, 'threshold');
       var threshold = rawThreshold !== '' ? Number(rawThreshold) : 0.08;
       if (isNaN(threshold) || threshold < 0 || threshold > 1) threshold = 0.08;
-      var once = (readAttr(el, 'once') || 'true') !== 'false';
+      var repeatLimit = parseRepeat(el);
+      var once = repeatLimit > 1 ? false : (readAttr(el, 'once') || 'true') !== 'false';
       var rect = el.getBoundingClientRect();
       if (rect.top < (root.innerHeight || 800) * 0.96 && rect.bottom > 0) {
-        showEl(el);
-        if (!once) getObserver(threshold).observe(el);
+        activateEl(el);
+        if (!once && repeatLimit === 0) getObserver(threshold).observe(el);
       } else {
         getObserver(threshold).observe(el);
       }
@@ -1680,7 +1799,6 @@
     var doc = root.document;
     if (!doc || root.__krwFxBound) return;
     root.__krwFxBound = true;
-    ` + tsEffectsInline() + `
     if (typeof initVisualEffects === 'function') {
       api.disposeFx = initVisualEffects(doc, { prefix: P });
     }
