@@ -113,11 +113,11 @@
   /* =========================================================================
      3. ELEVATION & SHADOWS
      ========================================================================= */
-  --shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.05);
-  --shadow: 0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(11, 31, 59, 0.08), 0 4px 6px -4px rgba(11, 31, 59, 0.03);
-  --shadow-xl: 0 20px 25px -5px rgba(11, 31, 59, 0.08), 0 8px 10px -6px rgba(11, 31, 59, 0.03);
+  --shadow-sm: 0 1px 2px 0 rgba(9, 12, 10, 0.05);
+  --shadow: 0 1px 3px 0 rgba(9, 12, 10, 0.08), 0 1px 2px -1px rgba(9, 12, 10, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(9, 12, 10, 0.08), 0 2px 4px -2px rgba(9, 12, 10, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(9, 12, 10, 0.08), 0 4px 6px -4px rgba(9, 12, 10, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(9, 12, 10, 0.08), 0 8px 10px -6px rgba(9, 12, 10, 0.03);
 
   --ui-shadow-sm: var(--shadow-sm);
   --ui-shadow: var(--shadow);
@@ -338,18 +338,18 @@ html.dark,
   --glass-shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 24px rgba(57, 211, 83, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 
   /* Legacy aliases for backwards compatibility */
-  --pop-border: 1px solid #1E293B;
-  --pop-border-thin: 1px solid #151E2E;
+  --pop-border: 1px solid var(--border, #202924);
+  --pop-border-thin: 1px solid var(--border-subtle, #161D19);
   --pop-shadow: var(--shadow-sm);
   --pop-shadow-lg: var(--shadow-md);
   --pop-shadow-sm: var(--shadow-sm);
   --pop-shadow-hover: var(--shadow-md);
 
-  --dot-color: rgba(241, 245, 249, 0.05);
+  --dot-color: rgba(242, 245, 243, 0.05);
 
   /* Scrollbar */
-  --scrollbar-track: #0C121D;
-  --scrollbar-thumb: #1E293B;
+  --scrollbar-track: #101512;
+  --scrollbar-thumb: #2C3631;
   --scrollbar-thumb-hover: #39D353;
 
   /* Elevation */

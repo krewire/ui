@@ -150,7 +150,7 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-glass, var(--border, #e2ded4));
   border-radius: 14px;
-  box-shadow: 0 10px 30px -4px rgba(11, 31, 59, 0.1), var(--shadow-md, 0 4px 6px -1px rgba(11, 31, 59, 0.08));
+  box-shadow: 0 10px 30px -4px rgba(9, 12, 10, 0.1), var(--shadow-md, 0 4px 6px -1px rgba(9, 12, 10, 0.08));
   padding: 2.5rem;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   box-sizing: border-box;
@@ -170,7 +170,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--fg-muted, #57677d);
+  color: var(--fg-muted, #525B56);
   margin: 0;
 }
 

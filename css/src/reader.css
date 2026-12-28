@@ -663,7 +663,7 @@ details.dropdown-container[open] .dropdown-chevron { transform: rotate(180deg); 
   }
   .sidebar-close { display: inline-flex; }
   .sidebar-overlay {
-    position: fixed; inset: 0; background: rgba(4, 13, 26, 0.62); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(9, 12, 10, 0.62); backdrop-filter: blur(4px);
     z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
   }
   html.sidebar-open .sidebar { transform: translateX(0); }

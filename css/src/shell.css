@@ -215,7 +215,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: 12vh 1rem 2rem;
-  background: rgba(4, 13, 26, 0.65);
+  background: rgba(9, 12, 10, 0.65);
   backdrop-filter: blur(8px);
 }
 .command-backdrop[hidden],
@@ -394,8 +394,8 @@
 }
 .status-dot-info { background: var(--info, #15803D); box-shadow: 0 0 10px var(--info, #15803D); }
 .status-dot-warning { background: var(--warning, #f59e0b); box-shadow: 0 0 10px var(--warning, #f59e0b); }
-.status-dot-error { background: var(--error, #FF3B2E); box-shadow: 0 0 10px var(--error, #FF3B2E); }
-.status-dot-muted { background: var(--fg-subtle, #8fa2bc); box-shadow: none; }
+.status-dot-error { background: var(--error, #F43F5E); box-shadow: 0 0 10px var(--error, #F43F5E); }
+.status-dot-muted { background: var(--fg-subtle, #78827C); box-shadow: none; }
 
 /* ── ErrorState & Toaster ──────────────────────────────────────────────────── */
 .error-state {
@@ -448,7 +448,7 @@ error-code {
   animation: pop-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .toast-item-success { border-left: 3px solid var(--success, #39D353); }
-.toast-item-error { border-left: 3px solid var(--error, #FF3B2E); }
+.toast-item-error { border-left: 3px solid var(--error, #F43F5E); }
 .toast-item-warning { border-left: 3px solid var(--warning, #f59e0b); }
 .toast-item-info { border-left: 3px solid var(--info, #15803D); }
 

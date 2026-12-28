@@ -152,7 +152,7 @@ func resolveEffectsUtility(cls string) string {
 	case "shadow-xl":
 		return "box-shadow: var(--ui-shadow-xl);"
 	case "shadow-2xl":
-		return "box-shadow: 0 25px 50px -12px rgba(11, 31, 59, 0.25);"
+		return "box-shadow: 0 25px 50px -12px rgba(9, 12, 10, 0.25);"
 	case "shadow-inner":
 		return "box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);"
 	case "shadow-pop":
