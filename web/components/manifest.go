@@ -13,7 +13,7 @@ const ManifestFile = "components.json"
 // ComponentMeta is the catalog entry of one .kiw component.
 //
 // Name, Category, Description and Preview are authored by hand in
-// components.json. Props, Defaults, Dependencies, Styles and Script are
+// metadata.go. Props, Defaults, Dependencies, Styles and Script are
 // derived from the component source by `go generate ./components` and are
 // verified by the contract tests, so they never drift from the markup.
 type ComponentMeta struct {

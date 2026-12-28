@@ -3,6 +3,7 @@ package components_test
 import (
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -21,7 +22,7 @@ func TestManifestInSync(t *testing.T) {
 		got := components.Registry[name]
 		want := analyze.Derive(got, src)
 		if !reflect.DeepEqual(got, want) {
-			t.Errorf("%s: components.json is stale (run go generate ./components)\n got: %+v\nwant: %+v", name, got, want)
+			t.Errorf("%s: metadata.go is stale (run go generate ./components)\n got: %+v\nwant: %+v", name, got, want)
 		}
 	})
 }
@@ -174,4 +175,16 @@ func contains(list []string, s string) bool {
 		}
 	}
 	return false
+}
+
+// TestCatalogGeneratorIsCurrent runs the go:generate target in check mode.
+func TestCatalogGeneratorIsCurrent(t *testing.T) {
+	goBin, err := exec.LookPath("go")
+	if testing.Short() || err != nil {
+		t.Skip("needs the go command")
+	}
+	cmd := exec.Command(goBin, "run", "./internal/manifestgen", "-check")
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("go generate ./components would change metadata.go: %v\n%s", err, out)
+	}
 }

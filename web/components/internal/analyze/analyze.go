@@ -1,7 +1,7 @@
 // Package analyze derives component metadata (props, defaults, nested
 // component dependencies, style/script presence) from .kiw source.
 //
-// The derived fields of components.json are computed here so the manifest
+// The derived fields of metadata.go are computed here so the manifest
 // generator and the manifest contract test share one implementation.
 package analyze
 

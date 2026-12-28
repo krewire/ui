@@ -51,7 +51,8 @@ and preview of any component.
   `License`, `Main`, `Styles`, `Dependencies`.
 - `Version() string`: catalog format version, `"0.2.0"`.
 - `ManifestFile = "components.json"`: kept for older tooling; there is no
-  `components.json` file, the catalog lives in `metadata.go`.
+  `components.json` file, the catalog lives in `metadata.go`, which
+  `go generate ./components` writes.
 
 ### Packs and dependency resolution
 
@@ -120,12 +121,16 @@ Button Atoms map[size:md variant:primary]
 ## Maintaining the catalog
 
 - Add `<Name>.kiw` and an entry in `metadata.go` with name, category,
-  description and preview. `TestManifestInSync` fails until the derived
-  fields (`Props`, `Defaults`, `Dependencies`, `Styles`, `Script`) match what
-  `internal/analyze` derives from the markup; copy the values from the test
-  output.
-- `go generate ./components` runs `internal/manifestgen`, which still reads
-  and writes `components.json` and fails because that file no longer exists.
+  description and preview, then run `go generate ./components` to fill the
+  derived fields (`File`, `Props`, `Defaults`, `Dependencies`, `Styles`,
+  `Script`). `TestManifestInSync` fails until they match what
+  `internal/analyze` derives from the markup.
+- `go generate ./components` runs `internal/manifestgen`, which rewrites
+  `metadata.go`: it keeps the authored fields of each entry and the package
+  and pack metadata, and derives the rest from the `.kiw` sources. A new
+  `.kiw` file needs an entry in `metadata.go` first.
+  `go run ./internal/manifestgen -check` (from `web/components`) fails when
+  `metadata.go` is stale.
 
 ## Tests
 
