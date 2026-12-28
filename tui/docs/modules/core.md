@@ -67,6 +67,8 @@ other groups in alphabetical order. Hidden commands are omitted.
   the current invocation (default `ModeColored`).
 
 What each mode renders is up to the command; `core` only resolves it.
+`prompt.IO` reads the active mode and drops colour and borders in the
+`plain`, `json`, `agent` and `compact` modes.
 
 ## Environment: Env
 

@@ -79,7 +79,7 @@ func main() {
 		).WithCore().WithExample("mycli hello --name Ada")).
 		Command(tui.NewCommand("status", "Show a status report", nil,
 			func(*flag.FlagSet) tui.ExitCode {
-				p := &prompt.IO{Out: os.Stdout, Term: term.NewTerminal(), Plain: tui.ActiveOutputMode() == tui.ModePlain}
+				p := &prompt.IO{Out: os.Stdout, Term: term.NewTerminal()}
 				p.Intro("mycli status")
 				p.KeyValues([][2]string{{"version", "1.0.0"}, {"region", "local"}})
 				p.Table([]string{"Service", "State"}, [][]string{{"api", "up"}, {"worker", "up"}})
@@ -119,8 +119,9 @@ go run . help hello                # command help, exit code 0
   `mycli help --all` lists every command in full.
 - Help, usage errors and typo suggestions go to stderr. Data goes to stdout
   (`term.Terminal.DataWriter`).
-- `prompt.IO` does not read the output mode by itself. Set `Plain` from
-  `tui.ActiveOutputMode()` as shown.
+- `prompt.IO` reads `tui.ActiveOutputMode()`: `--plain`, `--json`, `--agent`
+  and `--compact` make its blocks unstyled. Set `Plain: true` to force
+  unstyled output in any mode.
 
 ## Help forms
 

@@ -9,15 +9,20 @@ type IO struct {
 	In    io.Reader      // default os.Stdin
 	Out   io.Writer      // default os.Stdout
 	Term  *term.Terminal // default term.NewTerminalFor(Out) when Out is an *os.File, else no colour
-	Plain bool           // force unstyled output
+	Plain bool           // force unstyled output in every mode
 }
 ```
 
-All text passed to `IO` methods is sanitized with `term.Sanitize`. When `Plain`
-is true, or the terminal has no colour support, blocks degrade to plain text
-(for example `Table` prints space-aligned columns without borders and `Cards`
-prints `label=value`). `IO` does not read the CLI output mode; set
-`Plain: tui.ActiveOutputMode() == tui.ModePlain` yourself.
+All text passed to `IO` methods is sanitized with `term.Sanitize`. Blocks
+degrade to plain text (for example `Table` prints space-aligned columns
+without borders and `Cards` prints `label=value`) when any of these holds:
+
+- `Plain` is true;
+- the active output mode (`tui.ActiveOutputMode()`, which `App.Run` sets from
+  the parsed flags) is `ModePlain`, `ModeJSON`, `ModeAgent` or `ModeCompact`;
+- the terminal has no colour support.
+
+`ModeColored` (the default) and `ModeUI` keep the styled output.
 
 ## Input
 

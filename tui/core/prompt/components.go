@@ -68,7 +68,7 @@ func (p *IO) Cards(cards []Card) {
 		return
 	}
 	_, out, t := p.normalize()
-	if p.Plain {
+	if p.plain() {
 		parts := make([]string, len(cards))
 		for i, c := range cards {
 			parts[i] = fmt.Sprintf("%s=%s", term.Sanitize(c.Label), term.Sanitize(c.Value))
@@ -170,7 +170,7 @@ func (p *IO) KeyValues(pairs [][2]string) {
 	for _, kv := range pairs {
 		k := term.Sanitize(kv[0])
 		pad := strings.Repeat(" ", max(0, maxKey-term.StringWidth(k)))
-		if p.Plain {
+		if p.plain() {
 			fmt.Fprintf(out, "%s:%s %s\n", k, pad, term.Sanitize(kv[1]))
 			continue
 		}
@@ -188,7 +188,7 @@ func (p *IO) BarChart(rows []BarRow, width int) {
 		return
 	}
 	_, out, t := p.normalize()
-	if p.Plain {
+	if p.plain() {
 		for _, r := range rows {
 			total := r.Total
 			if total <= 0 {

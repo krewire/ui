@@ -11,16 +11,38 @@ import (
 	"strconv"
 	"strings"
 
+	tui "github.com/krewire/ui/tui/core"
 	"github.com/krewire/ui/tui/term"
 )
 
 // IO configures input/output streams and terminal styling for prompts.
+//
+// Output is unstyled (no colour, no borders) when Plain is true or when the
+// active CLI output mode (tui.ActiveOutputMode, set by App.Run from
+// --plain, --json, --agent or --compact) is not a styled mode. --colored,
+// --ui and the default mode keep the styled output.
 type IO struct {
 	In     io.Reader
 	Out    io.Writer
 	Term   *term.Terminal
-	Plain  bool
+	Plain  bool // force unstyled output regardless of the output mode
 	reader *bufio.Reader
+}
+
+// plain reports whether output must be unstyled: Plain is set, or the
+// resolved output mode asks for plain text.
+func (p *IO) plain() bool {
+	return p.Plain || unstyledMode(tui.ActiveOutputMode())
+}
+
+// unstyledMode reports whether an output mode forbids ANSI styling and box
+// borders.
+func unstyledMode(m tui.OutputMode) bool {
+	switch m {
+	case tui.ModePlain, tui.ModeJSON, tui.ModeAgent, tui.ModeCompact:
+		return true
+	}
+	return false
 }
 
 func (p *IO) normalize() (*bufio.Reader, io.Writer, *term.Terminal) {
@@ -36,7 +58,7 @@ func (p *IO) normalize() (*bufio.Reader, io.Writer, *term.Terminal) {
 		out = os.Stdout
 	}
 	t := p.Term
-	if p.Plain {
+	if p.plain() {
 		t = &term.Terminal{Out: out, ColorSupported: false}
 	} else if t == nil {
 		if f, ok := out.(*os.File); ok {
@@ -52,7 +74,7 @@ func (p *IO) normalize() (*bufio.Reader, io.Writer, *term.Terminal) {
 func (p *IO) Intro(title string) {
 	_, out, t := p.normalize()
 	clean := term.Sanitize(title)
-	if p.Plain {
+	if p.plain() {
 		fmt.Fprintf(out, "%s\n", clean)
 		return
 	}
@@ -98,7 +120,7 @@ func (p *IO) Note(message string, title ...string) {
 func (p *IO) Divider(label string) {
 	_, out, t := p.normalize()
 	clean := term.Sanitize(label)
-	if p.Plain {
+	if p.plain() {
 		if clean != "" {
 			fmt.Fprintf(out, "\n%s:\n", clean)
 		} else {

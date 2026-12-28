@@ -8,7 +8,7 @@ The module `github.com/krewire/ui/tui` (`tui/go.mod`, Go 1.27.3) contains:
 |---|---|---|---|
 | `github.com/krewire/ui/tui` | `tui` | `tui/core`, `tui/term` | Facade: aliases of the most used `core` and `term` names |
 | `github.com/krewire/ui/tui/core` | `tui` | `tui/term`, `pkg.krewire.com/go/core/errors`, standard library | Application model: `App`, `Command`, help, output modes, `Env`, JSON results, `Suggest` |
-| `github.com/krewire/ui/tui/core/prompt` | `prompt` | `tui/term`, standard library | Prompts and formatted output blocks |
+| `github.com/krewire/ui/tui/core/prompt` | `prompt` | `tui/core` (output mode), `tui/term`, standard library | Prompts and formatted output blocks |
 | `github.com/krewire/ui/tui/screen` | `screen` | `tui/term`, standard library | Alternate-screen cell renderer and input decoding |
 | `github.com/krewire/ui/tui/term` | `term` | standard library only | ANSI/TrueColor styling, sanitizing, width, wrapping, capability detection, graphics |
 | `github.com/krewire/ui/tui/showcase` | `showcase` | `tui/core`, `tui/core/prompt`, `tui/term` | Demo application |
@@ -17,8 +17,8 @@ The module `github.com/krewire/ui/tui` (`tui/go.mod`, Go 1.27.3) contains:
             tui (facade)
             /        \
      tui/core ──────► tui/term ◄── tui/screen
-        │   └──► pkg.krewire.com/go/core/errors
-        ▼
+        ▲   └──► pkg.krewire.com/go/core/errors
+        │ (output mode)
  tui/core/prompt ───► tui/term
 ```
 
@@ -39,7 +39,8 @@ supplies `errs.ExitCode` and the `ExitCodeSuccess` / `ExitCodeFailure` /
 - **`prompt`**: everything a command prints or asks: framed banners, notes,
   status lines, tables, KPI cards, bar charts, progress bars, spinners, and
   text/password/confirm/select input. Output degrades to plain text when
-  colour is off (`IO.Plain` or an unsupported terminal).
+  colour is off (`IO.Plain`, an unstyled output mode read from
+  `tui/core`, or an unsupported terminal).
 - **`screen`**: full-screen mode for interactive views: raw input, SGR mouse
   tracking, double buffering that flushes only changed cells, boxes, text and
   progress bars.

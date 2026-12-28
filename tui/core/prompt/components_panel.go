@@ -74,7 +74,7 @@ func (p *IO) renderTable(headers []string, rows [][]string, preserveANSI bool) {
 	if cols == 0 {
 		return
 	}
-	if p.Plain {
+	if p.plain() {
 		plainCell := func(s string) string { return term.Sanitize(s) }
 		widths := make([]int, cols)
 		for i, h := range headers {
